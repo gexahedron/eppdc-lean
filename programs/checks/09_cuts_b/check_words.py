@@ -177,7 +177,7 @@ def check_family(n, edges, fams, starts, origin_sign, label):
             if len(df) == 2 and x[df[0]] == y[df[1]] and x[df[1]] == y[df[0]]: ex.add(frozenset((x[df[0]], x[df[1]])))
         assert connected(range(n), ex), (label, x, ex)
     mats = [dict((s, next(t for t in x if t != s and x[t] == x[s])) for s in x) for x in ends]
-    if 2 * n <= 12: assert E.family_flexible(mats, list(starts))[0], label
+    if 2 * n <= 14: assert E.family_flexible(mats, list(starts))[0], label
     return len(fams)
 
 # ------------------------------------------------------------------ B

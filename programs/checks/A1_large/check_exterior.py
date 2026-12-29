@@ -24,7 +24,7 @@ for name, fam, E in (("N_10", fam_N(10), edges_N(10)), ("N_11", fam_N(11), edges
     term, mats, cnt = {}, set(), 0
     for s in members(fam):
         cnt += 1
-        if cnt % 16 == 1: assert not ec.system_errors(n, E, s)
+        assert not ec.system_errors(n, E, s)
         term[tuple(s[x][-1] for x in st)] = 1
         A = ec.terminal_matching(s); mats.add(tuple(idx[A[x]] for x in st))
     for t in term:

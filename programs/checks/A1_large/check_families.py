@@ -121,7 +121,7 @@ if __name__ == "__main__":
     print("L_m and L_m + 0(m-1): 12..%d ok" % MAX)
     # Lemma A1:available, random and systematic parameters
     J0 = [J for (s, J) in B10 if s == 0]
-    for m in range(10, min(MAX, 44) + 1):
+    for m in range(10, MAX + 1):
         G = complete_groups(m); assert len(G) == max(0, (m - 11) // 4)
         for (s, J), Jr in product(B10, J0):
             lost = {H: random.choice(["", "S", "SU", "STU"]) for H in G}
