@@ -1,0 +1,23 @@
+Eppdc/Small/Chain.lean
+  s_f6562450adbfb0::t_f6f77b1cae35d6 110-191
+Eppdc/Small/ThreeTriangles.lean
+  s_f6562450adbfb0::t_ea4a142b16a03c 107-188
+Eppdc/Small/gen/mk_small.py
+  s_f6562450adbfb0::t_812247c4e3d877 50-84,183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c87120343c69ed7e01c096e4115e9c98d0ee9780",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
