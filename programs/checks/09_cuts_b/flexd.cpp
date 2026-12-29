@@ -18,7 +18,7 @@
 using namespace std; typedef unsigned long long u64;
 struct Arm{u64 em;int term;};
 static mt19937 rng(12345);
-struct Chk{ int n,m,sg[16],org[16]; int adj[8][8]; vector<Arm> arms[16]; int cnt[32],tc[8],tf[8],mate[16]; int lo[32],hi[32];
+struct Chk{ int n,m,sg[16],org[16]; int adj[8][8]; vector<Arm> arms[16]; int cnt[32],tc[8],tf[8]{},mate[16]; int lo[32],hi[32];
   vector<vector<signed char>> un; long long budget; bool stop; set<vector<signed char>> seen; int order[16];
   char mode;
   void gen(int s,int v,int vis,u64 em){ if(!((mode=='N'&&s==1&&em==0)||(mode=='S'&&s<2&&em==0))) arms[s].push_back({em,v});

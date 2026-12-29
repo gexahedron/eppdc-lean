@@ -26,7 +26,7 @@ struct Checker {
       genArms(i,sign,w,vis|1<<w,em|(1ULL<<eid[v][w]),out);
     }
   }
-  int cnt[32]; int tcount[8]; int tfirst[8]; vector<int> mate;
+  int cnt[32]; int tcount[8]; int tfirst[8]{}; vector<int> mate;
   long long nsys=0;
   void dfs(int s){
     if(s==2*n){ for(int e=0;e<m;e++) if(cnt[e]!=2) return; nsys++; As.insert(mate); return; }
@@ -108,4 +108,5 @@ int main(int argc,char**argv){
       if(types%50==0){ fprintf(stderr,"types %d good %d\n",types,good); }
     }
     printf("n=%d rooted eligible types %d, with flexible order from the root %d\n",n,types,good); return 0; }
+    return 0;
 }
