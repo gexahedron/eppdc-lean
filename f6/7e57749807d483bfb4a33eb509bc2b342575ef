@@ -1,0 +1,23 @@
+programs/checks/09_cuts_b/check_words.py
+  s_f6562450adbfb0::t_d3f958de6d0b8a 180
+programs/checks/A1_large/check_exterior.py
+  s_f6562450adbfb0::t_c10019de1f4aa5 27
+programs/checks/A1_large/check_families.py
+  s_f6562450adbfb0::t_39ccde1e750fab 124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f67e57749807d483bfb4a33eb509bc2b342575ef",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
