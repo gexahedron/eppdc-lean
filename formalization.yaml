@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles VIII.1 — Eulerian perfect path double covers"
+  description: >-
+    Every finite connected simple graph has a family of simple paths
+    that covers each edge twice and uses each vertex exactly twice as an
+    endpoint. The multigraph obtained by joining the ends of each path
+    is a single cycle through all vertices. This proves Bondy's conjecture
+    on Eulerian perfect path double covers.
+
+    A second construction uses an arbitrary circular order to prescribe
+    the end edges and transitions of a perfect path double cover. It implies
+    Li's existence theorem for all finite simple graphs and gives a compatible
+    cover for every graph without isolated vertices or vertices of degree
+    one, answering a question of Fouquet and Vanherpe.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C70, 05C38]
+
+sources:
+  - title: "Graph Puzzles VIII.1-preview: Eulerian perfect path double covers"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.11563v1
+    license: CC-BY-4.0
+    type: paper
+    relationship: formalizes
+    location: "Theorems 1.2, 1.4, 2.3 and 3.10, and the existence theorem of Li"
+    note: >-
+      The manuscript credits AI-Slop and reads “Communicated by Nikolay Ulyanov”.
+      The two conclusions of Theorem 1.4 have separate comparison targets.
+  - title: "Perfect path double covers of graphs"
+    authors: ["J. Adrian Bondy"]
+    id: https://doi.org/10.1002/jgt.3190140213
+    type: paper
+    relationship: formalizes
+    location: "Conjecture EPPDC for connected simple graphs"
+  - title: "Perfect path double covers in every simple graph"
+    authors: ["Hao Li"]
+    id: https://doi.org/10.1002/jgt.3190140604
+    type: paper
+    relationship: formalizes
+    location: "Theorem 1"
+    note: "The Lean proof deduces this result from the circular order construction."
+  - title: "On normal partitions in cubic graphs"
+    authors: ["Jean-Luc Fouquet", "Jean-Marie Vanherpe"]
+    id: https://doi.org/10.7151/dmgt.1448
+    type: paper
+    relationship: formalizes
+    location: "Problem 3.5"
+    note: "The comparison requires at least two vertices for the 2-edge-connected case."
+
+status:
+  scope: >-
+    A member of the indexed family is a walk with distinct vertices.
+    Each edge occurs in exactly two members. A singleton contributes two
+    ends at its vertex. Eulerian means the members can be oriented and
+    listed cyclically with each vertex occurring once as a join. This
+    includes the loop at order one and the pair of parallel edges at
+    order two in the endpoint multigraph. Compatibility requires the
+    two end edges at each vertex to differ.
+
+    The rooted theorem concerns a connected simple graph with at least
+    five vertices and a specified vertex whose deletion leaves a connected
+    graph and which has a distinct nonneighbour. One order with this vertex
+    first works for every perfect matching of starts. The system of arms
+    may depend on the matching.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The Eulerian condition uses a cyclic enumeration of oriented paths.
+    For orders five and six a kernel-checked test with explicit witnesses
+    and a proof of coverage replaces the handwritten cases in Section 13.
+    The general induction therefore starts at seven. Some other small
+    graphs also use explicit systems. The comparison excludes the separate
+    triangle-free argument in Section 5, the running-time analysis and the
+    supplementary programs. The README documents further proof differences.
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex audited the argument and the statement translations, revised the
+        manuscript, added an independent matching check for Appendix C,
+        and prepared the comparison files and metadata. The Lean proof
+        library was already present when this audit began.
+  notes: >-
+    The manuscript is primarily AI-generated. The original model versions
+    for the manuscript and Lean library were not recorded in the supplied
+    source. Searches for finite witnesses are separate from the proofs
+    that check them in the Lean kernel.
+review:
+  status: agent-reviewed
+  notes: >-
+    The audit checked the six public claims, 210 axiom guards, and the
+    correspondence of the comparison statements to the proof library.
+    A local Lean Comparator replay accepted all six targets. No part of
+    this contribution has been checked and understood by a human.

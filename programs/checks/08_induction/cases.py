@@ -2,7 +2,7 @@
 Every rooted graph (G,x) is given as H=G-x (connected, from the atlas) and a nonempty proper subset N(x).
 The procedure follows the text; every structural fact used by a case is an assertion.  With build=True the
 explicit order is assembled (inductive orders are found by exhaustive search among orders with the prescribed
-first vertex) and tested by exhaustion with armfam.
+first vertex) and tested with armfam or, for ordinary seven-vertex orders, ../09_cuts_b/flexd.
 usage: cases.py N         (structure, order N; N=9 stands for random graphs of orders 9..14)
        cases.py N build [sample]"""
 import sys, os, itertools, random, subprocess
@@ -24,7 +24,15 @@ def fam(order,E,extra=''):
     e=' '.join('%d%d'%(r[a],r[b]) for a,b in E)
     return cached(len(order),e,extra or ' '.join('%d- %d+'%(i,i) for i in range(len(order))))
 @lru_cache(None)
-def cached(n,e,s): return subprocess.run([here+'/armfam',str(n),e,s],capture_output=True,text=True,timeout=15 if n==7 else None).stdout.split()[2]=='1'
+def cached(n,e,s):
+    if n == 7 and s == " ".join("%d- %d+" % (i, i) for i in range(n)):
+        ans = subprocess.run([here+"/../09_cuts_b/flexd"], input="F 7 "+e+"\n",
+                             capture_output=True, check=True, text=True).stdout.strip()
+        if ans not in ("1", "0"):
+            raise RuntimeError(("Undecided order", e, ans))
+        return ans == "1"
+    return subprocess.run([here+"/armfam", str(n), e, s], capture_output=True,
+                          text=True, check=True).stdout.split()[2] == "1"
 def flexible(G,order): return fam(order,sorted_edges(G,order))
 def sorted_edges(G,order):
     r={v:i for i,v in enumerate(order)}
@@ -307,10 +315,10 @@ def main():
         t,o=solve(G,x); cnt[t]+=1
         if BUILD and o is not None:
             assert o[0]==x and sorted(o)==sorted(G)
-            try: f=flexible(G,o)
-            except subprocess.TimeoutExpired: STAT['orders skipped after 15 s']+=1; continue
+            f=flexible(G,o)
             tested[t]+=1
             if not f: bad+=1; print('NOT FLEXIBLE',t,o,sorted(G.edges()))
     for k in sorted(cnt): print('%7d  %s%s'%(cnt[k],k,'   orders tested %d'%tested[k] if BUILD else ''))
     print('total',sum(cnt.values()),'uses of lem:pair',dict(STAT),'non-flexible orders',bad)
+    if bad: raise AssertionError('non-flexible orders')
 main()

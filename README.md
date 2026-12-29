@@ -1,6 +1,6 @@
 # eppdc-lean
 
-A Lean 4 formalisation of the main results of the paper *Eulerian perfect path double covers* (Graph Puzzles VIII.1).
+A Lean 4 formalisation of the main results of the paper [*Eulerian perfect path double covers*](https://hexagonmath.org/2612.11563v1) (Graph Puzzles VIII.1).
 
 A *perfect path double cover* (PPDC) of a finite simple graph is an indexed family of paths.
 Each edge lies on exactly two members and each vertex occurs exactly twice as an end,
