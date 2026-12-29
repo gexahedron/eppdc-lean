@@ -1,0 +1,25 @@
+.github/workflows/palomar.yml
+  s_f6562450adbfb0::t_b7957749464f49 1-22
+README.md
+  s_f6562450adbfb0::t_c77f68b290e87f 3
+formalization.yaml
+  s_f6562450adbfb0::t_4528edb966bf89 1-102
+programs/checks/08_induction/cases.py
+  s_f6562450adbfb0::t_d6d934b655ca3d 5,27-35,318,323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb5c1eaa3b6c9ee8630d6cc314d7b3570de49929",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
