@@ -81,6 +81,11 @@ fidelity:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Claude Opus 5.6 produced the original Lean proofs.
+        The maintainer confirmed the model after the source comparison.
+    - method: agent
       models: ["GPT-6"]
       framework: OpenAI Codex
       tool_setup: >-
@@ -89,10 +94,8 @@ automation:
         and prepared the comparison files and metadata. The Lean proof
         library was already present when this audit began.
   notes: >-
-    The manuscript is primarily AI-generated. The original model versions
-    for the manuscript and Lean library were not recorded in the supplied
-    source. Searches for finite witnesses are separate from the proofs
-    that check them in the Lean kernel.
+    The manuscript is primarily AI-generated. Searches for finite witnesses
+    are separate from the proofs that check them in the Lean kernel.
 review:
   status: agent-reviewed
   notes: >-
