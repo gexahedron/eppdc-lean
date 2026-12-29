@@ -47,6 +47,41 @@ MASK = '''theorem isMask_%s : IsMask %s 0x%x := by
   decide
 
 '''
+def proof_for_words(thm, mask):
+    """Split the seven-vertex check at the first partner of port 0."""
+    certs = thm + "Certs"
+    ports = list(range(8, 8 * 14, 8))
+    step = f"flexStep (flexB 3) 0 ({certs}.map Prod.fst)"
+    o = f'''
+-- Check the systems and the thirteen possible partners of port 0 separately.
+-- Each kernel reduction then retains the intermediate terms for only one branch.
+private theorem {certs}_systems :
+    {certs}.all (sysWordsB 7 0x{mask:x}) = true := by decide +kernel
+
+'''
+    for i, v in enumerate(ports):
+        # allSplits stores the partners already visited in reverse order.
+        o += f'''private theorem {certs}_port{v} :
+    {step} {v}
+      (List.append {ports[:i][::-1]} {ports[i+1:]}) = true := by decide +kernel
+
+'''
+    o += f'''private theorem {certs}_cons {{f : ℕ → List ℕ → Bool}} {{pre post : List ℕ}} {{v : ℕ}}
+    (head : f v (List.append pre post) = true) (tail : allSplits f (v :: pre) post = true) :
+    allSplits f pre (v :: post) = true := by
+  rw [allSplits_cons, cond_false_eq_true]
+  exact ⟨head, tail⟩
+
+theorem {certs}_ok : checkWords 4 0x{mask:x} {certs} = true := by
+  unfold checkWords
+  refine cond_false_eq_true.mpr ⟨{certs}_systems, ?_⟩
+  change allSplits ({step}) []
+    {ports} = true
+'''
+    for v in ports:
+        o += f"  refine {certs}_cons {certs}_port{v} ?_\n"
+    return o + "  exact allSplits_nil _ _\n"
+
 if sys.argv[1] == "double":
     o = HEAD % ("Eppdc.Small.Wrap", "", '''# Two small strong double systems
 
@@ -145,9 +180,8 @@ else:
         W = ["[" + ",".join(w) + "]" for w in ws]
         body.append(f"(0x{r[0]},\n    [{', '.join(W[:7])},\n     {', '.join(W[7:])}])")
     o += clist(body)
+    o += proof_for_words(thm, mask)
     o += f'''
-theorem {thm}Certs_ok : checkWords 4 0x{mask:x} {thm}Certs = true := by decide +kernel
-
 /-- {doc} -/
 theorem {thm} : {stmt} :=
   checkWords_fin (k := 4) (by norm_num) isMask_{g} {thm}Certs_ok
