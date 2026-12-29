@@ -1,0 +1,435 @@
+\subsection{Classifying the remaining graphs by the complement}\label{fin:complement}
+
+We keep the notation of \cref{s:tinycore}: the graph $G$ is $2$-connected and has six
+vertices, $x$ is an eligible vertex of $G$, $H=G-x$ and $X=N(x)$. By
+\cref{fin:cut,fin:degree} and by \cref{prop:dense}(ii) we may assume that
+\begin{equation}\label{compl:hyp}
+  \text{$H$ is $2$-connected and not complete, and \eqref{fin:condition} holds.}
+\end{equation}
+Thus a vertex $y\in X$ with $d_H(y)=2$ has both its neighbours in $H$ in $X$. Recall
+that $2\le|X|\le4$. We write $F$ for the complement of $H$, a graph on the five
+vertices of $H$. The next lemma lists the possibilities for $F$. We write $P_k$ for
+the path with $k$ vertices, and $+$ for a disjoint union.
+
+\begin{lemma}[The complement of $H$]\label{compl:types}
+Let $H$ be a $2$-connected graph with five vertices that is not complete. Up to
+isolated vertices, the complement $F$ of $H$ is one of the graphs
+\[
+  C_5,\quad P_5,\quad P_4,\quad C_3,\quad C_3+K_2,\quad P_3,\quad P_3+K_2,\quad
+  K_2+K_2,\quad K_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Every vertex of $H$ has degree at least two in $H$, so every vertex of $F$ has degree at
+most two. Hence every component of $F$ is a path or a cycle, where isolated vertices are
+trivial paths, and $F$ has an edge. If every component has at most two vertices, then
+$F$ consists of one or two disjoint edges and isolated vertices. Otherwise there is
+a component $C$ with at least three vertices. The at most two vertices outside $C$ span
+at most one edge. If $C$ has five vertices, it is $C_5$ or $P_5$. If $C$ has three
+vertices, it is $C_3$ or $P_3$, and the other two vertices are adjacent in $F$ or not.
+If $C$ has four vertices, it is $P_4$ or $C_4$. For $C=C_4$ the graph $H$ consists of
+two disjoint edges and a vertex adjacent to all their ends. This vertex is a cut vertex
+of $H$, so this case does not occur.
+\end{proof}
+
+The following proposition is the result of this subsection. It leaves twelve pairs
+$(G,x)$ for \cref{fin:tables}. If $F=P_3$ up to isolated vertices, we denote the
+vertices of $H$ by $a,b,c,u,v$ such that $ab$ and $bc$ are the two missing edges.
+
+\begin{proposition}[Reduction by the complement]\label{compl:main}
+Let $G$ be a $2$-connected graph with six vertices and let $x$ be an eligible vertex of
+$G$ such that \eqref{compl:hyp} holds. Then $G$ has a flexible order with smallest
+vertex $x$, except possibly in the following two cases.
+\begin{enumerate}
+\item The graph $H$ is $K_5$ without one edge.
+\item The graph $H$ is $K_5$ without the two edges $ab$ and $bc$, and, up to the
+interchange of $a$ and $c$, the set $X$ is one of the sets
+\begin{equation}\label{compl:J}
+\begin{array}{c|cccc}
+ \text{Case}&J_1&J_2&J_3&J_4\\
+ \hline
+ X&\{u,v\}&\{a,c,u,v\}&\{b,u,v\}&\{a,b,u,v\}.
+\end{array}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Both cases are treated in \cref{fin:tables}, where the pairs in (i) are divided into
+eight cases according to $|X|$ and the number of ends of the missing edge in $X$. We
+first prove three lemmas that provide orders, and then we go through the graphs $F$.
+
+\subhead{Two trees with a common leaf}
+The first lemma is the form of \cref{lem:greatest} that we use most often.
+
+\begin{lemma}[Two induced trees]\label{compl:trees}
+Let $G$ be a graph and let $A$ and $B$ be induced subgraphs of $G$ with
+$V(A)\cup V(B)=V(G)$ and $V(A)\cap V(B)=\{z\}$. Suppose that $A$ and $B$ are trees with
+three or four vertices, that $x\ne z$ and $z$ are leaves of $A$, and that $z$ is a leaf of
+$B$. Then $G$ has a flexible order with smallest vertex $x$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:trees} the tree $A$ has a flexible order with smallest vertex $x$ and
+greatest vertex $z$, and $B$ has a flexible order with smallest vertex $z$. The vertex
+$z$ has a neighbour in $R=V(B)\setminus\{z\}$, and it is the greatest vertex of $A$. So
+\cref{lem:greatest}, applied with $D=A$ and $h=z$, shows that the order of $A$ followed
+by the order of $B-z$ is a flexible order of $G$. All edges between $A-z$ and $B-z$ are
+included in this lemma.
+\end{proof}
+
+If $A$ and $B$ are paths, then the order lists the vertices of $A$ from $x$ to $z$ and
+then the vertices of $B$ from $z$ on. We describe an application of \cref{compl:trees}
+by naming $A$ and $B$.
+
+\subhead{Two orders with five exchanges}
+As in \cref{s:tinycore}, the vertices in the next lemma are digits, and $L_i$ and $R_i$
+denote the starts $i^-$ and $i^+$ and the arms at these starts.
+
+\begin{lemma}\label{compl:five}
+Let $G$ be the graph on $\{0,\ldots,5\}$ with the edges
+\[
+  01,\ 04,\ 12,\ 13,\ 14,\ 23,\ 34,\ 35,\ 45,
+\]
+or the graph obtained from it by adding the two edges $03$ and $15$. The natural order
+of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+In all systems $L_0=\txt{0}$ and $R_5=\txt{5}$. The other ten starts form five pairs. For
+each pair we make one of two choices, independently of the other pairs. The choices
+for $(L_1,L_2)$ and $(R_3,R_4)$ are the same for both graphs. For the other three pairs
+the second part of the table refers to the graph without $03,15$ and the third part to
+the graph with these edges.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Starts&First choice&Second choice&Targets&Edges used\\
+\midrule
+$(L_1,L_2)$&$(\txt{10},\txt{21})$&$(\txt{1},\txt{210})$&$0,1$&$01+12$\\
+$(R_3,R_4)$&$(\txt{345},\txt{4})$&$(\txt{34},\txt{45})$&$4,5$&$34+45$\\
+\midrule
+$(L_3,L_4)$&$(\txt{312},\txt{401})$&$(\txt{31},\txt{4012})$&$1,2$&$01+04+12+13$\\
+$(R_0,R_1)$&$(\txt{04132},\txt{1453})$&$(\txt{0413},\txt{14532})$&$2,3$&
+  $04+13+2(14)+23+35+45$\\
+$(R_2,L_5)$&$(\txt{234},\txt{53})$&$(\txt{23},\txt{534})$&$3,4$&$23+34+35$\\
+\midrule
+$(L_3,L_4)$&$(\txt{3012},\txt{4031})$&$(\txt{301},\txt{40312})$&$1,2$&
+  $01+2(03)+04+12+13$\\
+$(R_0,R_1)$&$(\txt{041532},\txt{1453})$&$(\txt{04153},\txt{14532})$&$2,3$&
+  $04+2(14+35)+15+23+45$\\
+$(R_2,L_5)$&$(\txt{234},\txt{513})$&$(\txt{23},\txt{5134})$&$3,4$&$13+15+23+34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every word is a path of the graph in question and satisfies the sign condition of its
+start. Both choices for a pair use the edges in the last column. The sum of the first
+two lines and the second part is twice the sum of the nine edges of the first graph, and
+the sum of the first two lines and the third part is twice the sum of the eleven edges
+of the second graph. So every edge is used twice. The two arms of a pair end at the two
+targets listed for it, in one or the other order. Together with the targets $0$ and $5$
+of $L_0$ and $R_5$, every vertex is the target of exactly two starts. Hence all these
+families are systems.
+
+Changing the choice for one pair is an exchange between its two targets. At every system
+these exchanges join $0$ to $1$, $1$ to $2$, $2$ to $3$, $3$ to $4$ and $4$ to $5$. By
+\cref{cor:exchange} the set of these systems is flexible.
+\end{proof}
+
+\subhead{The octahedron}
+The last lemma concerns the complement of three pairwise disjoint edges in $K_6$.
+
+\begin{lemma}\label{compl:octahedron}
+Let $G$ be the graph obtained from the complete graph on $\{0,\ldots,5\}$ by deleting
+the edges $05,13,24$. The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $\signset(G)$. In all systems
+\[
+  L_0=\txt{0},\qquad L_1=\txt{1},\qquad R_4=\txt{4},\qquad R_5=\txt{5}.
+\]
+We choose
+\begin{equation}\label{compl:middle}
+  (R_0,L_5)=(\txt{025143},\txt{514032})\quad\text{or}\quad(\txt{034152},\txt{514023}),
+\end{equation}
+and independently a row of the following table.
+\begin{center}\smalltable
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$R_1$&$R_2$&$R_3$&Targets\\
+\midrule
+\txt{1253}&\txt{2354}&\txt{345}&\txt{345}\\
+\txt{12354}&\txt{253}&\txt{345}&\txt{435}\\
+\txt{12345}&\txt{253}&\txt{354}&\txt{534}\\
+\txt{1253}&\txt{2345}&\txt{354}&\txt{354}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The arms $L_2,L_3,L_4$ depend on $M$. They are chosen independently of the preceding
+choices.
+\begin{itemize}
+\item If $\{L_0,L_2\}\notin M$, we set $L_2=\txt{20}$ and
+$(L_3,L_4)=(\txt{301},\txt{4012})$ or $(\txt{3012},\txt{401})$.
+\item If $\{L_0,L_2\}\in M$, we set $L_2=\txt{201}$ and
+$(L_3,L_4)=(\txt{30},\txt{4012})$ or $(\txt{3012},\txt{40})$.
+\end{itemize}
+All words are paths of $G$ and satisfy the sign conditions of their starts. In each of
+the four cases the arms $L_2,L_3,L_4$ use
+\[
+  2(01)+02+03+04+12 .
+\]
+Both choices in \eqref{compl:middle} use $02+03+04+2(14+15)+23+25+34$, and every row of the
+table uses $12+23+25+34+2(35+45)$. The sum of these three expressions contains each of the
+twelve edges of $G$ exactly twice.
+
+The two arms in \eqref{compl:middle} have the targets $2,3$ in some order, those of a row
+of the table have the targets $3,4,5$ in some order, and $R_4,R_5$ have the targets
+$4,5$. The starts $L_0,L_1,L_2,L_3,L_4$ have the targets $0,1,0$ and $1,2$ in some order
+if $\{L_0,L_2\}\notin M$, and $0,1,1$ and $0,2$ in some order if $\{L_0,L_2\}\in M$. So
+every vertex is the target of exactly two starts, and all these families are systems.
+
+We determine the exchanges. The two choices in \eqref{compl:middle} differ by an exchange
+between $2$ and $3$. In the table, the passages from row 1 to row 2, from row 2 to row 3,
+from row 3 to row 4 and from row 4 to row 1 are exchanges between the targets $34$, $45$,
+$35$ and $45$, respectively. At every row the passages to the two neighbouring rows
+exchange two different pairs of targets, so they connect $3,4,5$.
+
+If $\{L_0,L_2\}\notin M$, then $\{L_0,L_2\}$ is the pair at $0$ in all systems under
+consideration. The two choices of $(L_3,L_4)$ differ by an exchange between $1$ and $2$.
+Hence the exchanges connect $1,2,3,4,5$, and \cref{finite:exchange} with
+$U=\{1,2,3,4,5\}$ gives a system that closes $M$. If $\{L_0,L_2\}\in M$, then
+$\{L_1,L_2\}$ is the pair at $1$ in all systems under consideration, and it does not
+belong to $M$. The two choices of $(L_3,L_4)$ differ by an exchange between $0$ and $2$.
+Hence the exchanges connect $0,2,3,4,5$, and \cref{finite:exchange} with
+$U=\{0,2,3,4,5\}$ applies.
+\end{proof}
+
+\subhead{Proof of the reduction}
+We now go through the graphs of \cref{compl:types}.
+
+\begin{proof}[Proof of \cref{compl:main}]
+By \cref{compl:types} we have to consider the following cases. Isolated vertices of $F$
+are not mentioned in the headings. The remaining graph $F=K_2$ is case (i) of the
+proposition.
+
+\case{$F=C_5$}
+The complement $H$ of $F$ is again a cycle of length five. All its vertices have degree
+two, and $X\neq\varnothing$. By \eqref{fin:condition} the set $X$ contains with a vertex
+also its two neighbours on the cycle, so $X=V(H)$. This contradicts $|X|\le4$, and the
+case does not occur.
+
+\case{$F=P_5$}
+We name the vertices such that $F$ is the path $uatbv$. Then $H$ consists of the triangle
+$uvt$ and the edges $va,ab,bu$. The vertices $a,b,t$ have degree two in $H$, with the
+neighbours $v,b$ and $a,u$ and $u,v$, respectively.
+
+Suppose that $a\in X$ or $b\in X$. By \eqref{fin:condition} both $a$ and $b$ belong to $X$,
+and so do $u$ and $v$. Since $X\ne V(H)$, we have $t\notin X$. The paths $xut$ and $tvab$ are
+induced paths of $G$, because $t$ is adjacent to neither $x$ nor $a$ nor $b$, and $v$ is
+not adjacent to $b$. \cref{compl:trees} gives the order $x<u<t<v<a<b$.
+
+Suppose that $a,b\notin X$. If $t\in X$, then $u,v\in X$ by \eqref{fin:condition}, and if
+$t\notin X$, then $X=\{u,v\}$ because $|X|\ge2$. So $u\in X$. The paths $xub$ and $bavt$ are
+induced, because $b$ is adjacent to neither $x$ nor $v$ nor $t$, and $a$ is not adjacent
+to $t$. \cref{compl:trees} gives the order $x<u<b<a<v<t$.
+
+\case{$F=P_4$}
+The complement of a path on four vertices is again a path on four vertices. So $H$ consists
+of an induced path $abcd$ and a vertex $t$ that is adjacent to $a,b,c,d$. The vertices
+$a$ and $d$ have degree two in $H$, with the neighbours $b,t$ and $c,t$.
+
+Suppose that $t\in X$. If $a$ and $d$ both belonged to $X$, then $b,c\in X$ by
+\eqref{fin:condition}, and $X=V(H)$. So one of them, by symmetry $a$, is not in $X$. The
+paths $xta$ and $abcd$ are induced, and \cref{compl:trees} gives the order
+$x<t<a<b<c<d$.
+
+Suppose that $t\notin X$. By \eqref{fin:condition} neither $a$ nor $d$ belongs to $X$, and
+$|X|\ge2$ gives $X=\{b,c\}$. We take the order $x<b<a<t<c<d$ and rename these
+vertices $0,1,2,3,4,5$. The edges $xb,xc$ become $01,04$, the edges $ba,bc,cd$ of the path
+become $12,14,45$, and the edges $at,bt,ct,dt$ become $23,13,34,35$. This is the first graph
+of \cref{compl:five}, whose natural order is flexible.
+
+\case{$F=C_3$ or $F=C_3+K_2$}
+The three vertices $a,b,c$ of the triangle of $F$ are pairwise non-adjacent in $H$, and
+each of them is adjacent to the other two vertices $u$ and $v$. The edge $uv$ belongs to
+$H$ exactly when $F=C_3$. Each of $a,b,c$ has degree two in $H$. If one of them belongs to
+$X$, then $u,v\in X$ by \eqref{fin:condition}. If none of them does, then $X=\{u,v\}$. So
+$u,v\in X$ in all cases. Since $X\neq V(H)$, one of $a,b,c$, by symmetry $a$, is not in
+$X$. The path $xua$ is induced. The graph $H-u$ is a star with the centre $v$ and the
+leaves $a,b,c$. \cref{compl:trees}, with $z=a$, with $A$ the path $xua$ and with $B=H-u$,
+gives a flexible order with smallest vertex $x$; one such order is $x<u<a<v<b<c$.
+
+\case{$F=P_3$ or $F=P_3+K_2$, first part}
+Let $abc$ be the path of length two in $F$, and let $u,v$ be the other two vertices. In
+$H$ each of $a,b,c$ is adjacent to $u$ and $v$, the edge $ac$ is present, $ab$ and $bc$ are
+missing, and $uv$ is present exactly when $F=P_3$. The interchange of $a$ and $c$ and the
+interchange of $u$ and $v$ are automorphisms of $H$. The vertex $b$ has degree two, with
+the neighbours $u$ and $v$. If $F=P_3$, the names agree with those before
+\cref{compl:main}.
+
+Suppose that $u$ and $v$ do not both belong to $X$. Let $v\notin X$ by symmetry. Then
+$b\notin X$ by \eqref{fin:condition}, so $X\subseteq\{a,c,u\}$, and since $|X|\ge2$ we may
+assume by symmetry that $a\in X$. The path $xavb$ is induced, because $x$ is adjacent to
+neither $v$ nor $b$, and $a$ is not adjacent to $b$. The path $buc$ is induced.
+\cref{compl:trees} gives the order $x<a<v<b<u<c$. In the next two
+cases we assume that $u,v\in X$.
+
+\case{$F=P_3+K_2$ and $u,v\in X$}
+The vertices $u$ and $v$ are not adjacent. The graph $D=H-u$ is a paw with the triangle
+$avc$ and the leaf $b$, whose neighbour is $v$. The remaining two vertices $u$ and $x$ are
+adjacent. We append them to an order of $D$ in the order $u<x$ by \cref{lem:pair}, so $u$
+and $x$ take the places of $a$ and $b$ in that lemma, and we use the relaxation of
+\cref{pair:relaxed}. The contacts are $a,b,c,v$. The contact $v$ is exclusive to $x$. Each
+of $a,b,c$ is adjacent to $u$; it is common if it belongs to $X$, and otherwise it is
+exclusive to $u$. Since $X\neq V(H)$, at least one of $a,b,c$ is exclusive to $u$. In
+both orders of $D$ below, the only arm that may violate its sign condition is the one at
+$a^+$. The arms at the other contacts are accepted by all schemes, as shown in the proof
+of \cref{pair:combine}(i), and so are the paths at $a^+$ that satisfy the sign condition.
+
+Suppose first that $a$ and $c$ do not both belong to $X$, and let $c\notin X$ by symmetry.
+We order $D$ by $b<v<a<c$. The reverse of this order is the order $q<p<t<w$ of
+\cref{fincut:paw}(ii), where $w,t,p,q$ are the vertices $b,v,a,c$. By reversal, this lemma
+provides a flexible set of relaxed systems on $D$ in the order $b<v<a<c$ whose path at
+$a^+$ is an arm or the word $av$. The last contact $c$ is exclusive to $u$, so the hypotheses of
+\cref{lem:pair}(i) hold, apart from the flexibility of the order of $D$. By
+\cref{pair:relaxed}(ii) the word that feeds $a^+$ in the schemes is the one produced by
+the sweep, because $c$ is the only final contact. We determine this word.
+\begin{itemize}
+\item If $b\in X$, then $b$ is the first contact and it is common. It is processed by a
+common step toward $u$, after which the word $xbu$ with the start $x^-$ is waiting at $u$.
+\item If $b\notin X$, the exclusive step at $b$ puts the word $bu$ with the start $b^+$
+at $u$.
+\end{itemize}
+The contact $v$ is exclusive to $x$, and its step does not change the word at $u$. If $a$
+is exclusive to $u$, then the next step is an exclusive step at $u$. If $a$ is common, it
+is a common step toward $u$: this holds if no smaller contact is exclusive to $u$, and
+otherwise it holds because $c$ is the smallest exclusive contact greater than $a$. In all
+cases the word waiting at $u$ is continued to $a$ and feeds $a^+$. So $a^+$ is fed by
+$x^-$ with the word $xbua$ or by $b^+$ with the word $bua$. The continuations $xbuav$ and
+$buav$ are paths. The first is an arm at $x^-$, because $x$ is the greatest vertex, and the
+second is an arm at $b^+$, because $b$ is the smallest. Hence all schemes accept the word
+$av$ at $a^+$. By \cref{pair:relaxed} the order $b<v<a<c<u<x$ is flexible, and hence so is
+its reverse
+\[
+  x<u<c<a<v<b .
+\]
+
+Suppose now that $a,c\in X$. Then $b\notin X$ and $X=\{a,c,u,v\}$. We order $D$ by
+$b<a<v<c$. With $0,1,2,3$ in place of $b,a,v,c$ this is the paw with the edges
+$02,12,13,23$ of \cref{lem:four}. By that lemma there is a flexible set of relaxed systems
+on $D$ in which the path at $a^+$ is any path of $D$ with first vertex $a$. The contacts
+$b,a,v,c$ are exclusive to $u$, common, exclusive to $x$ and common, respectively. So the
+hypotheses of \cref{lem:pair}(ii) hold, apart from the flexibility of the order of $D$. The
+words that feed $a^+$ in the proof of \cref{lem:pair}(ii) are the following.
+\begin{itemize}
+\item In the rows $\mathrm C_1,\mathrm C_2,\mathrm C_3$ of \cref{pair:tab-two} the
+contact $a$ has been processed by the sweep. After the exclusive step at $b$ the trivial
+word $x$ is waiting at $x$. The next exclusive contact is $v$, which is exclusive to
+$x$, so $a$ is processed by a common step toward $x$. It feeds $a^+$ from $x^-$ with the word
+$xa$.
+\item In the row $\mathrm C_4$ the common contacts between the exclusive contacts $b$ and
+$v$ are processed in a different way. There is one such contact, namely $a$. So the
+word waiting at $x$ after the step at $b$ is first continued to $u$, and then the resulting
+full word $xu$ is continued to $a$. So $a^+$ is fed from $x^-$ with the word $xua$.
+\end{itemize}
+Every path of $D$ with first vertex $a$ avoids $x$ and $u$, and $x$ is the greatest vertex.
+So $xa$ and $xua$, continued by such a path, are arms at $x^-$, and all schemes accept
+these paths at $a^+$. By \cref{pair:relaxed} the order $b<a<v<c<u<x$ is flexible, and hence
+so is its reverse
+\[
+  x<u<c<v<a<b .
+\]
+
+\case{$F=P_3$ and $u,v\in X$}
+Now $uv$ is an edge. Since $X\ne V(H)$, the set $X\setminus\{u,v\}$ is a proper subset of
+$\{a,b,c\}$. Up to the interchange of $a$ and $c$ it is one of
+\[
+  \varnothing,\quad\{a\},\quad\{b\},\quad\{a,b\},\quad\{a,c\}.
+\]
+All of them except $\{a\}$ belong to case (ii) of the proposition: they are the cases
+$J_1,J_3,J_4,J_2$ of \eqref{compl:J}, in this order. Let $X=\{a,u,v\}$. We take the order
+$x<u<b<v<a<c$ and rename these vertices $0,1,2,3,4,5$. The edges $xu,xv,xa$ become
+$01,03,04$, the edges $ub,uv,ua,uc$ become $12,13,14,15$, and the edges $bv,va,vc,ac$ become
+$23,34,35,45$. This is the second graph of \cref{compl:five}, whose natural order is
+flexible.
+
+\case{$F=K_2+K_2$}
+Let $t$ be the vertex of $H$ that is not covered by the two edges of $F$. It is adjacent
+to the other four vertices of $H$, which we call the paired vertices. Two paired
+vertices are adjacent in $H$ unless they form an edge of $F$.
+
+Suppose first that some paired vertex is not in $X$. We claim that the two edges of $F$ can
+be named $yu$ and $zv$ such that $y\in X$ and $z\notin X$. Since $|X|\ge2$, some paired
+vertex $p$ belongs to $X$, and by assumption some paired vertex $q$ does not. If $p$ and
+$q$ belong to different edges of $F$, we take $y=p$ and $z=q$. Otherwise $pq$ is an edge
+of $F$. Let $r$ be an end of the other edge. If $r\in X$, we take $y=r$ and $z=q$, and if
+$r\notin X$, we take $y=p$ and $z=r$. This proves the claim.
+
+The path $xyz$ is induced. The graph $Q=G-\{x,y\}$ on $z,t,u,v$ is a diamond in which only
+the edge $zv$ is missing. We take the order $x<y<z<t<u<v$ and apply
+\cref{degree:free}(i). The edges between $\{x,y\}$ and $\{t,u,v\}$ are $yt$, $yv$ and
+those edges among $xt,xu,xv$ that are present. We determine the word that ends in the slot
+$t^-$ in the procedure in the proof of \cref{lem:spans}. The slot $y^+$ is used only by $yv$
+and afterwards by $yt$, whose spans are $4$ and $2$. The slot $v^-$ is used by $xv$, if
+this edge is present, and afterwards by $yv$. So when $yv$ is processed, the slot $v^-$
+holds the word $v$ of $v^-$ or the word $xv$ of $x^+$, according as $xv$ is absent or
+present, and this word is continued to $y$ and moves to the slot $y^+$. The slot $t^-$ is
+used by $xt$, if this edge is present, and afterwards by $yt$, because $xt$ has span $3$.
+So the word that remains in the slot $t^-$ is
+\[
+  vyt\ \text{ with the start } v^-\quad\text{if } v\notin X,\qquad
+  xvyt\ \text{ with the start } x^+\quad\text{if } v\in X .
+\]
+With $0,1,2,3$ in place of $z,t,u,v$ the graph $Q$ is the diamond of
+\cref{degree:local}(iii). By this lemma there is a flexible set of systems with a free
+start on $Q$ in which the path at $t^-$ never contains $v$. The vertices of such a path
+belong to $\{t,u,z\}$. Hence the word $vyt$ or $xvyt$, continued by such a path, is a
+path. In the first case it is an arm at $v^-$, because $v$ is the greatest vertex of $G$,
+and in the second case it is an arm at $x^+$, because $x$ is the smallest. By
+\cref{degree:free}(i) the order $x<y<z<t<u<v$ is flexible.
+
+Suppose now that all four paired vertices belong to $X$. Then $t\notin X$, and $G$ is
+obtained from the complete graph on its six vertices by deleting $xt$ and the two edges
+of $F$. We take the order $x<p_1<p_2<q_1<q_2<t$, where $p_1q_1$ and $p_2q_2$ are the edges
+of $F$. With the vertices renamed $0,\ldots,5$ the missing edges are $05,13,24$, and the
+order is flexible by \cref{compl:octahedron}.
+\end{proof}
+
+\cref{compl:tab-pairs} lists the pairs $(G,x)$ for which this proof gives an order. For
+each graph $H$ the sets $X$ with $2\le|X|\le4$ that satisfy \eqref{fin:condition} were
+determined in the proof, and the table contains one representative of each class under the
+automorphisms of $H$. Every such set gives a $2$-connected graph $G$, because $H$ is
+$2$-connected and $|X|\ge2$. The names of the vertices are those of the proof, and sets
+are written without braces and commas. In the last two rows $F$ has the edges $yu$ and
+$zv$. In the rows that cite \cref{lem:pair} the order of
+the last four vertices is relaxed as in \cref{pair:relaxed}.
+The graphs $H$ are named as in \cref{fin:degree}, and $W_4$ is a cycle of length four
+with a further vertex adjacent to all its vertices.
+
+\tabletitle{compl:tab-pairs}{The $34$ pairs $(G,x)$ that are settled by the proof of
+\cref{compl:main}.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$F$&$H$&Sets $X$&Order&Given by\\
+\midrule
+$P_5$&House&$abuv$&$x,u,t,v,a,b$&\cref{compl:trees}\\
+$P_5$&House&$uv,\ uvt$&$x,u,b,a,v,t$&\cref{compl:trees}\\
+$P_4$&Gem&$bt,\ bct,\ cdt,\ bcdt$&$x,t,a,b,c,d$&\cref{compl:trees}\\
+$P_4$&Gem&$bc$&$x,b,a,t,c,d$&\cref{compl:five}\\
+\addlinespace[2pt]
+$C_3$&$K_{1,1,3}$&$uv,\ buv,\ bcuv$&$x,u,a,v,b,c$&\cref{compl:trees}\\
+$C_3+K_2$&$K_{2,3}$&$uv,\ buv,\ bcuv$&$x,u,a,v,b,c$&\cref{compl:trees}\\
+\addlinespace[2pt]
+$P_3$&$K_5-P_3$&$ac,\ au,\ acu$&$x,a,v,b,u,c$&\cref{compl:trees}\\
+$P_3$&$K_5-P_3$&$auv$&$x,u,b,v,a,c$&\cref{compl:five}\\
+$P_3+K_2$&$K_{2,3}+ac$&$ac,\ au,\ acu$&$x,a,v,b,u,c$&\cref{compl:trees}\\
+$P_3+K_2$&$K_{2,3}+ac$&$uv,\ auv,\ buv,\ abuv$&$x,u,c,a,v,b$&\cref{lem:pair}(i)\\
+$P_3+K_2$&$K_{2,3}+ac$&$acuv$&$x,u,c,v,a,b$&\cref{lem:pair}(ii)\\
+\addlinespace[2pt]
+$K_2+K_2$&$W_4$&$yt,\ yu,\ yv,\ ytu,\ ytv,\ yuv,\ ytuv$&$x,y,z,t,u,v$&\cref{degree:free}\\
+$K_2+K_2$&$W_4$&$yuzv$&$x,y,z,u,v,t$&\cref{compl:octahedron}\\
+\bottomrule
+\end{tabular}
+\end{center}

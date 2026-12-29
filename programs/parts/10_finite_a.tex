@@ -1,0 +1,793 @@
+\section{Two triangles and the smallest 2-connected graphs}\label{s:finite}
+
+This section treats the graphs that the general steps of the induction leave open:
+two triangles joined by a bridge, one graph on seven vertices built from three
+triangles, and the $2$-connected graphs with five or six vertices. In each case we
+name an order and a set of systems, and we show that every exterior matching is
+closed by one of these systems. We begin with four facts about matchings that are
+used throughout the section.
+
+\subsection{Suppression, identification and six ports}\label{finite:s-ports}
+
+Let $\Sigma$ be a system on an ordered graph $D$. The pair of $A(\Sigma)$ formed by
+the two starts whose arms end at a vertex $v$ is called the \emph{pair at} $v$. The
+next lemma describes two ways of removing ports from a matching problem.
+
+\begin{lemma}[Suppression and identification]\label{finite:suppress}
+Let $A$ and $M$ be perfect matchings of a finite set $S$ of ports.
+\begin{enumerate}
+\item Let $B$ be a proper subset of $A$ such that the multigraph $(S,M\sqcup B)$ has
+no cycle, and let $S_1$ be the set of ports that are not covered by $B$. Then $A$
+closes $M$ if and only if the matching $A\setminus B$ of $S_1$ closes $M/B$. If $B$
+consists of a single pair, then $(S,M\sqcup B)$ has no cycle exactly when this pair
+does not belong to $M$.
+\item Let $\{a,b\}\in M$, and let $\{a,a'\}$ and $\{b,b'\}$ be two different pairs
+of $A$. Then $A$ closes $M$ if and only if the matching
+\[
+  (A\setminus\{\{a,a'\},\{b,b'\}\})\cup\{\{a',b'\}\}
+\]
+of $S\setminus\{a,b\}$ closes $M\setminus\{\{a,b\}\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first assertion of (i) is \cref{lem:contract}, applied with the set $S_2$ of
+ports covered by $B$. If $B=\{\{p,q\}\}$, then a cycle of $(S,M\sqcup B)$ is
+contained in $\{p,q\}$, hence it consists of two parallel edges, and this occurs
+exactly when $\{p,q\}\in M$. Part (ii) is \cref{lem:link}, applied to the groups
+$\{a,a'\}$ and $S\setminus\{a,a'\}$ with the artificial ports $a$ and $b$.
+\end{proof}
+
+When we pass from $A$ and $M$ to $A\setminus B$ and $M/B$ as in (i), we say that we
+\emph{suppress} the pairs of $B$. When we pass to the matchings in (ii), where $A$ is
+the terminal matching of a system and the arms at $a$ and $b$ end at $u$ and $w$, we
+say that we \emph{identify} the vertices $u$ and $w$: the two starts $a$ and $b$
+disappear, and the remaining start at $u$ is paired with the remaining start at $w$.
+Several such steps may be carried out one after another. The matching of the
+remaining ports that has replaced $M$ is called the \emph{current matching}, and
+each condition on exterior pairs in a later step refers to the current matching.
+
+The next lemma is the form of \cref{cor:exchange} that applies after a suppression.
+
+\begin{lemma}[Exchanges after a suppression]\label{finite:exchange}
+Let $\mathfrak S$ be a nonempty set of systems on an ordered graph $D$, let $U$ be a
+nonempty subset of $V(D)$, and suppose that all members of $\mathfrak S$ have the
+same pairs at the vertices outside $U$. Let $B$ be the set of these pairs. Suppose
+that for every $\Sigma\in\mathfrak S$ the graph on $U$, in which $u$ and $w$ are
+adjacent whenever some member of $\mathfrak S$ arises from $\Sigma$ by an exchange
+between $u$ and $w$, is connected. Then every exterior matching $M$ for which
+$(\signset(D),M\sqcup B)$ has no cycle is closed by $A(\Sigma)$ for some
+$\Sigma\in\mathfrak S$.
+\end{lemma}
+
+\begin{proof}
+Let $S_1$ be the set of starts that are not covered by $B$. The pairs of
+$A(\Sigma)\setminus B$ are the pairs at the vertices of $U$. If $\Sigma'$ arises from
+$\Sigma$ by an exchange between $u,w\in U$, then $A(\Sigma')\setminus B$ differs from
+$A(\Sigma)\setminus B$ and agrees with it outside the pairs at $u$ and $w$. Hence the
+set of matchings $A(\Sigma)\setminus B$, $\Sigma\in\mathfrak S$, satisfies the
+hypothesis of \cref{lem:exchange}, and it is flexible. Some member closes $M/B$, and
+\cref{finite:suppress}(i) gives the assertion.
+\end{proof}
+
+The third fact gives a simple test for matchings of six ports.
+
+\begin{lemma}[Six ports]\label{finite:six}
+Let $S$ be a set of six ports.
+\begin{enumerate}
+\item A perfect matching $A$ of $S$ closes a perfect matching $M$ of $S$ if and only
+if $A\cap M=\varnothing$.
+\item Let $A_1\neq A_2$ be perfect matchings of $S$ with a common pair $p$. If
+neither of them closes $M$, then $p\in M$.
+\item Let $A_1\ne A_2$ have a common pair $p$, let $A_3\neq A_4$ have a common pair
+$q$, and suppose that $p$ and $q$ have exactly one port in common. Then
+$\{A_1,A_2,A_3,A_4\}$ is flexible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The components of $\Gamma(A,M)$ are cycles of even length whose lengths have the sum
+six. If there are at least two components, then one of them has length two and
+consists of a pair in $A\cap M$. Conversely, a pair in $A\cap M$ is a component with
+two ports. This proves (i).
+
+For (ii), suppose that $p\notin M$ and that neither matching closes $M$. By (i) there
+are pairs $p_1\in A_1\cap M$ and $p_2\in A_2\cap M$, and both differ from $p$. Hence
+$p_1$ and $p_2$ belong to the matchings $A_1\setminus\{p\}$ and $A_2\setminus\{p\}$
+of the same four ports. These matchings are different, so they have no common pair,
+and every pair of one has exactly one port in common with every pair of the other.
+Thus $p_1$ and $p_2$ are two different pairs of $M$ with a common port, which is
+impossible. For (iii), suppose that no member closes $M$. By (ii) the matching $M$
+contains $p$ and $q$, which are different pairs with a common port. This is again
+impossible.
+\end{proof}
+
+The last fact compares two partitions of the ports that differ by an interchange of
+two ports.
+
+\begin{lemma}[Interchanging two ports]\label{finite:cross}
+Let a set $S$ of ports be the disjoint union of $S_1$ and $S_2$, let $a\in S_1$ and
+$b\in S_2$, and put $S_1'=(S_1\setminus\{a\})\cup\{b\}$ and
+$S_2'=(S_2\setminus\{b\})\cup\{a\}$. Let $M$ be a perfect matching of $S$ in which no
+pair joins $S_1$ to $S_2$.
+\begin{enumerate}
+\item Some pair of $M$ joins $S_1'$ to $S_2'$.
+\item Let $M_1'$ and $M_2'$ be the matchings of $S_1'$ and $S_2'$ that arise from the
+pairs of $M$ in $S_1$ and in $S_2$ when $a$ is replaced by $b$ and $b$ is replaced by
+$a$, respectively. If $A_1$ closes $M_1'$ and $A_2$ closes $M_2'$, then
+$A_1\cup A_2$ closes $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\{a,s\}$ and $\{b,t\}$ be the pairs of $M$ that contain $a$ and $b$. Then
+$s\in S_1\setminus\{a\}\subseteq S_1'$ and $a\in S_2'$, which proves (i). In (ii) the
+matching $M_1'$ contains $\{b,s\}$, the matching $M_2'$ contains $\{a,t\}$, and $M$
+is obtained from $M_1'\cup M_2'$ by replacing these two pairs by $\{a,s\}$ and
+$\{b,t\}$. The multigraph $\Gamma(A_1\cup A_2,M_1'\cup M_2')$ consists of two cycles,
+one through $\{b,s\}$ and one through $\{a,t\}$. Deleting these two edges leaves two
+paths, one with ends $b,s$ and one with ends $a,t$. The edges $\{a,s\}$ and $\{b,t\}$
+join them to a single cycle.
+\end{proof}
+
+\subsection{Two triangles joined by a bridge}\label{s:barbell}
+
+Let $G$ consist of two disjoint triangles $acb$ and $edf$ and the edge $cd$. The
+vertices $c$ and $d$ are cut vertices, and each of $a,b,e,f$ is eligible. The next
+proposition proves \cref{th:root} for this graph.
+
+\begin{proposition}[Two triangles and a bridge]\label{finite:barbell}
+The order $a<c<e<d<b<f$ of $G$ is flexible. Consequently, for every eligible vertex
+$x$ of $G$ there is a flexible order of $G$ with smallest vertex $x$.
+\end{proposition}
+
+The second assertion follows from the first, because an automorphism of $G$ maps $a$
+to any prescribed vertex among $a,b,e,f$. The proof of the first assertion combines
+local choices in the two triangles, which we now describe.
+
+\subhead{Local choices in a triangle}
+Let $T$ be a triangle with the order $\alpha<\gamma<\beta$. We consider arms at the
+six starts of $T$ together with one further path, which begins at $\gamma$ and
+belongs to an additional port $\zeta$. The port $\zeta$ stands for an arm that enters
+$T$ at $\gamma$ from outside. Exactly one of the starts $\alpha^+,\gamma^+,\beta^-$
+is the \emph{departing} start. Its word in $T$ ends at $\gamma$, where its arm leaves
+$T$. The starts $\alpha^-$ and $\beta^+$ always have the trivial words $\alpha$ and
+$\beta$. \cref{finite:tab-triangle} lists eleven choices of the remaining words, and
+its last column lists the pairs of ports other than the departing start whose words
+end at the same vertex.
+
+\tabletitle{finite:tab-triangle}{Local choices in a triangle.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cccccccl@{}}
+\toprule
+Row&Departing&$\alpha^+$&$\gamma^-$&$\gamma^+$&$\beta^-$&$\zeta$&Pairs\\
+\midrule
+$\mathrm A_0$&$\alpha^+$&$\alpha\beta\gamma$&$\gamma\alpha$&$\gamma\beta$&$\beta\alpha\gamma$&$\gamma$&$\alpha^-\gamma^-,\ \beta^+\gamma^+,\ \beta^-\zeta$\\
+$\mathrm A_1$&$\alpha^+$&$\alpha\beta\gamma$&$\gamma$&$\gamma\beta$&$\beta\alpha\gamma$&$\gamma\alpha$&$\alpha^-\zeta,\ \beta^+\gamma^+,\ \gamma^-\beta^-$\\
+$\mathrm A_2$&$\alpha^+$&$\alpha\beta\gamma$&$\gamma\alpha$&$\gamma$&$\beta\alpha\gamma$&$\gamma\beta$&$\alpha^-\gamma^-,\ \beta^+\zeta,\ \gamma^+\beta^-$\\
+$\mathrm A_3$&$\alpha^+$&$\alpha\beta\gamma$&$\gamma$&$\gamma$&$\beta\gamma\alpha$&$\gamma\alpha\beta$&$\alpha^-\beta^-,\ \beta^+\zeta,\ \gamma^-\gamma^+$\\
+\addlinespace[2pt]
+$\mathrm B_0$&$\gamma^+$&$\alpha\beta\gamma$&$\gamma\alpha$&$\gamma$&$\beta\alpha\gamma$&$\gamma\beta$&$\alpha^-\gamma^-,\ \beta^+\zeta,\ \alpha^+\beta^-$\\
+$\mathrm B_1$&$\gamma^+$&$\alpha\beta\gamma$&$\gamma$&$\gamma$&$\beta\gamma\alpha$&$\gamma\alpha\beta$&$\alpha^-\beta^-,\ \beta^+\zeta,\ \alpha^+\gamma^-$\\
+$\mathrm B_2$&$\gamma^+$&$\alpha\gamma\beta$&$\gamma$&$\gamma$&$\beta\alpha\gamma$&$\gamma\beta\alpha$&$\alpha^-\zeta,\ \beta^+\alpha^+,\ \gamma^-\beta^-$\\
+\addlinespace[2pt]
+$\mathrm V_0$&$\beta^-$&$\alpha\beta\gamma$&$\gamma\alpha$&$\gamma\beta$&$\beta\alpha\gamma$&$\gamma$&$\beta^+\gamma^+,\ \alpha^-\gamma^-,\ \alpha^+\zeta$\\
+$\mathrm V_1$&$\beta^-$&$\alpha\beta\gamma$&$\gamma\alpha$&$\gamma$&$\beta\alpha\gamma$&$\gamma\beta$&$\beta^+\zeta,\ \alpha^-\gamma^-,\ \gamma^+\alpha^+$\\
+$\mathrm V_2$&$\beta^-$&$\alpha\beta\gamma$&$\gamma$&$\gamma\beta$&$\beta\alpha\gamma$&$\gamma\alpha$&$\beta^+\gamma^+,\ \alpha^-\zeta,\ \gamma^-\alpha^+$\\
+$\mathrm V_3$&$\beta^-$&$\alpha\gamma\beta$&$\gamma$&$\gamma$&$\beta\alpha\gamma$&$\gamma\beta\alpha$&$\beta^+\alpha^+,\ \alpha^-\zeta,\ \gamma^+\gamma^-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row has the following properties, which are read off from its words. The words
+of $\alpha^+,\gamma^-,\gamma^+,\beta^-$ are arms of $T$ at these starts, and the word
+of $\zeta$ is a path that starts at $\gamma$. The seven words, including the two
+trivial ones, use every edge of $T$ exactly twice. The word of the departing start
+ends at $\gamma$, and of the other six words exactly two end at each of
+$\alpha,\gamma,\beta$, with the pairs of the last column. The row $\mathrm V_i$ is
+obtained from $\mathrm A_i$ by interchanging $\alpha$ and $\beta$ and reversing all
+signs.
+
+Let $\mathcal A$, $\mathcal B$ and $\mathcal V$ be the sets of matchings in the last
+column of the rows $\mathrm A_i$, $\mathrm B_i$ and $\mathrm V_i$. They are perfect
+matchings of the six ports that remain when the departing start $\alpha^+$,
+$\gamma^+$ or $\beta^-$, respectively, is omitted. The next lemma states which
+matchings of these ports they close.
+
+\begin{lemma}[Triangle rows]\label{finite:triangle}
+Let $M$ be a perfect matching of the six ports in question.
+\begin{enumerate}
+\item The set $\mathcal A$ is flexible. If $\{\beta^+,\gamma^+\}\notin M$, then $M$
+is closed by the matching of $\mathrm A_0$ or of $\mathrm A_1$. If
+$\{\alpha^-,\gamma^-\}\notin M$, then $M$ is closed by the matching of $\mathrm A_0$
+or of $\mathrm A_2$.
+\item The set $\mathcal V$ is flexible.
+\item Some member of $\mathcal B$ closes $M$ unless
+$M=\{\beta^+\zeta,\ \gamma^-\beta^-,\ \alpha^-\alpha^+\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The matchings of $\mathrm A_0$ and $\mathrm A_1$ are different and have the common
+pair $\beta^+\gamma^+$, and those of $\mathrm A_0$ and $\mathrm A_2$ are different
+and have the common pair $\alpha^-\gamma^-$. This gives the last two assertions of
+(i) by \cref{finite:six}(ii). If none of the three matchings closes $M$, then $M$
+contains $\beta^+\gamma^+$ and $\alpha^-\gamma^-$, hence also the pair
+$\beta^-\zeta$ of the two remaining ports. In this case $M$ has no pair in common
+with the matching of $\mathrm A_3$, which closes $M$ by \cref{finite:six}(i). Part
+(ii) follows from (i) by the interchange of $\alpha$ and $\beta$ with a reversal of
+signs.
+
+For (iii), the matchings of $\mathrm B_0$ and $\mathrm B_1$ are different and have
+the common pair $\beta^+\zeta$. If no member of $\mathcal B$ closes $M$, then
+$\beta^+\zeta\in M$, and $M$ has a pair in common with
+$\{\alpha^-\zeta,\ \beta^+\alpha^+,\ \gamma^-\beta^-\}$. Since $\beta^+$ and $\zeta$
+are paired with each other in $M$, this pair is $\gamma^-\beta^-$. The remaining pair
+of $M$ is $\alpha^-\alpha^+$.
+\end{proof}
+
+\subhead{Combination of two rows}
+We apply the local choices on both sides of the bridge $cd$. On the left triangle we
+take $(\alpha,\gamma,\beta)=(a,c,b)$ with the given order. On the right triangle we
+take $(\alpha,\gamma,\beta)=(f,d,e)$ with the reversed order, in which $f$ is
+smallest and $e$ is greatest. Thus on the right the symbols
+\[
+  \alpha^-,\ \alpha^+,\ \gamma^-,\ \gamma^+,\ \beta^-,\ \beta^+
+  \quad\text{stand for}\quad
+  f^+,\ f^-,\ d^+,\ d^-,\ e^+,\ e^- .
+\]
+An arm at one of these starts in the reversed order of $edf$ is an arm at the
+corresponding start in the given order.
+
+Choose a row for the left triangle and a row for the right triangle, and let $\delta$
+and $\varepsilon$ be their departing starts. Every start other than $\delta$ and
+$\varepsilon$ receives its word in the chosen row. The arm at $\delta$ is the
+concatenation of its word, which ends at $c$, the edge $cd$, and the word of $\zeta$
+in the right row, which starts at $d$. The arm at $\varepsilon$ is the concatenation
+of its word, which ends at $d$, the edge $dc$, and the word of $\zeta$ in the left
+row. We call the resulting family a \emph{combination} of the two rows. The next
+lemma says when it is a system.
+
+\begin{lemma}[Combinations]\label{finite:combine}
+Assume both of the following conditions.
+\begin{enumerate}
+\item $\delta=a^+$ or $\delta=c^+$; or $\delta=b^-$ and the right row is one of
+$\mathrm A_0,\mathrm A_2$.
+\item $\varepsilon=f^-$; or $\varepsilon=d^-$ and the left row is one of
+$\mathrm A_0,\mathrm A_1$.
+\end{enumerate}
+Then the combination is a system on $G$. Its terminal matching is the union of the
+matchings of the two rows, where $\zeta$ stands for $\varepsilon$ in the left row and
+for $\delta$ in the right row.
+\end{lemma}
+
+\begin{proof}
+Each word is a path, because the two triangles are disjoint. The arm at $\delta$
+visits only vertices of $\{d,e,f\}$ after it leaves the left triangle. All of these
+are greater than $a$ and $c$, which gives the sign condition for $a^+$ and $c^+$. For
+$\delta=b^-$ the word of $\zeta$ in the right row is $\gamma$ or $\gamma\beta$, that
+is, $d$ or $de$, and $d,e<b$. The arm at $\varepsilon$ visits only vertices of
+$\{a,b,c\}$ after it leaves the right triangle. All of these are smaller than $f$.
+For $\varepsilon=d^-$ the word of $\zeta$ in the left row is $\gamma$ or
+$\gamma\alpha$, that is, $c$ or $ca$, and $a,c<d$. The other arms satisfy their sign
+conditions by the choice of the rows.
+
+Every edge of a triangle lies on exactly two arms by the property of the rows, and
+$cd$ lies on the arms at $\delta$ and $\varepsilon$ only. The arm at $\varepsilon$
+ends at the last vertex of the word of $\zeta$ on the left, and the arm at $\delta$
+ends at the last vertex of the word of $\zeta$ on the right. Hence exactly two arms
+end at each vertex, and the terminal matching is as stated.
+\end{proof}
+
+\begin{proof}[Proof of \cref{finite:barbell}]
+Let $M$ be a perfect matching of $\signset(G)$. Consider first the combinations of
+two rows of type $\mathrm A$, for which $\delta=a^+$ and $\varepsilon=f^-$. Their
+terminal matchings are the unions of a member of $\mathcal A$ on the group
+\[
+  S_L=\{a^-,c^-,c^+,b^-,b^+,f^-\}\quad\text{and one on}\quad
+  S_R=\{f^+,d^+,d^-,e^+,e^-,a^+\},
+\]
+where $f^-$ is the port $\zeta$ of the left triangle and $a^+$ is the port $\zeta$ of
+the right one. The two choices are independent, and both sets are flexible by
+\cref{finite:triangle}(i). If a pair of $M$ joins $S_L$ to $S_R$, then
+\cref{lem:choices} gives a combination that closes $M$.
+
+Suppose from now on that no pair of $M$ joins $S_L$ to $S_R$, and let $M_L$ and $M_R$
+be the sets of pairs of $M$ in $S_L$ and in $S_R$. We write them in the names
+$\alpha^-,\gamma^-,\gamma^+,\beta^-,\beta^+,\zeta$ of the respective triangle. We
+change one departing start and apply \cref{finite:cross}(ii). There are three cases.
+
+\case{$\alpha^-\gamma^-\notin M_R$} Take $\delta=b^-$ and $\varepsilon=f^-$, with a
+row of type $\mathrm V$ on the left and one of the rows $\mathrm A_0,\mathrm A_2$ on
+the right. These combinations are systems by \cref{finite:combine}. Compared with the
+groups above, $b^-$ and $a^+$ are interchanged. The matching $M_L'$ of
+\cref{finite:cross}(ii) arises from $M_L$ when $\beta^-$ is replaced by $\alpha^+$,
+and it is closed by a member of $\mathcal V$. In the matching $M_R'$ the start $b^-$
+replaces $a^+$ as the port $\zeta$, so $M_R'$ is given by the same pairs of names as
+$M_R$. It does not contain $\alpha^-\gamma^-$, so it is closed by the matching of
+$\mathrm A_0$ or $\mathrm A_2$. By \cref{finite:cross}(ii) the corresponding
+combination closes $M$.
+
+\case{$\alpha^-\gamma^-\in M_R$ and
+$M_L\ne\{\beta^+\zeta,\ \gamma^-\beta^-,\ \alpha^-\gamma^+\}$} Take $\delta=c^+$ and
+$\varepsilon=f^-$, with a row of type $\mathrm B$ on the left and a row of type
+$\mathrm A$ on the right. Now $c^+$ and $a^+$ are interchanged. The matching $M_L'$
+arises from $M_L$ when $\gamma^+$ is replaced by $\alpha^+$, so it differs from
+$\{\beta^+\zeta,\ \gamma^-\beta^-,\ \alpha^-\alpha^+\}$ and is closed by a member of
+$\mathcal B$ by \cref{finite:triangle}(iii). The matching $M_R'$ is closed by a
+member of $\mathcal A$. Again \cref{finite:cross}(ii) applies.
+
+\case{$\alpha^-\gamma^-\in M_R$ and
+$M_L=\{\beta^+\zeta,\ \gamma^-\beta^-,\ \alpha^-\gamma^+\}$} Take $\delta=a^+$ and
+$\varepsilon=d^-$, with one of the rows $\mathrm A_0,\mathrm A_1$ on the left and a
+row of type $\mathrm B$ on the right. These combinations are systems by
+\cref{finite:combine}. Now $f^-\in S_L$ and $d^-\in S_R$ are interchanged. The start
+$d^-$ replaces $f^-$ as the port $\zeta$ on the left, so $M_L'$ is given by the same
+pairs of names as $M_L$. It contains $\beta^+\zeta$ and therefore does not contain
+$\beta^+\gamma^+$, so it is closed by the matching of $\mathrm A_0$ or $\mathrm A_1$.
+The matching $M_R'$ arises from $M_R$ when $\gamma^+$ is replaced by $\alpha^+$. It
+still contains the pair $\alpha^-\gamma^-$, so it is different from the exceptional
+matching of \cref{finite:triangle}(iii), and a member of $\mathcal B$ closes it. By
+\cref{finite:cross}(ii) the corresponding combination closes $M$.
+\end{proof}
+
+\subsection{A chain of three triangles}\label{s:chain}
+
+Let $G$ be the graph on seven vertices that consists of the three triangles $avb$,
+$xvu$ and $cud$. The triangle $xvu$ meets the other two in the cut vertices $v$ and
+$u$, respectively. The next proposition treats this graph with the root $x$; it is
+used once, in \cref{s:smallcut}.
+
+\begin{proposition}[Three triangles]\label{finite:chain}
+The order $x<a<v<c<u<b<d$ of $G$ is flexible.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a perfect matching of $\signset(G)$.
+
+\case{$\{x^-,v^-\}\notin M$} The graph $G-x$ consists of the triangles $avb$ and
+$cud$ and the edge $vu$. In the order $a<v<c<u<b<d$ it is the ordered graph of
+\cref{finite:barbell}, where $a,v,c,u,b,d$ play the roles of $a,c,e,d,b,f$. Let
+$\Sigma$ be a system on $G-x$ in this order. We define a family $\Sigma'$ on $G$ by
+\[
+  \Sigma'_{x^-}=x,\qquad \Sigma'_{v^-}=vx,\qquad
+  \Sigma'_{x^+}=xu\,\Sigma_{u^-},\qquad \Sigma'_{u^-}=uxv\,\Sigma_{v^-},
+\]
+and $\Sigma'_s=\Sigma_s$ for all other starts $s$. The arm at $x^+$ is a path because
+$\Sigma_{u^-}$ avoids $x$, and all its later vertices are greater than $x$. The
+vertices of $\Sigma_{v^-}$ are smaller than or equal to $v$, hence smaller than $u$,
+and they are different from $x$. Thus the word at $u^-$ is a path that satisfies the
+sign condition. The edge $xu$ lies on the arms at $x^+$ and $u^-$, the edge $xv$ lies
+on the arms at $v^-$ and $u^-$, and every edge of $G-x$ is used as often as in
+$\Sigma$. The arms at $x^-$ and $v^-$ end at $x$, and the arms at $x^+$ and $u^-$ end
+at the terminal vertices of $\Sigma_{u^-}$ and $\Sigma_{v^-}$, respectively. Hence
+$\Sigma'$ is a system on $G$.
+
+The pair $\{x^-,v^-\}$ at $x$ does not belong to $M$, and we suppress it. The
+matching of the other starts that remains from $A(\Sigma')$ becomes $A(\Sigma)$ when
+$x^+$ is renamed $u^-$ and $u^-$ is renamed $v^-$. Under this renaming the current
+matching is a perfect matching of $\signset(G-x)$. By \cref{finite:barbell} some
+$\Sigma$ closes it, and by \cref{finite:suppress}(i) the corresponding $\Sigma'$
+closes $M$.
+
+\case{$\{x^-,v^-\}\in M$} We use the rows of \cref{finite:tab-triangle} on the
+triangle $avb$ with $(\alpha,\gamma,\beta)=(a,v,b)$ in the given order, and on the
+triangle $duc$ with $(\alpha,\gamma,\beta)=(d,u,c)$ in the reversed order. On the
+right the symbols $\alpha^-,\alpha^+,\gamma^-,\beta^-,\beta^+$ stand for
+$d^+,d^-,u^+,c^+,c^-$. The word of $\gamma^+$ on the right is used as the last part
+of another arm, as described below. Choose a row of type $\mathrm A$ or $\mathrm V$
+on the left, with departing start $\delta\in\{a^+,b^-\}$, and a row of type
+$\mathrm A$ on the right, with departing start $d^-$. Write $Z_L$ and $Z_R$ for the
+words of $\zeta$ in the left and the right row, and $Q_R$ for the word of $\gamma^+$
+in the right row. The path $Z_L$ starts at $v$, and the paths $Z_R$ and $Q_R$ start
+at $u$. We define the arms as follows.
+\begin{enumerate}
+\item The arms at $x^-$ and $u^-$ are $x$ and $ux$.
+\item The arm at $d^-$ is the word of $d^-$ in the right row, which is $dcu$,
+followed by the path $uxv$ and by $Z_L$.
+\item The arm at $x^+$ is $xvu$ followed by $Z_R$.
+\item The arm at $\delta$ is its word in the left row, which is $abv$ or $bav$,
+followed by the edge $vu$ and by $Q_R$.
+\item The starts $a^\pm,b^\pm,v^\pm$ other than $\delta$ have their words in the left
+row, and $d^+,u^+,c^+,c^-$ have their words in the right row.
+\end{enumerate}
+
+We verify that this is a system. The arm at $d^-$ consists of $d,c,u,x,v$ and
+possibly further vertices of $\{a,b\}$. It is a path, and $d$ is the greatest vertex.
+The arm at $x^+$ visits $x,v,u$ and possibly further vertices of $\{c,d\}$. It is a
+path, and $x$ is the smallest vertex. In every row of type $\mathrm A$ the word of
+$\gamma^+$ is $\gamma$ or $\gamma\beta$, so $Q_R$ is $u$ or $uc$. Hence the arm at
+$\delta$ is a path. All its later vertices are greater than $a$ if $\delta=a^+$, and
+they are smaller than $b$ if $\delta=b^-$, since $a,v,c,u<b$. The arm at $u^-$ and
+the arms in (v) satisfy their sign conditions. The edges of $avb$ and $cud$ lie on
+exactly two arms each by the property of the rows. The edge $xv$ lies on the arms at
+$d^-$ and $x^+$, the edge $xu$ lies on those at $u^-$ and $d^-$, and the edge $vu$
+lies on those at $x^+$ and $\delta$. The arms at $x^-$ and $u^-$ end at $x$. At the
+vertices $a,v,b$ the terminal vertices are those of the left row with $\zeta$
+replaced by $d^-$. At $c,u,d$ they are those of the right row with $\zeta$ replaced
+by $x^+$ and $\gamma^+$ replaced by $\delta$. So exactly two arms end at every
+vertex.
+
+The pair $\{x^-,u^-\}$ at $x$ is not in $M$, because $x^-$ is paired with $v^-$ in
+$M$. We suppress it. The remaining twelve starts are divided into two groups. For
+$\delta=a^+$ they are
+\[
+  S_L=\{a^-,v^-,v^+,b^-,b^+,d^-\},\qquad S_R=\{d^+,u^+,c^+,c^-,x^+,a^+\},
+\]
+and for $\delta=b^-$ the starts $b^-$ and $a^+$ are interchanged. In both cases the
+two rows are chosen independently. On the left they give the set $\mathcal A$ for
+$\delta=a^+$ and the set $\mathcal V$ for $\delta=b^-$, and on the right they give
+the set $\mathcal A$. All these sets are flexible by \cref{finite:triangle}. By
+\cref{finite:cross}(i) the current matching has a pair that joins the two groups for
+at least one of the two values of $\delta$. For this value \cref{lem:choices} gives
+two rows whose terminal matching closes the current matching, and
+\cref{finite:suppress}(i) shows that the resulting system closes $M$.
+\end{proof}
+
+\subsection{Two-connected graphs of orders five and six}\label{s:tinycore}
+
+Let $G$ be a $2$-connected graph with five or six vertices, and let $x$ be an
+eligible vertex of $G$. We put
+\[
+  H=G-x\qquad\text{and}\qquad X=N(x).
+\]
+Then $H$ is connected and $2\le|X|<|V(H)|$, since $G$ is $2$-connected and $x$ has a
+non-neighbour. We look for a flexible order of $G$ with smallest vertex $x$.
+
+Suppose that $H$ has a cut vertex, and let $B$ be an end block of $H$ with the cut
+vertex $c$. Since $G-c$ is connected and $x$ is the only vertex outside $B$ that can
+be adjacent to $B-c$ in $G-c$, the set $X$ contains a vertex of $B-c$. In particular,
+every leaf of $H$ belongs to $X$. If $H$ is complete, then $X$ is a nonempty proper
+subset of the clique $H$, and \cref{prop:dense}(ii), with $x$ in the role of the
+vertex $0$ and $m=|V(H)|\in\{4,5\}$, gives a flexible order with smallest vertex $x$.
+
+We settle order five in this subsection. For order six we distinguish the graphs $H$
+by their blocks if $H$ has a cut vertex, and by their complements if $H$ is
+$2$-connected. In the latter case every vertex of $H$ has degree at least two in $H$,
+so the complement of $H$ has maximum degree at most two.
+
+\subhead{Notation for systems}
+In the rest of the section the vertices of the ordered graphs are usually the digits
+$0,1,\ldots,n-1$ in their natural order. We write $L_i$ and $R_i$ for the starts
+$i^-$ and $i^+$, and also for the arms at these starts. Thus $R_1=\txt{132}$ means
+that the arm at $1^+$ is the path $132$. The \emph{target} of a start is the terminal
+vertex of its arm, that is, the last letter of its word. Sums of edges record
+multiplicities: the statement that some arms use $2(01+12)+34$ means that each of the
+edges $01$ and $12$ is used twice by them, the edge $34$ is used once, and no other
+edge is used. The edges $ij$ and $ji$ are the same.
+
+\subhead{Two induced paths}
+The first construction for order five joins two induced paths on three vertices.
+
+\begin{lemma}[Two induced paths]\label{finite:paths}
+Let $x,y,z,s,t$ be the vertices of a graph $G$ of order five. If $xyz$ and $zst$ are
+induced paths of $G$, then the order $x<y<z<s<t$ is flexible.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:trees} the orders $x<y<z$ and $z<s<t$ of the two paths are flexible. The
+vertex $z$ is adjacent to $s$, so it is the greatest of $x,y,z$ that has a neighbour
+in $\{s,t\}$. \cref{lem:greatest}, with $D$ the path $xyz$ and $R=\{s,t\}$, gives the
+assertion. It includes all edges between $\{x,y\}$ and $\{s,t\}$.
+\end{proof}
+
+\subhead{The complete bipartite graph $K_{2,3}$}
+The next construction treats $K_{2,3}$ and the graph obtained from it by an edge
+inside the class of three vertices.
+
+\begin{lemma}\label{finite:kttp}
+Let $G$ be the graph on $0,1,2,3,4$ with the edges
+\[
+  01,\ 02,\ 04,\ 13,\ 23,\ 34
+\]
+and possibly the further edge $12$. The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $\signset(G)$. In all systems below $L_0=\txt{0}$
+and $R_4=\txt{4}$. The remaining words are given in the text and in
+\cref{finite:tab-kttp}, in which every row lists three words and their targets. Each
+word there is a path of $G$ and satisfies the sign condition of its start. In every
+part of the table the four rows have the same three targets in different positions.
+The first and the second row differ by an exchange between two targets, and so do the
+third and the fourth, the first and the third, and the second and the fourth. These
+exchanges are listed below the respective part. At every row two different pairs of
+the three targets can be exchanged in this way, so the exchanges connect the three
+targets.
+
+\tabletitle{finite:tab-kttp}{Words for \cref{finite:kttp}. The line below each part
+gives the targets exchanged between rows 1 and 2, rows 3 and 4, rows 1 and 3, and
+rows 2 and 4.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cccc@{\hspace{2.4em}}cccc@{}}
+\toprule
+\multicolumn{4}{c}{(a)}&\multicolumn{4}{c}{(b)}\\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+$R_0$&$R_1$&$L_4$&Targets&$R_0$&$R_1$&$L_4$&Targets\\
+\midrule
+\txt{043}&\txt{1}&\txt{40132}&\txt{312}&\txt{0431}&\txt{12}&\txt{40123}&\txt{123}\\
+\txt{0432}&\txt{1}&\txt{4013}&\txt{213}&\txt{0431}&\txt{123}&\txt{4012}&\txt{132}\\
+\txt{043}&\txt{132}&\txt{401}&\txt{321}&\txt{04312}&\txt{1}&\txt{40123}&\txt{213}\\
+\txt{0432}&\txt{13}&\txt{401}&\txt{231}&\txt{04312}&\txt{123}&\txt{401}&\txt{231}\\
+\multicolumn{4}{c}{$23,\ 23,\ 12,\ 13$}&\multicolumn{4}{c}{$23,\ 13,\ 12,\ 12$}\\
+\midrule
+\multicolumn{4}{c}{(c)}&\multicolumn{4}{c}{(d)}\\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+$R_1$&$R_2$&$L_4$&Targets&$R_1$&$R_2$&$R_3$&Targets\\
+\midrule
+\txt{123}&\txt{234}&\txt{402}&\txt{342}&\txt{12}&\txt{234}&\txt{3}&\txt{243}\\
+\txt{1234}&\txt{23}&\txt{402}&\txt{432}&\txt{1234}&\txt{2}&\txt{3}&\txt{423}\\
+\txt{12}&\txt{234}&\txt{4023}&\txt{243}&\txt{12}&\txt{23}&\txt{34}&\txt{234}\\
+\txt{1234}&\txt{2}&\txt{4023}&\txt{423}&\txt{123}&\txt{2}&\txt{34}&\txt{324}\\
+\multicolumn{4}{c}{$34,\ 24,\ 23,\ 23$}&\multicolumn{4}{c}{$24,\ 23,\ 34,\ 34$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\case{$\{L_0,L_2\}\notin M$} Set $L_1=\txt{1}$, $L_2=\txt{20}$ and $L_3=\txt{3102}$,
+and choose
+\[
+  (R_2,R_3)=(\txt{234},\txt{3})\quad\text{or}\quad(\txt{23},\txt{34}).
+\]
+These arms use $2(02)+01+13+23+34$. Independently of this choice, take the words
+$R_0,R_1,L_4$ from a row of part (a) if $12$ is absent, and from a row of part (b) if
+$12$ is present. The words of each row of part (a) use $2(04)+01+13+23+34$, and those
+of each row of part (b) use $2(04+12)+01+13+23+34$. Hence every edge is used twice.
+The arms with target $0$ are $L_0$ and $L_2$. The targets of $L_1,L_3,R_4$ are
+$1,2,4$, those of $R_2,R_3$ are $3$ and $4$ in some order, and those of
+$R_0,R_1,L_4$ are $1,2,3$ in some order. So every vertex is the target of exactly two
+starts.
+
+The pair $\{L_0,L_2\}$ at $0$ is common to all these systems and does not belong to
+$M$. The two choices of $(R_2,R_3)$ differ by an exchange between $3$ and $4$, and the
+exchanges in the table connect $1,2,3$. By \cref{finite:exchange} with
+$U=\{1,2,3,4\}$ one of the systems closes $M$.
+
+\case{$\{L_0,L_2\}\in M$ and $12$ is absent} Set $L_1=\txt{1}$ and $L_2=\txt{201}$,
+and make the following three choices independently.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Starts&First choice&Second choice&Targets&Edges used\\
+\midrule
+$(L_3,L_4)$&$(\txt{310},\txt{402})$&$(\txt{3102},\txt{40})$&$0,2$&$01+02+04+13$\\
+$(R_0,R_1)$&$(\txt{0432},\txt{13})$&$(\txt{043},\txt{132})$&$2,3$&$04+13+23+34$\\
+$(R_2,R_3)$&$(\txt{234},\txt{3})$&$(\txt{23},\txt{34})$&$3,4$&$23+34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both choices in a row use the edges in the last column. Together with the arm
+$\txt{201}$ they use every edge twice. The targets of $L_0,L_1,L_2,R_4$ are
+$0,1,1,4$, so every vertex is the target of exactly two starts. The pair at $1$ is
+$\{L_1,L_2\}$ in all these systems. It does not belong to $M$, because $M$ pairs
+$L_2$ with $L_0$. The two choices in each row differ by an exchange between the two
+targets of the row, and these exchanges connect $0,2,3,4$. \cref{finite:exchange}
+with $U=\{0,2,3,4\}$ gives a system that closes $M$.
+
+\case{$\{L_0,L_2\}\in M$, $\{L_1,L_3\}\notin M$ and $12$ is present} Set
+\[
+  L_1=\txt{1},\quad L_2=\txt{201},\quad L_3=\txt{310},\quad
+  R_0=\txt{04312},\quad R_3=\txt{3},
+\]
+and take $R_1,R_2,L_4$ from a row of part (c). The arms just listed use
+$2(01+13)+02+04+34+12$, and the words of each row use $02+04+12+2(23)+34$. So every
+edge is used twice. The pairs at $0$ and $1$ are $\{L_0,L_3\}$ and $\{L_1,L_2\}$. The
+targets of $R_0,R_3,R_4$ are $2,3,4$, and those of $R_1,R_2,L_4$ are $2,3,4$ in some
+order. So every vertex is the target of exactly two starts. Let $B$ consist of the
+pairs at $0$ and $1$. Since $\{L_0,L_2\}\in M$, a cycle of $(\signset(G),M\sqcup B)$
+would contain the path $L_3L_0L_2L_1$ and hence the pair $\{L_1,L_3\}$ of $M$, which
+is excluded. Hence there is no cycle. The exchanges in the table connect $2,3,4$, and
+\cref{finite:exchange} with $U=\{2,3,4\}$ applies.
+
+\case{$\{L_0,L_2\},\{L_1,L_3\}\in M$ and $12$ is present} Set
+\[
+  L_1=\txt{10},\quad L_2=\txt{2},\quad L_3=\txt{3201},\quad
+  L_4=\txt{40213},\quad R_0=\txt{0431},
+\]
+and take $R_1,R_2,R_3$ from a row of part (d). The arms just listed use
+$2(01+02+04+13)+12+23+34$, and the words of each row use $12+23+34$. So every edge is
+used twice. The pairs at $0$ and $1$ are $\{L_0,L_1\}$ and $\{L_3,R_0\}$. The targets
+of $L_2,L_4,R_4$ are $2,3,4$, and those of $R_1,R_2,R_3$ are $2,3,4$ in some order.
+So every vertex is the target of exactly two starts. Let $B$ consist of the pairs at
+$0$ and $1$. In $(\signset(G),M\sqcup B)$ the component of $L_0$ contains the path
+$L_2L_0L_1L_3R_0$, which covers all starts in the pairs of $B$, and $L_2$ is not
+covered by $B$. So there is no cycle. The exchanges in the table connect $2,3,4$, and
+\cref{finite:exchange} with $U=\{2,3,4\}$ applies.
+\end{proof}
+
+\subhead{A diamond with both vertices of degree two adjacent to the root}
+The last construction for order five concerns a diamond, that is, the graph
+obtained from $K_4$ by deleting one edge. Its vertices of degree three are called
+\emph{high} and its vertices of degree two are called \emph{low}.
+
+\begin{lemma}\label{finite:diamond}
+Let $G$ be the graph on $0,1,2,3,4$ with the edges
+\[
+  01,\ 02,\ 12,\ 13,\ 23,\ 04,\ 34
+\]
+and possibly the further edge $24$. The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $\signset(G)$. In all systems below $L_0=\txt{0}$
+and $R_4=\txt{4}$, and
+\begin{equation}\label{finite:low}
+  (L_1,L_2)=(\txt{10},\txt{21})\quad\text{or}\quad(\txt{1},\txt{210}).
+\end{equation}
+Both choices use $01+12$ and have the targets $0$ and $1$ in some order.
+
+\case{$24$ is absent} Set $L_3=\txt{3102}$. Choose
+$(R_2,R_3)=(\txt{234},\txt{3})$ or $(\txt{23},\txt{34})$, choose one of the two
+alternatives in \eqref{finite:low}, and choose a row of the following table. The three
+choices are independent.
+\begin{center}\smalltable
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$R_0$&$R_1$&$L_4$&Targets\\
+\midrule
+\txt{0431}&\txt{12}&\txt{4023}&\txt{123}\\
+\txt{0432}&\txt{1}&\txt{40213}&\txt{213}\\
+\txt{0432}&\txt{13}&\txt{4021}&\txt{231}\\
+\txt{0431}&\txt{123}&\txt{402}&\txt{132}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The words are paths of $G$ that satisfy the sign conditions. Each row of the table
+uses $2(04)+02+12+13+23+34$, the arm $L_3$ uses $01+02+13$, the arms $R_2,R_3$ use
+$23+34$, and $L_1,L_2$ use $01+12$. So every edge is used twice. The targets of
+$L_0,L_3,R_4$ are $0,2,4$, those of $L_1,L_2$ are $0,1$, those of $R_2,R_3$ are
+$3,4$, and those of $R_0,R_1,L_4$ are $1,2,3$, in some order in each of the last
+three cases. So every vertex is the target of exactly two starts.
+
+The passages from row 1 to row 2, from row 2 to row 3, from row 3 to row 4 and from
+row 4 to row 1 are exchanges between the targets $12$, $13$, $12$ and $23$,
+respectively. At every row the passages to the two neighbouring rows exchange two
+different pairs of targets, so they connect $1,2,3$. The other two choices give
+exchanges between $0$ and $1$ and between $3$ and $4$. Hence the exchanges connect
+all five vertices, and the set of these systems is flexible by \cref{cor:exchange}.
+
+\case{$24$ is present} In \eqref{finite:low} the pair at $0$ is $\{L_0,L_1\}$ for the
+first alternative and $\{L_0,L_2\}$ for the second. At least one of these pairs is
+not in $M$. We fix such an alternative and suppress the pair at $0$. Let
+$E\in\{L_1,L_2\}$ be the other start, whose arm ends at $1$. If $\{E,R_0\}$ is not a
+pair of the current matching, we take the remaining words from the first half of
+\cref{finite:tab-diamond}, and otherwise from the second half.
+
+\tabletitle{finite:tab-diamond}{Words for \cref{finite:diamond} with the edge $24$. The
+last column gives the pairs of the six remaining starts.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccccl@{}}
+\toprule
+$R_0$&$R_1$&$R_2$&$L_3$&$R_3$&$L_4$&Pairs\\
+\midrule
+\txt{04231}&\txt{12}&\txt{243}&\txt{3102}&\txt{34}&\txt{4023}&
+  $L_3R_1,\ R_2L_4,\ R_3R_4$\\
+\txt{04321}&\txt{1342}&\txt{24}&\txt{3102}&\txt{3}&\txt{4023}&
+  $L_3R_1,\ R_3L_4,\ R_2R_4$\\
+\txt{04231}&\txt{123}&\txt{243}&\txt{3102}&\txt{34}&\txt{402}&
+  $L_3L_4,\ R_1R_2,\ R_3R_4$\\
+\txt{04231}&\txt{1243}&\txt{234}&\txt{3102}&\txt{3}&\txt{402}&
+  $L_3L_4,\ R_1R_3,\ R_2R_4$\\
+\addlinespace[2pt]
+\txt{042}&\txt{123}&\txt{243}&\txt{3102}&\txt{34}&\txt{40231}&
+  $L_3L_4,\ R_1R_2,\ R_3R_4$\\
+\txt{0432}&\txt{1243}&\txt{24}&\txt{3102}&\txt{3}&\txt{40231}&
+  $L_3L_4,\ R_1R_3,\ R_2R_4$\\
+\txt{042}&\txt{132}&\txt{243}&\txt{3201}&\txt{34}&\txt{40213}&
+  $L_3R_1,\ R_2L_4,\ R_3R_4$\\
+\txt{0432}&\txt{1342}&\txt{24}&\txt{3201}&\txt{3}&\txt{40213}&
+  $L_3R_1,\ R_3L_4,\ R_2R_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every word in the table is a path of $G$ and satisfies the sign condition of its
+start. Each row uses $01+12+2(02+04+13+23+24+34)$. Together with $L_1,L_2$ every edge
+is used twice. The eight targets of $E$, $R_4$ and the six words of a row are
+$1,2,3,4$, each twice, and the pair at $0$ consists of $L_0$ and one of $L_1,L_2$.
+Hence every row gives a system.
+
+In the first half $R_0$ has the target $1$, so $\{E,R_0\}$ is the pair at $1$. It is
+not a pair of the current matching, and we suppress it. In the second half $R_0$ has
+the target $2$, and $\{E,R_0\}$ is a pair of the current matching. We identify the
+vertices $1$ and $2$. The remaining start with target $1$ is then paired with the
+remaining start with target $2$; these are $L_4$ and $L_3$ in the fifth and sixth
+rows of the table, and $L_3$ and $R_1$ in the last two rows. In both halves the six
+starts $R_1,R_2,L_3,R_3,L_4,R_4$ remain, with the pairs given in the last column. In
+each half two different matchings have the common pair $L_3R_1$, and two different
+matchings have the common pair $L_3L_4$. These two pairs have exactly the start $L_3$
+in common. By \cref{finite:six}(iii) one of the four rows closes the current
+matching, and by \cref{finite:suppress} the corresponding system closes $M$.
+\end{proof}
+
+\subhead{All graphs of order five}
+The three lemmas and \cref{prop:dense} together settle order five.
+
+\begin{proposition}[Order five]\label{finite:five}
+Let $G$ be a $2$-connected graph with five vertices and let $x$ be an eligible vertex
+of $G$. Then $G$ has a flexible order with smallest vertex $x$.
+\end{proposition}
+
+\begin{proof}
+The graph $H=G-x$ is a connected graph on four vertices. Hence it is a path, a star, a
+paw (a triangle with one further vertex that is adjacent to exactly one vertex
+of the triangle), a cycle of length four, a diamond or $K_4$. We have
+$2\le|X|\le3$, and $X$ contains every leaf of $H$.
+
+\case{$H$ is a path} Let $H=h_1h_2h_3h_4$. The ends $h_1$ and $h_4$ belong to $X$, and
+$|X|\le3$, so one of $h_2,h_3$ is not in $X$. By symmetry let $h_2\notin X$. Then
+$xh_1h_2$ and $h_2h_3h_4$ are induced paths, and \cref{finite:paths} gives the order
+$x<h_1<h_2<h_3<h_4$.
+
+\case{$H$ is a star} All three leaves belong to $X$, so the centre does not. The graph
+$G$ is the graph of \cref{finite:kttp} without the edge $12$, where $x$ is the vertex
+$0$ and the centre is the vertex $3$.
+
+\case{$H$ is a paw} Let $abc$ be the triangle and $d$ the leaf, adjacent to $a$. Then
+$d\in X$, and $X$ contains $b$ or $c$ by the remark on end blocks above. By symmetry
+let $b\in X$. If $c\notin X$, then $xbc$ and $cad$ are induced paths, and
+\cref{finite:paths} gives the order $x<b<c<a<d$. If $c\in X$, then $X=\{b,c,d\}$ and
+$a\notin X$. In this case $G$ is the graph of \cref{finite:kttp} with the edge $12$,
+where $x,b,c,a,d$ are the vertices $0,1,2,3,4$.
+
+\case{$H$ is a cycle of length four} Since $X$ is a nonempty proper subset of $V(H)$
+and $H$ is connected, there are adjacent vertices $y\in X$ and $z\notin X$. The path
+$xyz$ is induced. The graph $H-y$ is an induced path $zst$ with end $z$, and
+\cref{finite:paths} gives the order $x<y<z<s<t$.
+
+\case{$H$ is a diamond} Let $p,q$ be the low and $a,b$ the high vertices. Suppose
+first that a low vertex, say $p$, is not in $X$. Since $|X|\ge2$, one of the high
+vertices, say $a$, belongs to $X$. Then $xap$ is an induced path, and so is $pbq$,
+because $p$ and $q$ are not adjacent. \cref{finite:paths} gives the order
+$x<a<p<b<q$. Suppose now that $p,q\in X$. Since $|X|\le3$, one of the high vertices,
+say $a$, is not in $X$. In the order $p<a<b<q<x$ the graph $G$ is the ordered graph
+of \cref{finite:diamond}, where the edge $24$ is present exactly when $b\in X$. This
+order is flexible, and hence so is its reverse, in which $x$ is the smallest vertex.
+
+\case{$H$ is complete} The order is given by \cref{prop:dense}(ii) with $m=4$.
+\end{proof}
+
+\cref{finite:tab-five} lists the pairs $(G,x)$ of \cref{finite:five} up to
+isomorphism. For each graph $H$ it contains, up to automorphisms of $H$, all sets $X$
+such that $2\le|X|\le3$ and $X$ contains a vertex of $B-c$ for every end block $B$ of
+$H$ with cut vertex $c$. These conditions are necessary, as we have seen. They are
+also sufficient for $G$ to be $2$-connected: the graph $G-x=H$ is connected; if $v$ is
+not a cut vertex of $H$, then $H-v$ is connected and contains a neighbour of $x$; and
+if $v$ is a cut vertex of $H$, then every component of $H-v$ contains all vertices
+other than the cut vertex of some end block of $H$, and hence a neighbour of $x$.
+
+In the table the path and the cycle are $h_1h_2h_3h_4$ and
+$h_1h_2h_3h_4h_1$, the paw and the diamond are labelled as in the proof, and
+$K_{2,3}+e$ denotes $K_{2,3}$ with an edge added inside the class of three vertices.
+The \emph{house} is a cycle of length five with one chord, the \emph{gem} is a path
+on four vertices with a further vertex adjacent to all of them, $W_4$ is a cycle of
+length four with such a further vertex, and $K_5-P_3$ arises from $K_5$ by deleting
+two edges with a common end. These are the nine $2$-connected graphs of order five
+other than $K_5$, which has no eligible vertex.
+
+\tabletitle{finite:tab-five}{The $2$-connected graphs $G$ of order five with an eligible
+vertex $x$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}llll@{}}
+\toprule
+$H=G-x$&$X=N(x)$&$G$&Order given by\\
+\midrule
+Path&$\{h_1,h_4\}$&$C_5$&\cref{finite:paths}\\
+Path&$\{h_1,h_3,h_4\}$&House&\cref{finite:paths}\\
+Star&The three leaves&$K_{2,3}$&\cref{finite:kttp}\\
+Paw&$\{b,d\}$&House&\cref{finite:paths}\\
+Paw&$\{a,b,d\}$&Gem&\cref{finite:paths}\\
+Paw&$\{b,c,d\}$&$K_{2,3}+e$&\cref{finite:kttp}\\
+Cycle&$\{h_1,h_2\}$&House&\cref{finite:paths}\\
+Cycle&$\{h_1,h_3\}$&$K_{2,3}$&\cref{finite:paths}\\
+Cycle&$\{h_1,h_2,h_3\}$&$K_{2,3}+e$&\cref{finite:paths}\\
+Diamond&$\{a,b\}$&$K_{1,1,3}$&\cref{finite:paths}\\
+Diamond&$\{a,q\}$&Gem&\cref{finite:paths}\\
+Diamond&$\{a,b,q\}$&$K_5-P_3$&\cref{finite:paths}\\
+Diamond&$\{p,q\}$&$K_{2,3}+e$&\cref{finite:diamond}\\
+Diamond&$\{b,p,q\}$&$W_4$&\cref{finite:diamond}\\
+$K_4$&Two vertices&$K_5-P_3$&\cref{prop:dense}(ii)\\
+$K_4$&Three vertices&$K_5-e$&\cref{prop:dense}(ii)\\
+\bottomrule
+\end{tabular}
+\end{center}

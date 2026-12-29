@@ -1,0 +1,985 @@
+\section{Bridges and cut vertices}\label{s:branch}
+
+In this section we join flexible orders along a bridge or at a cut vertex. Each side of
+the bridge, and each component at the cut vertex, is ordered as an interval, and its
+arms are continued by arms of the other parts. The bookkeeping of these continuations
+is done with artificial ports, which are removed at the end by the following lemma.
+
+\begin{lemma}[Removing artificial links]\label{branch:suppress}
+Let the set $P$ of ports be the disjoint union of a nonempty set $S$ and a set $S'$, let
+$A$ be a perfect matching of $P$, let $M$ be a perfect matching of $S$ and let $\Lambda$
+be a perfect matching of $S'$. If $A$ closes $M\cup\Lambda$, then the multigraph
+$(P,A\sqcup\Lambda)$ has no cycle, and the matching $A/\Lambda$ induced by $A$ on $S$
+after contracting $\Lambda$ closes $M$.
+\end{lemma}
+
+\begin{proof}
+The relation ``closes'' is symmetric, because $\Gamma(A,M\cup\Lambda)$ and
+$\Gamma(M\cup\Lambda,A)$ are the same multigraph. Hence $M\cup\Lambda$ closes $A$, and
+\cref{lem:contract}, applied with $S_1=S$, $S_2=S'$, $B=\Lambda$, $A_1=M$ and with $A$
+as the matching of the whole set, gives both assertions.
+\end{proof}
+
+As in \cref{lem:link}, the ports of $S'$ are called \emph{artificial ports} and the
+pairs of $\Lambda$ are called \emph{artificial links}. The matching $A/\Lambda$ pairs two
+ports of $S$ if they are the ends of a path whose edges belong alternately to $A$ and
+$\Lambda$.
+
+\subsection{One excluded pair}\label{branch:s-excluded}
+
+Some small orders respond to all exterior matchings except those that contain one
+particular pair. We first define this property and then show that it suffices when the
+order is linked to a flexible one.
+
+\begin{definition}[Flexibility up to a pair]\label{branch:upto}
+Let $i\ne d$ be ports of a finite set $S$. A set $\mathcal A$ of perfect matchings of
+$S$ is \emph{flexible up to the pair} $\{i,d\}$ if every perfect matching $M$ of $S$ with
+$\{i,d\}\notin M$ is closed by some member of $\mathcal A$. A set of systems on an
+ordered graph $D$ is flexible up to $\{i,d\}$ if the set of its terminal matchings is,
+and the order of $D$ is flexible up to $\{i,d\}$ if the set of all systems on $D$ is.
+\end{definition}
+
+The next lemma combines a set of matchings of this kind with a flexible set.
+
+\begin{lemma}[One excluded pair]\label{lem:conditional}
+Let $S_1$ and $S_2$ be disjoint nonempty sets of ports of even size with $|S_1|\ge4$.
+Let $\mathcal A_1$ be a set of perfect matchings of $S_1$ that is flexible up to the pair
+$\{i,d\}$, and let $\mathcal A_2$ be a flexible set of perfect matchings of $S_2$. Let
+$M$ be a perfect matching of $S_1\cup S_2$ that pairs $d$ with a port of $S_2$ and pairs
+some port $j\in S_1\setminus\{i,d\}$ with a port of $S_2$. Then there are
+$A_1\in\mathcal A_1$ and $A_2\in\mathcal A_2$ such that $A_1\cup A_2$ closes $M$.
+\end{lemma}
+
+\begin{proof}
+Put $T=S_1\setminus\{i,d\}$. Since $d$ is paired with a port of $S_2$, the pair $\{i,d\}$
+is not in $M$, and we may form the matching $M'=M/\{\{i,d\}\}$ induced by $M$ on
+$T\cup S_2$. We claim that $M'$ pairs at least two ports of $T$ with ports of $S_2$. If
+$M$ pairs $i$ with a port of $S_2$, then the pairs of $M'$ between $T$ and $S_2$ are those
+of $M$. There is at least one, namely the pair of $j$, and their number is even because
+$|T|$ is even. If $M$ pairs $i$ with a port $i'\in T$, then $M'$ pairs $i'$ with the
+partner of $d$, which lies in $S_2$, and it pairs $j\ne i'$ with a port of $S_2$. This
+proves the claim.
+
+Let $r_1,\ldots,r_{2m}$ with $m\ge1$ be the ports of $T$ that $M'$ pairs with ports of
+$S_2$, and let $\{p_1,q_1\},\ldots,\{p_k,q_k\}$ be the pairs of $M'$ inside $T$. If $k\ge1$,
+let $B'$ consist of the pairs
+\[
+  \{r_1,p_1\},\ \{q_1,p_2\},\ \ldots,\ \{q_{k-1},p_k\},\ \{q_k,r_2\},\
+  \{r_3,r_4\},\ \ldots,\ \{r_{2m-1},r_{2m}\},
+\]
+and if $k=0$, let $B'=\{\{r_1,r_2\},\ldots,\{r_{2m-1},r_{2m}\}\}$. Every component of
+$(T\cup S_2,M'\sqcup B')$ that meets $T$ is a path with both ends in $S_2$, so this
+multigraph has no cycle. Put $B=B'\cup\{\{i,d\}\}$, a perfect matching of $S_1$. Then
+$(S_1\cup S_2,M\sqcup B)$ has no cycle, and $M/B=M'/B'$. Choose $A_2\in\mathcal A_2$ that
+closes $M/B$. By \cref{lem:contract} the matching $A_2\cup B$ closes $M$.
+
+A cycle of $(S_1\cup S_2,M\sqcup A_2)$ would lie in $S_2$ and would be a component of
+$\Gamma(A_2\cup B,M)$, which is impossible because the only component contains $S_1$. So
+\cref{lem:contract}, applied with the roles of $S_1$ and $S_2$ exchanged, shows that $B$
+closes the matching $M''=M/A_2$ of $S_1$. If $\{i,d\}$ belonged to $M''$, then
+$\Gamma(B,M'')$ would have the component $\{i,d\}$, contrary to $|S_1|\ge4$. Hence some
+$A_1\in\mathcal A_1$ closes $M''$, and $A_1\cup A_2$ closes $M$ by \cref{lem:contract}.
+\end{proof}
+
+\subsection{A triangle with an artificial leaf}\label{branch:s-triangle}
+
+The first order of this kind arises from a triangle, to which we attach a leaf at one of
+its vertices. The next lemma identifies its excluded pair.
+
+\begin{lemma}[Triangle with a leaf]\label{branch:triangle-leaf}
+Let $K$ be the graph that consists of a triangle on $a,b,c$ and a leaf $z$ at $c$, in the
+order $z<c<a<b$. This order is flexible up to the pair $\{c^+,z^+\}$.
+\end{lemma}
+
+\begin{proof}
+Divide the starts into
+\[
+  U=\{z^-,c^-,a^-,b^-\}\qquad\text{and}\qquad V=\{z^+,c^+,a^+,b^+\},
+\]
+and let $M$ be a perfect matching of $\signset(K)$ with $\{c^+,z^+\}\notin M$.
+
+\case{$M$ has a pair between $U$ and $V$}
+Assign to $z^-,a^+,b^+$ the trivial paths $z,a,b$. Assign to $c^-,a^-,b^-$ the paths
+$c,ac,bac$ and extend one of these three by the edge $cz$. Assign to $c^+,z^+$ the paths
+$cb,zcb$ and extend one of these two by the edge $ba$. The resulting words are paths. The
+arms at $c^-,a^-,b^-$ visit only vertices smaller than their origins, and the arms at
+$c^+,z^+$ visit only greater ones. The edge $ac$ lies on the arms at $a^-,b^-$, the edge
+$cb$ on the arms at $c^+,z^+$, the edge $ab$ on the arm at $b^-$ and on the extended arm
+of $V$, and the edge $cz$ on the arm at $z^+$ and on the extended arm of $U$. The arms at
+$z^-$ and at the extended start of $U$ end at $z$, and those at the other two starts of
+$U$ end at $c$. The arms at $a^+$ and at the extended start of $V$ end at $a$, and those
+at $b^+$ and at the other start of $V$ end at $b$. So these are systems. The choice
+in $U$ realises all three perfect matchings of $U$, and the choice in $V$ realises two
+perfect matchings of $V$. Both sets are flexible, since $|U|=|V|=4$, and $M$ joins the two
+groups. By \cref{lem:choices} one of the systems closes $M$.
+
+\case{$M$ has no pair between $U$ and $V$}
+Then $\{a^+,b^+\}\notin M$, since the pair of $M$ that is disjoint from $\{a^+,b^+\}$ in
+$V$ would be $\{c^+,z^+\}$. Let $p,q$ be the starts $c^-,a^-$ in an order for which
+$\{z^-,p\}\notin M$. Assign to $c^-,a^-$ the paths $c,ac$ and extend the path at $p$ by
+$cz$. Assign to $b^-,a^+,c^+,z^+$ the paths $bca,ab,c,zcba$, and to $z^-,b^+$ the trivial
+paths. All words are paths that satisfy the sign conditions. The edge $ac$ lies on the
+arms at $a^-,b^-$, the edge $bc$ on those at $b^-,z^+$, the edge $ab$ on those at
+$a^+,z^+$, and the edge $cz$ on those at $p,z^+$. The pairs of starts whose arms end at
+$z,c,a,b$ are
+\[
+  \{z^-,p\},\quad \{q,c^+\},\quad \{b^-,z^+\},\quad \{a^+,b^+\},
+\]
+respectively. So we have a system. Since $\{z^-,p\}\notin M$, the pairs of $M$ in $U$
+together with $\{z^-,p\}$ form a path with ends $q$ and $b^-$. Since $\{a^+,b^+\}\notin M$,
+the pairs of $M$ in $V$ together with $\{a^+,b^+\}$ form a path with ends $c^+$ and $z^+$.
+The pairs $\{q,c^+\}$ and $\{b^-,z^+\}$ join these two paths to a single cycle.
+\end{proof}
+
+\subsection{Joining two sides of a bridge}\label{branch:s-bridge}
+
+We next replace a leaf of an ordered graph by an interval. This uses the behaviour of a
+system at a leaf, which the following lemma describes.
+
+\begin{lemma}[Starts at a leaf]\label{branch:leaf}
+Let $w$ be a leaf of an ordered graph $K$ and let $v$ be its neighbour. Let $I_w=w^+$ and
+$O_w=w^-$ if $w<v$, and $I_w=w^-$ and $O_w=w^+$ if $v<w$. In every system on $K$ the arm
+at $O_w$ is trivial, the arm at $I_w$ begins with the edge $wv$, and there is exactly one
+start $q\notin\{I_w,O_w\}$ whose arm ends at $w$. The last edge of the arm at $q$ is $vw$,
+no arm other than those at $I_w$, $O_w$ and $q$ contains $w$, and $q$ is paired with $O_w$
+in the terminal matching. If $w$ is the greatest vertex of $K$, then $q$ is a positive
+start, and if $w$ is the smallest vertex of $K$, then $q$ is a negative start.
+\end{lemma}
+
+\begin{proof}
+A nontrivial arm at $w^{\pm}$ has $v$ as its second vertex, so the arm at $O_w$ is trivial
+by the sign condition. A path that contains the leaf $w$ has $w$ as its first or last
+vertex. Hence each of the two occurrences of the edge $wv$ is the first edge of the arm at
+$I_w$ or the last edge of an arm that ends at $w$. The first possibility accounts for at
+most one occurrence. The arm at $O_w$ ends at $w$, so at most one other arm ends at $w$,
+and the second possibility also accounts for at most one occurrence. Both therefore occur
+exactly once. The arm at $q$ is nontrivial and contains $w$. If $w$ is the greatest or the
+smallest vertex, then the sign condition shows that $q$ is positive or negative,
+respectively.
+\end{proof}
+
+We call $I_w$ the \emph{inward} start and $O_w$ the \emph{outward} start of the leaf $w$.
+The next lemma joins two ordered graphs by a bridge. Each of them carries an artificial
+leaf that represents the other one.
+
+\begin{lemma}[Joining a bridge]\label{lem:bridge}
+Let a graph $G$ consist of two disjoint graphs $D$ and $B$ and an edge $uv$ with $u\in D$
+and $v\in B$. Let $D_z$ arise from $D$ by adding a leaf $z$ at $u$, and let $B_w$ arise
+from $B$ by adding a leaf $w$ at $v$. Suppose that $D_z$ has an order in which $z$ is
+extreme, that $B_w$ has an order, and that one of these two orders is flexible and the
+other one is flexible or is flexible up to a pair that contains exactly one of the two
+starts of its artificial leaf. Reverse the order of $D_z$, if necessary, so that $z$ is
+its greatest vertex if $w<v$ and its smallest vertex if $v<w$. In the order of $B_w$
+replace $w$ by the interval $V(D)$ in this order. The resulting order of $G$ is flexible.
+
+In particular, if $D$ is a triangle and the order of $B_w$ is flexible, then the order of
+$D_z$ may be the one of \cref{branch:triangle-leaf} or its reverse. If $B$ is a triangle
+and the order of $D_z$ is flexible, then the same holds for $B_w$.
+\end{lemma}
+
+\begin{proof}
+The hypotheses are preserved by reversing all orders, so we may assume that $w<v$ and that
+$z$ is the greatest vertex of $D_z$. Then $I_z=z^-$, $O_z=z^+$, $I_w=w^+$ and $O_w=w^-$.
+Let $M$ be a perfect matching of $\signset(G)=\signset(D)\cup\signset(B)$. We regard the
+four starts of $z$ and $w$ as artificial ports with the artificial links
+\[
+  \Lambda=\bigl\{\{O_z,I_w\},\{O_w,I_z\}\bigr\}.
+\]
+
+\subhead{The choice of the systems}
+We claim that there are systems $\Sigma^1$ on $D_z$ and $\Sigma^2$ on $B_w$ such that
+$A=A(\Sigma^1)\cup A(\Sigma^2)$ closes $M\cup\Lambda$. The two pairs of $\Lambda$ join
+$\signset(D_z)$ and $\signset(B_w)$. If both orders are flexible, the claim follows from
+\cref{lem:choices}. Otherwise one of them is flexible up to a pair $\{i,d\}$ in which $d$ is
+a start of its artificial leaf and $i$ is not. The start $d$ and the other start of this
+leaf are both linked by $\Lambda$ to the other group, and the second one is different from
+$i$ and $d$. Each group has at least four ports, so \cref{lem:conditional} applies.
+
+\subhead{The system on $G$}
+By \cref{branch:leaf} there are unique starts $p\in\signset(D)$ and $q\in\signset(B)$ whose
+arms end at $z$ and $w$, and we may write
+\[
+  \Sigma^1_p=Xuz,\qquad \Sigma^1_{I_z}=zu\,Y,\qquad
+  \Sigma^2_q=X'vw,\qquad \Sigma^2_{I_w}=wv\,Y'.
+\]
+Here $Xu$ is the arm without its last vertex, and $uY$ is the arm at $I_z$ without its
+first vertex, and similarly for $X'v$ and $vY'$. Define
+\[
+  \Sigma_p=XuvY',\qquad \Sigma_q=X'vuY,
+\]
+let $\Sigma_s=\Sigma^1_s$ for the other starts $s$ of $D$ and $\Sigma_s=\Sigma^2_s$ for the
+other starts $s$ of $B$. The two new words are paths because $D$ and $B$ are disjoint.
+
+We verify the sign conditions. The start $p$ is positive because $z$ is greatest in $D_z$,
+and $Xu$ satisfies its sign condition. The vertices of $vY'$ are greater than $w$ in $B_w$,
+because they lie on the arm at $w^+$, so in $G$ they are greater than all vertices of $D$.
+The vertices of $uY$ lie in $D$, hence in the interval that replaces $w$, and $w$ satisfies
+the sign condition of $q$ in $B_w$. For all other starts the arm lies in $D$ or in $B$,
+where the order is unchanged.
+
+By \cref{branch:leaf} the two occurrences of $uz$ and the two occurrences of $vw$ are the
+ones removed, and $uv$ lies on the two new arms. Every edge of $D$ or $B$ is used as often
+as before. We define $\tau(s)$ for every port $s$ as follows. For $s\in\signset(G)$ it is
+the terminal vertex of $\Sigma_s$, for $s\in\{I_w,O_z\}$ it is the terminal vertex of
+$\Sigma^2_{I_w}$, and for $s\in\{I_z,O_w\}$ it is the terminal vertex of $\Sigma^1_{I_z}$.
+Then $\tau$ is constant on the pairs of $\Lambda$. It is also constant on the pairs of $A$.
+Indeed $\{p,O_z\}$ and $\{q,O_w\}$ are pairs of $A$ on which $\tau$ is constant by the
+definition of $\Sigma_p$ and $\Sigma_q$, and for every port $s$ in another pair of $A$ the
+value $\tau(s)$ is the terminal vertex of the arm at $s$ in $\Sigma^1$ or $\Sigma^2$.
+Every vertex $x$ of $G$ is the terminal vertex of two arms of $\Sigma^1$ or of $\Sigma^2$.
+Replacing $I_w$ by $p$ and $I_z$ by $q$ among their starts gives the starts whose arms in
+$\Sigma$ end at $x$, since the arms at $p$ and $q$ in $\Sigma^1$ and $\Sigma^2$ end at $z$
+and $w$. So $\Sigma$ is a system.
+
+By \cref{branch:suppress} the matching $A/\Lambda$ closes $M$. Two starts paired by
+$A/\Lambda$ are joined by a path of edges in $A\cup\Lambda$, so their arms in $\Sigma$ end
+at the same vertex. Hence $A/\Lambda=A(\Sigma)$, and $\Sigma$ closes $M$.
+
+\subhead{Triangles}
+The pair $\{c^+,z^+\}$ of \cref{branch:triangle-leaf} contains exactly one start of the
+leaf $z$, and $z$ is extreme in that order. This proves the last assertions.
+\end{proof}
+
+In our applications both sides have at least two vertices. The side with a
+flexible augmented order must have at least two vertices by \cref{s:universal}.
+The option of an excluded pair will also be used for the paw in the order of
+\cref{lem:four}.
+
+\subsection{Arrivals and departures at a cut vertex}\label{s:units}
+
+Let $v$ be a vertex and let $D$ be a nonempty ordered graph that does not contain $v$. We
+join $v$ to a nonempty set of vertices of $D$ and denote the resulting graph by $v+D$. The
+edges at $v$ are called \emph{spokes}, and $v,D$ denotes the order of $v+D$ in which $v$
+comes first and is followed by $D$ in its order. In the applications $v$ is a cut vertex
+of $G$ and $D$ is a component of $G-v$, or a union of components, placed to the right of
+$v$. Paths that start outside $D$ may enter $D$ from $v$, and paths that start in $D$ may
+leave it through $v$. The next definition describes the part of a system that lies in
+$v+D$ when $k$ paths enter and $k$ paths leave.
+
+\begin{definition}[Unit systems]\label{branch:unit-system}
+Let $k\in\{1,2\}$, and let $F_1,\ldots,F_k$ be ports that do not belong to $\signset(D)$,
+called \emph{departures}. A \emph{$k$-fold unit system} on $v,D$ is a family $U$ of paths
+of $v+D$, indexed by $\signset(D)\cup\{F_1,\ldots,F_k\}$, with the following properties.
+\begin{enumerate}
+\item Every $U_{F_i}$ is a nontrivial path that starts at $v$.
+\item For $s\in\signset(D)$ the path $U_s$ is an arm at $s$ in the ordered graph $v,D$.
+\item Every edge of $v+D$ lies on exactly two of the paths.
+\item Every vertex of $D$ is the last vertex of exactly two of the paths, and $v$ is the
+last vertex of exactly $k$ of them.
+\end{enumerate}
+The $k$ starts whose paths end at $v$ are the \emph{arrivals} of $U$.
+\end{definition}
+
+Since $U_{F_i}$ is nontrivial, it does not end at $v$, so the arrivals belong to
+$\signset(D)$. Their arms contain the smallest vertex $v$, hence they are negative starts.
+An arm at a negative start may also pass through $v$, and an arm at a positive start lies
+in $D$.
+
+Let $E_1,\ldots,E_k$ be further ports, called \emph{arrival ports}. For a $k$-fold unit
+system $U$ and a bijection $\beta$ from the arrivals of $U$ to $\{E_1,\ldots,E_k\}$ let
+$A(U,\beta)$ be the perfect matching of
+\[
+  \signset(D)\cup\{F_1,\ldots,F_k\}\cup\{E_1,\ldots,E_k\}
+\]
+that pairs every arrival $a$ with $\beta(a)$ and pairs two of the remaining starts and
+departures if their paths end at the same vertex of $D$. We need sets of unit systems
+that respond to all exterior matchings. The following definition distinguishes two ways
+in which this can happen.
+
+\begin{definition}[Units]\label{branch:unit}
+A nonempty set $\mathfrak U$ of $k$-fold unit systems on $v,D$ is a \emph{unit} on $v,D$
+if at least one of the following two conditions holds.
+\begin{enumerate}
+\item All members of $\mathfrak U$ have the same arrivals $a_1,\ldots,a_k$, and the
+matchings of
+\[
+  \bigl(\signset(D)\setminus\{a_1,\ldots,a_k\}\bigr)\cup\{F_1,\ldots,F_k\}
+\]
+that pair two ports if their paths in $U$ end at the same vertex, for $U\in\mathfrak U$,
+form a flexible set. In this case we say that $\mathfrak U$ has \emph{fixed arrivals}.
+\item The matchings $A(U,\beta)$, for all $U\in\mathfrak U$ and all $\beta$, form a flexible
+set. In this case we say that $\mathfrak U$ is \emph{fully linked}.
+\end{enumerate}
+The unit is \emph{single} if $k=1$ and \emph{double} if $k=2$. A unit to the left of $v$ is
+defined by reversing the order. Its order is $D,v$ and its arrivals are positive starts.
+\end{definition}
+
+For later use we group the ports of a unit. A fully linked unit has one group, called its
+\emph{main group}, which contains all its ports. For a unit with fixed arrivals we fix the
+bijection $\beta(a_i)=E_i$. Its main group is the set displayed in (i), and each pair
+$\{a_i,E_i\}$ is a further group with its unique perfect matching. In both cases every
+group carries a flexible set of matchings, and every independent choice in the groups is
+the matching $A(U,\beta)$ of some $U\in\mathfrak U$. The main group always contains all
+departures, and it contains the arrival ports if the unit is fully linked.
+
+We now give four constructions of units. The first one starts from a flexible order.
+
+\begin{lemma}[Units from flexible orders]\label{branch:flexible-unit}
+Let $D$ be an ordered graph whose order is flexible, and let $N$ be the set of neighbours
+of $v$ in $D$. If $|N|\ge1$, then there is a single unit with fixed arrival on $v,D$. If
+$|N|\ge2$, then for every partition of $N$ into two nonempty sets $N_1,N_2$ there is a
+double unit with fixed arrivals on $v,D$, whose arrivals are the negative starts of the
+smallest vertices of $N_1$ and $N_2$.
+\end{lemma}
+
+\begin{proof}
+Put $N_1=N$ and $k=1$ in the first case and $k=2$ in the second case. For $1\le j\le k$
+write $N_j=\{i_{j,1}>i_{j,2}>\cdots>i_{j,s_j}\}$. Let $\Sigma$ be a system on $D$ and define
+\begin{align*}
+  U_{F_j}&=v\,\Sigma_{i_{j,1}^-},\\
+  U_{i_{j,t}^-}&=i_{j,t}\,v\,\Sigma_{i_{j,t+1}^-}\qquad(1\le t<s_j),\\
+  U_{i_{j,s_j}^-}&=i_{j,s_j}\,v,
+\end{align*}
+and $U_s=\Sigma_s$ for all other starts $s$ of $D$. The arm $\Sigma_{i_{j,t+1}^-}$ lies in
+$D$, and all its vertices are at most $i_{j,t+1}$ and hence smaller than $i_{j,t}$. So all
+these words are paths that satisfy the sign conditions.
+
+Let $a_j=i_{j,s_j}^-$ and let $\varphi$ be the bijection from
+$(\signset(D)\setminus\{a_1,\ldots,a_k\})\cup\{F_1,\ldots,F_k\}$ to $\signset(D)$ with
+$\varphi(F_j)=i_{j,1}^-$, with $\varphi(i_{j,t}^-)=i_{j,t+1}^-$ for $t<s_j$ and with
+$\varphi(s)=s$ otherwise. For every port $s$ in the domain, $U_s$ ends with the arm
+$\Sigma_{\varphi(s)}$, preceded by a path whose edges are spokes. Hence every edge of $D$
+lies on exactly two of the paths, every vertex of $D$ is the last vertex of exactly two,
+and $v$ is the last vertex exactly of the paths at $a_1,\ldots,a_k$. The spoke
+$vi_{j,t}$ lies on the path at $i_{j,t}^-$ and on the path at $F_j$ if $t=1$ or at
+$i_{j,t-1}^-$ if $t>1$, and on no other. So $U$ is a $k$-fold unit system. The bijection
+$\varphi$ maps its matching on the main group to $A(\Sigma)$, and the set of all matchings
+$A(\Sigma)$ is flexible.
+\end{proof}
+
+The lemma includes a component $D$ with a single vertex $y$. Its order is flexible because
+$\signset(D)$ has two ports, and the unit consists of the paths $vy$, $yv$ and $y$ at
+$F_1$, $y^-$ and $y^+$. The second construction concerns a component with two adjacent
+vertices.
+
+\begin{definition}[Bare double]\label{branch:bare}
+Let $D$ consist of an edge $ab$ with $a<b$, and let $v$ be adjacent to $a$ and $b$. The
+\emph{bare double} on $v,D$ is the set of the two families
+\[
+  U_{a^+}=a,\quad U_{b^+}=b,\quad U_{a^-}=av,\quad U_{b^-}=bv,\quad
+  \{U_{F_1},U_{F_2}\}=\{vba,vab\}.
+\]
+\end{definition}
+
+Each family is a two-fold unit system. The spoke $va$ lies on $av$ and $vab$, the spoke
+$vb$ on $bv$ and $vba$, and the edge $ab$ on $vab$ and $vba$. The paths $a$ and $vba$ end
+at $a$, the paths $b$ and $vab$ end at $b$, and the paths $av$ and $bv$ end at $v$. The
+arrivals are $a^-$ and $b^-$ in both families. On the main group $\{a^+,b^+,F_1,F_2\}$ the
+two families give two different perfect matchings of four ports. So the bare double is a
+double unit with fixed arrivals.
+
+The third construction gives a fully linked single unit. A system on the ordered graph
+$v,D$ has a trivial arm at $v^-$, because $v$ is the smallest vertex.
+
+\begin{lemma}[Single units from orders of $v+D$]\label{branch:single}
+Suppose that the set $\mathfrak S$ of all systems on $v,D$ in which the arm at $v^+$ is
+nontrivial is flexible. For $\Sigma\in\mathfrak S$ let $U_{F_1}=\Sigma_{v^+}$ and
+$U_s=\Sigma_s$ for $s\in\signset(D)$. These families form a fully linked single unit.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma\in\mathfrak S$. The arm at $v^-$ is the trivial path $v$, so exactly one further
+arm ends at $v$, and it is not the one at $v^+$. Properties (i)--(iv) of
+\cref{branch:unit-system} with $k=1$ follow from the properties of a system. The arrival is
+the start that is paired with $v^-$ in $A(\Sigma)$. Renaming $v^-$ as $E_1$ and $v^+$ as
+$F_1$ therefore turns $A(\Sigma)$ into the matching $A(U,\beta)$.
+\end{proof}
+
+The fourth construction gives fully linked double units. Its hypothesis is the following
+strengthening of flexibility, in which $v$ has two positive starts and no negative one.
+
+\begin{definition}[Strong double systems]\label{branch:strong}
+A \emph{strong double system} on $v,D$ is a set $\mathfrak S$ of two-fold unit systems on
+$v,D$ for which the set of the following perfect matchings $A(U)$, for $U\in\mathfrak S$, is
+flexible. The matching $A(U)$ is defined on $\signset(D)\cup\{F_1,F_2\}$, and it pairs two
+ports if their paths in $U$ end at the same vertex of $v+D$. In particular it pairs the two
+arrivals.
+\end{definition}
+
+If an additional condition is imposed on the paths, for instance that the path at $F_1$
+visits a given vertex, we say that the strong double system satisfies this condition if
+all members of $\mathfrak S$ do.
+
+We shall often cut one pair of a matching and continue its two ports separately. The next
+lemma shows that this preserves flexibility.
+
+\begin{lemma}[Splitting a pair]\label{lem:split}
+Let $\mathcal A$ be a flexible set of perfect matchings of a set $S$ of ports, and for
+every $A\in\mathcal A$ let a pair $\{\gamma_A,\delta_A\}$ of $A$ be given. Let $p,q\notin S$
+be two new ports. Then the matchings
+\[
+(A\setminus\{\{\gamma_A,\delta_A\}\})\cup\{\{\gamma_A,p\},\{\delta_A,q\}\},\qquad
+(A\setminus\{\{\gamma_A,\delta_A\}\})\cup\{\{\gamma_A,q\},\{\delta_A,p\}\}
+\]
+with $A\in\mathcal A$ form a flexible set of perfect matchings of $S\cup\{p,q\}$.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $S\cup\{p,q\}$. If $\{p,q\}\in M$, choose $A\in\mathcal A$
+that closes $M\setminus\{\{p,q\}\}$. In the cycle $\Gamma(A,M\setminus\{\{p,q\}\})$ replace
+the edge $\gamma_A\delta_A$ of $A$ by the path $\gamma_A,p,q,\delta_A$. The result is a
+single cycle, and it is $\Gamma(A',M)$ for the first of the two matchings $A'$ that belong
+to $A$.
+
+Let $\{p,q\}\notin M$. Then $(S\cup\{p,q\},M\sqcup\{\{p,q\}\})$ has no cycle. Choose
+$A\in\mathcal A$ that closes the matching $M/\{\{p,q\}\}$ of $S$. By \cref{lem:contract} the
+matching $A\cup\{\{p,q\}\}$ closes $M$. Delete the edges $\gamma_A\delta_A$ and $pq$ from the
+cycle $\Gamma(A\cup\{\{p,q\}\},M)$. Two paths remain, one of which joins $\gamma_A$ to one of
+$p,q$, say to $r$, while the other joins $\delta_A$ to the other one, say to $r'$. Adding
+the edges $\gamma_Ar'$ and $\delta_Ar$ gives a single cycle, which is $\Gamma(A',M)$ for one
+of the two matchings $A'$ that belong to $A$.
+\end{proof}
+
+For a strong double system the pair that we split is the pair of arrivals. This replaces
+it by two pairs with separate arrival ports.
+
+\begin{lemma}[Exposing two arrivals]\label{lem:expose}
+Every strong double system $\mathfrak S$ on $v,D$ is a fully linked double unit. Thus, for
+every perfect matching $M$ of $\signset(D)\cup\{F_1,F_2,E_1,E_2\}$, there are
+$U\in\mathfrak S$ and a bijection $\beta$ from its arrivals to $\{E_1,E_2\}$ such that
+$A(U,\beta)$ closes $M$.
+\end{lemma}
+
+\begin{proof}
+For $U\in\mathfrak S$ with arrivals $a,a'$ and for the two bijections $\beta$, the matchings
+$A(U,\beta)$ arise from $A(U)$ by replacing the pair $\{a,a'\}$ by $\{a,E_1\},\{a',E_2\}$ or
+by $\{a,E_2\},\{a',E_1\}$. The matchings $A(U)$ with $U\in\mathfrak S$ form a flexible set.
+For each of these matchings we choose one member $U$ that has it, and we let its pair of
+arrivals be the pair given for this matching. The assertion is \cref{lem:split} with
+$p=E_1$ and $q=E_2$.
+\end{proof}
+
+\subsection{Assignments at the centre}\label{s:star}
+
+We now place several units around $v$ and connect their arrivals to their departures. The
+next definition fixes the notation.
+
+\begin{definition}[Arrangements]\label{branch:arrangement}
+Let $v$ be a vertex of a graph $G$ and let $V(G)\setminus\{v\}$ be the disjoint union of
+nonempty sets $D_1,\ldots,D_m$ such that $G$ has no edge between different sets. An
+\emph{arrangement} at $v$ consists of an order of $G$ in which every $D_j$ is an interval
+on one side of $v$, and of a unit $\mathfrak U_j$ on $v,D_j$ or on $D_j,v$ for every $j$,
+according to the side. A single unit occupies one \emph{place} and a double unit occupies
+two consecutive places. The places are listed in the order of $G$ as
+\[
+  L_1,\ldots,L_l,\ v,\ R_1,\ldots,R_r .
+\]
+\end{definition}
+
+Thus $R_1$ and $L_l$ are the places closest to $v$. We number the departures and the arrival
+ports of each unit by its places. The departure of a place $X$ is denoted by $F_X$ and its
+arrival port by $E_X$. We introduce a \emph{source} $X$ and a \emph{target} $X^*$ for every
+place $X$, and we also call $v^-$ and $v^+$ sources. The source $X$ stands for the arrival
+at place $X$, which has reached $v$ and is to be continued, and the target $X^*$ stands for
+a path that enters a unit from $v$.
+
+An \emph{assignment} is a bijection $\sigma$ from the set of $l+r+2$ sources to the set that
+consists of the $l+r$ targets and two copies of a symbol $\bullet$, called \emph{stops}. It
+is \emph{admissible} if the following rules hold.
+\begin{enumerate}
+\item The source $v^+$ is assigned a stop or a target $R_j^*$, and $v^-$ is assigned a stop
+or a target $L_i^*$.
+\item A source $R_j$ is assigned a stop, a target $L_i^*$, or a target $R_i^*$ with $i<j$
+whose place belongs to a different unit.
+\item A source $L_j$ is assigned a stop, a target $R_i^*$, or a target $L_i^*$ with $i>j$
+whose place belongs to a different unit.
+\end{enumerate}
+Let $A_\sigma$ be the perfect matching of the set of all sources and targets that pairs every
+target with the source to which it is assigned, and that pairs the two sources that are
+assigned the stops.
+
+The next lemma reduces flexibility of the order of $G$ to a choice of assignments in
+groups. In it a pair of artificial ports is \emph{linked} if it is one of the pairs
+$\{E_X,X\}$ and $\{F_X,X^*\}$, for all places $X$.
+
+\begin{lemma}[Composition of units]\label{branch:composition}
+Consider an arrangement at $v$. Let the set of all sources and targets be partitioned into
+groups $P_1,\ldots,P_h$. For $1\le t\le h$ let $\mathcal A_t$ be a flexible set of perfect
+matchings of $P_t$. Suppose that for all $A_t\in\mathcal A_t$ the union
+$A_1\cup\cdots\cup A_h$ is the matching $A_\sigma$ of an admissible assignment $\sigma$.
+Suppose further that the graph is connected whose vertices are $P_1,\ldots,P_h$ and the main groups
+of the units, and in which two groups are adjacent if a port of one is linked to a port of
+the other. Then the order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $\signset(G)$. Let $\Lambda$ be the set of the linked pairs
+$\{E_X,X\}$ and $\{F_X,X^*\}$ for all places $X$. We consider the groups $P_t$ and all groups
+of the units. Together they contain every start of $G$ and every artificial port exactly
+once, and $M\cup\Lambda$ is a perfect matching of their union. A group $\{a,E_X\}$ of a
+unit with fixed arrivals is adjacent to the group that contains the source $X$. Hence the
+graph of all groups is connected, and \cref{lem:choices} gives matchings in the groups whose
+union $A$ closes $M\cup\Lambda$. Let $\sigma$ be the assignment of these choices, let
+$U^j\in\mathfrak U_j$ be the unit system that gives the matching in the groups of
+$\mathfrak U_j$, and let $\beta_j$ be the corresponding bijection.
+
+\subhead{The arms}
+For a start $s$ of $D_j$ that is not an arrival of $U^j$ put $\Sigma_s=U^j_s$. Let $a$ be an
+arrival of $U^j$ and let $\beta_j(a)=E_X$. If $\sigma(X)$ is a stop, put $\Sigma_a=U^j_a$. If
+$\sigma(X)=Y^*$ and the place $Y$ belongs to $\mathfrak U_i$, let $\Sigma_a$ be the
+concatenation $U^j_a\,U^i_{F_Y}$. Finally let $\Sigma_{v^{\pm}}$ be the trivial path $v$ if
+$\sigma(v^{\pm})$ is a stop, and let $\Sigma_{v^{\pm}}=U^i_{F_Y}$ if $\sigma(v^{\pm})=Y^*$ and
+$Y$ belongs to $\mathfrak U_i$.
+
+In the concatenation we have $i\ne j$ by the rules (ii) and (iii), so the two paths have
+only $v$ in common. The sign conditions hold for the arms of the unit systems. A path
+$U^i_{F_Y}$ has all vertices other than $v$ in $D_i$, so the arms at $v^{\pm}$ satisfy their
+sign conditions by rule (i). Let $a=x^-$ with $x\in D_j$ to the right of $v$. If $D_i$ lies to
+the left of $v$, all its vertices are smaller than $v<x$. If $D_i$ lies to the right, it is
+an interval between $v$ and $D_j$ by rule (ii), and its vertices are again smaller than
+$x$. The case of an arrival on the left is symmetric.
+
+\subhead{Edges and terminal vertices}
+Every edge of $G$ belongs to exactly one graph $v+D_j$. Every path of $U^j$ is used exactly
+once as a part of an arm, the paths at departures by the bijectivity of $\sigma$. So every
+edge lies on exactly two arms. A vertex $x\in D_j$ is the last vertex of exactly two paths
+of $U^j$, neither of which belongs to an arrival, and each of them is the last part of
+exactly one arm. The arms that end at $v$ are those of the two sources that are assigned
+the stops, where the source $X$ represents the arrival $\beta_j^{-1}(E_X)$. So $\Sigma$ is a
+system on $G$.
+
+\subhead{The terminal matching}
+For every port $s$ we define a vertex $\tau(s)$. If $s$ is a start of $G$, it is the terminal
+vertex of $\Sigma_s$. If $s\in\{X,E_X\}$, it is the terminal vertex of the arm at the arrival
+that is mapped to $E_X$. If $s\in\{Y^*,F_Y\}$, it is the last vertex of the path of the unit
+system at $F_Y$. Then $\tau$ is constant on the pairs of $\Lambda$ by definition. It is
+constant on the pairs of the matchings $A(U^j,\beta_j)$, since a pair of ports other than
+$\{a,\beta_j(a)\}$ consists of starts and departures whose paths in $U^j$ end at the same
+vertex. It is constant on the pairs of $A_\sigma$, since the arm of a source with target
+$Y^*$ ends with the path at $F_Y$ and the arms of the sources with stops end at $v$. By
+\cref{branch:suppress} the matching $A/\Lambda$ closes $M$, and any two starts paired by it
+have the same value of $\tau$. Hence $A/\Lambda=A(\Sigma)$, and $\Sigma$ closes $M$.
+\end{proof}
+
+By construction, the arm at a start $s$ of $D_j$ begins with the path $U^j_s$. If all members
+of $\mathfrak U_j$ have a nontrivial path at $s$, then so do all systems used in the proof.
+The order of $G$ then remains flexible when the arm at $s$ is required to be nontrivial. This
+will be needed for \cref{lem:extreme}.
+
+The sets $\mathcal A_t$ will be obtained from sets of assignments by exchanges, in the way
+stated next. A \emph{partial assignment} on a set $P$ of sources and targets is a bijection
+from the sources in $P$ to the targets in $P$ together with either no stop or two stops,
+and its matching is defined as for $A_\sigma$. The \emph{label} of a source is the target
+assigned to it, or the common symbol $\bullet$ if a stop is assigned to it.
+
+\begin{lemma}[Exchanges of assignments]\label{branch:rows}
+Let $\Omega$ be a nonempty set of partial assignments on $P$. Suppose that for every
+$\sigma\in\Omega$ the following graph on the set of labels is connected. Two different
+labels $\lambda,\mu$ are adjacent if there are a source with label $\lambda$ and a source
+with label $\mu$ such that exchanging the values of these two sources gives a member of
+$\Omega$. Then the set of matchings of the members of $\Omega$ is flexible.
+\end{lemma}
+
+\begin{proof}
+The pairs of the matching of $\sigma$ correspond to the labels. Exchanging the values of a
+source with label $\lambda$ and a source with label $\mu\ne\lambda$ changes only the two pairs
+that correspond to $\lambda$ and $\mu$, and it changes the matching, since at least one of
+$\lambda,\mu$ is a target and this target is assigned to a different source. So
+\cref{lem:exchange} applies.
+\end{proof}
+
+If $\Omega$ consists of all bijections, the graph is complete, and the lemma applies. We can
+now state the arrangements that will be used. For an arrangement with $l$ places on the left
+and $r$ places on the right we say that a place is single or double according to its unit.
+
+\begin{lemma}[Star assignments]\label{lem:star}
+Consider an arrangement at $v$ with the places $L_1,\ldots,L_l$ on the left and the places
+$R_1,\ldots,R_r$ on the right. The order of $G$ is flexible in each of the following cases.
+\begin{enumerate}
+\item $l=r\ge1$.
+\item $l,r\ge3$, or $l=2$, $r=3$ and $R_1$ is single, or $l=1$, $r=2$ and both $R_1$ and $R_2$
+are single.
+\item $l=1$, $r=2$, the two places on the right belong to one double unit, and at least one of
+the two units is fully linked.
+\item $l=2$, $r=4$, each of the pairs $L_1,L_2$ and $R_1,R_2$ and $R_3,R_4$ belongs to a double
+unit, and the unit at $R_3,R_4$ is fully linked.
+\item $l=3$, $r=2$, the place $L_1$ is single, and each of the pairs $L_2,L_3$ and $R_1,R_2$
+belongs to a double unit.
+\end{enumerate}
+The same holds for the reversed arrangements.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows by reversing the order of $G$. In each case we describe sets of
+partial assignments, and we verify the hypotheses of \cref{branch:composition}, namely that
+the assignments are admissible, that they give flexible sets of matchings, and that the
+groups are connected by links.
+
+\case{Case (i)}
+We use one group that contains all sources and targets. Assign the sources
+$L_1,\ldots,L_l,v^+$ to $R_1^*,\ldots,R_r^*,\bullet$ by any bijection, and independently
+assign $R_1,\ldots,R_r,v^-$ to $L_1^*,\ldots,L_l^*,\bullet$ by any bijection. All these
+assignments are admissible. Any two sources in the same row may exchange their values. So
+all labels of the first row are pairwise adjacent, as are those of the second row, and both
+rows contain the label $\bullet$. By \cref{branch:rows} the set of matchings is flexible. The
+main group of every unit contains its departures, which are linked to targets. Hence the
+graph of groups is connected.
+
+\case{Case (ii)}
+We again use one group. The sources are divided into two rows, and the $i$-th source of a row
+of length $s$ may be assigned the first $\min(i+1,s)$ entries in the list of targets of the
+same row. The choices in the two rows are independent. The rows are the following.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Places & Sources in order & Targets in order\\
+\midrule
+$l,r\ge3$ & $v^+,L_l,L_{l-1},\ldots,L_1$ &
+$\bullet,R_r^*,R_{r-1}^*,R_{r-2}^*,L_l^*,L_{l-1}^*,\ldots,L_4^*$\\
+& $v^-,R_1,R_2,\ldots,R_r$ & $\bullet,L_1^*,L_2^*,L_3^*,R_1^*,R_2^*,\ldots,R_{r-3}^*$\\
+\addlinespace[2pt]
+$l=2$, $r=3$ & $v^+,L_2,L_1$ & $\bullet,R_3^*,R_2^*$\\
+& $v^-,R_1,R_2,R_3$ & $\bullet,L_1^*,L_2^*,R_1^*$\\
+\addlinespace[2pt]
+$l=1$, $r=2$ & $v^-,R_1$ & $\bullet,L_1^*$\\
+& $R_2,L_1,v^+$ & $\bullet,R_1^*,R_2^*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each of the three cases every source occurs once, every target occurs once, and there is
+one stop in each row. The two rows of the first case have $l+1$ and $r+1$ entries.
+
+We verify that the assignments are admissible. A source $v^+$ or $v^-$ in the first position
+may be assigned the first two targets, which are a stop and a target on its own side. In the
+last row the source $v^+$ in the third position may be assigned a stop, $R_1^*$ or $R_2^*$. A
+source $L_j$ or $R_j$ may be assigned a stop and every target on the opposite side. It remains
+to consider targets on its own side. Let $l,r\ge3$. The source $L_j$ is in position $l+2-j$ of
+the first row, and the target $L_i^*$ is in position $l+5-i$. If $L_i^*$ is among the first
+$l+3-j$ targets, then $i\ge j+2$. Similarly $R_j$ is in position $j+1$ of the second row and
+$R_i^*$ is in position $i+4$, and if $R_i^*$ is among the first $j+2$ targets, then
+$i\le j-2$. In both situations the target is closer to $v$ and its place is not adjacent to
+the place of the source. Since a unit occupies at most two consecutive places, the two places
+belong to different units. For $l=2$, $r=3$ the only target on the side of its sources is
+$R_1^*$, which is admissible for $R_2$ and $R_3$ because $R_1$ is single. The source $R_1$ is
+in the second position and is assigned one of the first three targets, so it is not assigned
+$R_1^*$. For $l=1$, $r=2$ the only such possibility is $R_2$ with $R_1^*$, which is admissible
+because both units are single.
+
+By \cref{lem:lists}, for every assignment the exchanges within a row connect all the entries
+of its list of targets. The two rows have the common label $\bullet$, so the graph of
+\cref{branch:rows} is connected, and the set of matchings is flexible. The groups are
+connected for the same reason as in case (i).
+
+\case{Case (iii)}
+We use two groups. The first one consists of the sources $L_1,v^+$ and the targets
+$R_1^*,R_2^*$ with both bijections. The second one consists of the sources $R_1,R_2,v^-$ and
+the target $L_1^*$, and its partial assignments are all bijections to
+$L_1^*,\bullet,\bullet$. All assignments are admissible, and both sets of matchings are
+flexible by \cref{branch:rows}. The departures of the double unit are linked to the first
+group, and the departure of the single unit is linked to the second group. If the double unit
+is fully linked, its main group is also linked to the second group, by the ports $E_{R_1}$ and
+$E_{R_2}$. If the single unit is fully linked, its main group is also linked to the first
+group, by the port $E_{L_1}$. In both cases the graph of groups is connected.
+
+\case{Case (iv)}
+We use three groups with all bijections in each of them, as follows.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group & Sources & Targets\\
+\midrule
+$P_1$ & $R_4$ & $R_1^*$\\
+$P_2$ & $L_1,L_2,v^+$ & $R_2^*,R_3^*,R_4^*$\\
+$P_3$ & $R_1,R_2,R_3,v^-$ & $L_1^*,L_2^*,\bullet,\bullet$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value $R_1^*$ of $R_4$ is admissible, since $R_1$ is closer to $v$ and belongs to a
+different unit. The other values are stops or targets on the opposite side, or targets on the
+right for $v^+$ and on the left for $v^-$. The sets of matchings are flexible by
+\cref{branch:rows}. The main group of the fully linked unit at $R_3,R_4$ is linked to $P_1$ by
+$E_{R_4}$, to $P_2$ by $F_{R_3}$ and to $P_3$ by $E_{R_3}$. The main groups of the other two
+units are linked to $P_1$ and to $P_3$ by $F_{R_1}$ and $F_{L_1}$, respectively. So the graph
+of groups is connected.
+
+\case{Case (v)}
+We use two groups. The first one consists of the source $L_1$ and the target $L_2^*$, with the
+unique assignment. The second one contains all other sources and targets. In it, the sources
+$L_2,L_3,v^+$ are assigned to $R_1^*,R_2^*,\bullet$ by any bijection, and independently the
+sources $R_1,R_2,v^-$ are assigned to $L_1^*,L_3^*,\bullet$ by any bijection. The value $L_2^*$
+of $L_1$ is admissible, since $L_2$ is closer to $v$ and belongs to a different unit, and all
+other values are stops or targets on the permitted opposite side, or on the own side for
+$v^{\pm}$. The set of matchings of the second group is flexible as in case (i). The main
+group of the unit at $L_2,L_3$ contains both $F_{L_2}$ and $F_{L_3}$, so it is linked to the
+first and to the second group. The main groups of the other two units are linked to the
+second group by $F_{L_1}$ and $F_{R_1}$. So the graph of groups is connected.
+\end{proof}
+
+\subsection{Gluing at a cut vertex}\label{branch:s-glue}
+
+The last operation replaces an artificial leaf at $v$, placed last, by a component. In the
+next lemma the unit on the right of $v$ is combined with an arbitrary ordered graph that
+contains $v$, whose vertices may lie on both sides of $v$.
+
+\begin{lemma}[Gluing at a cut vertex]\label{lem:glue}
+Let $G$ be the union of a graph $B$ that contains the vertex $v$ and a graph $v+D$ with
+$V(B)\cap V(v+D)=\{v\}$, and let an order of $D$ be given. Let $B_w$ arise from $B$ by adding
+a leaf $w$ at $v$, and suppose that $B_w$ has a flexible order in which $w$ is the greatest
+vertex. Delete $w$ from this order and append $D$ in its order. The resulting order of $G$ is
+flexible if one of the following conditions holds.
+\begin{enumerate}
+\item The order of $D$ is flexible.
+\item There is a fully linked single unit on $v,D$.
+\item There is a strong double system on $v,D$.
+\end{enumerate}
+If $B$ is a triangle on $a,b,v$, we need no hypothesis on the order of $B_w$.
+Then the order $a,b,v$ followed by $D$ is flexible if (ii) or (iii) holds, or
+if (i) holds and $v$ has at least two neighbours in $D$.
+\end{lemma}
+
+In (i) the vertex $v$ has at least one neighbour in $D$ by the definition of $v+D$. The proof
+of (iii) uses only that there is a fully linked double unit on $v,D$.
+
+\begin{proof}
+\case{A triangle}
+We use an arrangement at $v$ with the edge $ab$ on the left and $D$ on the right. On the left
+we take the bare double of \cref{branch:bare}, so that $l=2$. In case (i) we take on the right
+a double unit from \cref{branch:flexible-unit}, and in case (iii) we take the strong double
+system, which is a double unit by \cref{lem:expose}. Then $r=2$ and \cref{lem:star}(i)
+applies. In case (ii) we take the fully linked single unit on the right, and the reverse of
+\cref{lem:star}(iii) applies.
+
+\subhead{Notation for the remaining cases}
+Let $I=w^-$ and $O=w^+$ be the inward and the outward start of $w$ in
+$B_w$, and let $M$ be a perfect matching of $\signset(G)=\signset(B)\cup\signset(D)$. All
+vertices of $D$ are greater than all vertices of $B$. For a system $\Sigma^1$ on $B_w$ let $Q$
+be the start in $\signset(B)$ whose arm ends at $w$. It exists, is unique and is positive by
+\cref{branch:leaf}. We write
+\[
+  \Sigma^1_Q=X\,w,\qquad \Sigma^1_I=w\,Y,
+\]
+where $X$ is a path that ends at $v$ and $Y$ is a path of $B$ that starts at $v$.
+
+\case{Single units, (i) and (ii)}
+In case (i) let $\mathfrak U$ be the single unit of \cref{branch:flexible-unit}, and in case
+(ii) let $\mathfrak U$ be a fully linked single unit. Let $F$ be its departure and $E$ its
+arrival port. We use the artificial links $\Lambda=\{\{I,E\},\{O,F\}\}$. The set
+$\signset(B_w)$ carries the flexible set of the matchings $A(\Sigma^1)$. The main group of
+$\mathfrak U$ contains $F$ and is therefore linked to $\signset(B_w)$. If $\mathfrak U$ has a
+fixed arrival $a$, then the group $\{a,E\}$ is linked to $\signset(B_w)$ as well. By
+\cref{lem:choices} there are a system $\Sigma^1$ on $B_w$ and a member $U$ of $\mathfrak U$
+with arrival $a$ and $\beta(a)=E$ such that $A=A(\Sigma^1)\cup A(U,\beta)$ closes
+$M\cup\Lambda$. Define
+\[
+  \Sigma_Q=X\,U_F,\qquad \Sigma_a=U_a\,Y,
+\]
+let $\Sigma_s=\Sigma^1_s$ for the other starts of $B$ and $\Sigma_s=U_s$ for the other starts
+of $D$.
+
+The two concatenations are paths, because $B$ and $v+D$ have only $v$ in common. The start $Q$
+is positive, and the vertices of $U_F$ other than $v$ lie in $D$ and are greater than all
+vertices of $B$. The start $a$ is negative with its origin in $D$, and all vertices of $Y$ lie
+in $B$. So the sign conditions hold. By \cref{branch:leaf} the two occurrences of $vw$ are the
+ones removed from $\Sigma^1$, so every edge of $B$ and every edge of $v+D$ lies on exactly two
+arms. A vertex of $D$ is the last vertex of two paths of $U$, and it is the terminal vertex of
+the corresponding arms, where $Q$ takes the place of $F$. A vertex of $B$ is the terminal
+vertex of two arms of $\Sigma^1$, neither of which is the arm at $Q$, and it is the terminal
+vertex of the corresponding arms of $\Sigma$, where $a$ takes the place of $I$. So $\Sigma$ is
+a system. Let $\tau(s)$ be the terminal vertex of $\Sigma_s$ for $s\in\signset(G)$, and put
+$\tau(I)=\tau(E)=\tau(a)$ and $\tau(O)=\tau(F)=\tau(Q)$. Then $\tau$ is constant on the pairs
+of $A$ and of $\Lambda$. As in the proof of \cref{lem:bridge} it follows from
+\cref{branch:suppress} that $A(\Sigma)=A/\Lambda$ closes $M$.
+
+\case{A strong double system, (iii)}
+Let $\mathfrak U$ be a fully linked double unit on $v,D$, which exists by \cref{lem:expose}. We
+write $N$ for the start $v^+$ of $B_w$ and $p$ for the start $v^+$ of $G$, and we treat $N$ and
+$p$ as different ports. The start $v^-$ of $B_w$ is identified with the start $v^-$ of $G$.
+Put $S=\signset(B)\setminus\{v^+\}$. Then
+\[
+  \signset(B_w)=S\cup\{N,I,O\},\qquad \signset(G)=S\cup\{p\}\cup\signset(D).
+\]
+
+\subhead{The system on $B_w$}
+Let $I'$ be a further port, put $K=\signset(D)\cup\{p,I'\}$, and let $B_0$ be any perfect
+matching of $K$. Then $M^+=M\cup\{\{I,I'\},\{O,N\}\}$ is a perfect matching of
+$\signset(B_w)\cup K$. Let $M_1=M^+/B_0$ be the matching induced on $\signset(B_w)$, and let
+$\Sigma^1$ be a system on $B_w$ whose terminal matching $A_1$ closes $M_1$. Since
+$\{O,N\}\in M_1$ and $|\signset(B_w)|\ge4$, the pair $\{O,N\}$ is not in $A_1$. By
+\cref{branch:leaf} the start $Q$ is paired with $O$ in $A_1$, so $Q\ne N$ and $Q\in S$.
+
+Put $A_1'=A_1\setminus\{\{Q,O\}\}$ and consider the multigraph $\Theta$ with vertex set
+$S\cup\{N,I,p\}\cup\signset(D)$ and edge set $M\sqcup A_1'$. In $\Theta$ the ports of
+\[
+  K_2=\signset(D)\cup\{p,Q,N,I\}
+\]
+have degree one and all other ports have degree two. We claim that $\Theta$ has no cycle. A
+cycle of $\Theta$ would lie in $S\setminus\{Q\}$ and would be a component of
+$\Gamma(A_1\cup B_0,M^+)$. By \cref{lem:contract} the components of this multigraph are the
+cycles of $(\signset(B_w)\cup K,M^+\sqcup B_0)$, which lie in $K$, and one further component,
+which contains all ports of $\signset(B_w)$ and in particular $O$. This proves the claim. So
+the components of $\Theta$ are paths, and pairing the ends of each path gives a perfect
+matching $M_2$ of $K_2$.
+
+\subhead{The unit system}
+We identify the departures $F_1,F_2$ of $\mathfrak U$ with $p,Q$ and the arrival ports $E_1,E_2$
+with $N,I$. Since $\mathfrak U$ is fully linked, there are $U\in\mathfrak U$ with arrivals
+$a_1,a_2$ and a bijection $\beta$, where $\beta(a_1)=N$ and $\beta(a_2)=I$ in suitable
+notation, such that $A_2=A(U,\beta)$ closes $M_2$. Replacing the edges of $M_2$ by the path
+components of $\Theta$ shows that the multigraph with vertex set $S\cup\{N,I,p\}\cup\signset(D)$
+and edge set $M\sqcup A_1'\sqcup A_2$ is a single cycle. In this cycle $N$ and $I$ are
+incident with one edge of $A_1'$ and one edge of $A_2$, and every other port is incident
+with one edge of $M$ and one edge of $A_1'\cup A_2$. Replacing every maximal path with all
+inner vertices in $\{N,I\}$ by an edge that joins its ends, we obtain $\Gamma(A,M)$ for a
+perfect matching $A$ of $\signset(G)$. Thus $A$ closes $M$.
+
+\subhead{The system on $G$}
+Define
+\[
+  \Sigma_{p}=U_{F_1},\qquad \Sigma_Q=X\,U_{F_2},\qquad
+  \Sigma_{a_1}=U_{a_1}\,\Sigma^1_N,\qquad \Sigma_{a_2}=U_{a_2}\,Y,
+\]
+let $\Sigma_s=\Sigma^1_s$ for the other starts $s\in S$ and $\Sigma_s=U_s$ for the other starts
+$s$ of $D$. Since $Q\ne N$, the arm $\Sigma^1_N$ does not contain $w$ and lies in $B$. The
+concatenated paths have only $v$ in common, so all words are paths. The sign conditions hold
+for $p=v^+$ and for the positive start $Q$, because $D$ lies above $B$, and for the negative
+starts $a_1,a_2$, because $\Sigma^1_N$ and $Y$ lie in $B$. The two occurrences of $vw$ in
+$\Sigma^1$ have been removed, so every edge of $B$ and every edge of $v+D$ lies on exactly two
+arms. A vertex of $D$ is the last vertex of two paths of $U$, and it is the terminal vertex of
+the corresponding arms, where $p$ and $Q$ take the places of $F_1$ and $F_2$. A vertex of $B$
+is the terminal vertex of two arms of $\Sigma^1$, neither of which is the arm at $Q$, and it is
+the terminal vertex of the corresponding arms of $\Sigma$, where $a_1$ and $a_2$ take the
+places of $N$ and $I$. So $\Sigma$ is a system on $G$.
+
+Finally let $\tau(s)$ be the terminal vertex of $\Sigma_s$ for $s\in\signset(G)$ and put
+$\tau(N)=\tau(a_1)$ and $\tau(I)=\tau(a_2)$, which are the terminal vertices of $\Sigma^1_N$ and
+$\Sigma^1_I$. Then $\tau$ is constant on the pairs of $A_1'$ and on the pairs of $A_2$, hence
+on the pairs of $A$. So $A=A(\Sigma)$, and $\Sigma$ closes $M$.
+\end{proof}
+
+As in the case of arrangements, the arm at every start $s$ of $D$ in these systems begins with
+the path $U_s$ of the unit system. The order of the vertices of $D$ is the given one, so the
+greatest vertex of $D$ is the greatest vertex of $G$.
+
+\subsection{Three graphs of order four}\label{s:four}
+
+A \emph{paw} consists of a triangle and one further vertex that is adjacent to exactly one
+vertex of the triangle. A \emph{diamond} is $K_4$ without one edge, and a \emph{square} is a
+cycle of length four. In tables with vertices $0,1,2,\ldots$ we write $L_i$ and $R_i$ for the
+arms at the starts $i^-$ and $i^+$, and we write a path as the word of its vertices.
+The next lemma gives an order of each of these three graphs that is flexible up to one pair.
+For the paw we also describe a relaxation of the sign conditions that removes
+the exception.
+
+\begin{lemma}[One excluded pair at order four]\label{lem:four}
+In the order $0,1,2,3$ denote the starts $0^-$, $0^+$, $1^-$, $1^+$, $2^-$, $2^+$, $3^-$,
+$3^+$ by $a$, $b$, $c$, $d$, $e$, $f$, $g$, $h$, respectively. For each graph in the following table the order is flexible up to the
+indicated pair.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph & Edges & Excluded pair\\
+\midrule
+Square & $01,12,23,03$ & $\{a,c\}=\{0^-,1^-\}$\\
+Paw & $02,12,13,23$ & $\{a,g\}=\{0^-,3^-\}$\\
+Diamond & $01,02,12,13,23$ & $\{c,e\}=\{1^-,2^-\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the paw, let a \emph{relaxed system} be defined like a system, except that the path at
+$1^+$ may be any path of the paw that starts at $1$, so that it may visit $0$. Then every
+perfect matching of the eight starts is closed by the terminal matching of some relaxed
+system.
+\end{lemma}
+
+\begin{proof}
+In all systems of \cref{branch:t-four} the arms at $a$ and $h$ are the trivial paths $0$ and
+$3$. The table lists the other arms and the four pairs of the terminal matching. In every row each word is a
+path of the graph, the arms at $c,e,g$ visit only smaller vertices than their origins, the
+arms at $b,d,f$ visit only greater ones, with the exception of $d$ in the rows
+$Q_1,\ldots,Q_4$, every edge lies on exactly two arms, and the listed pairs consist of the
+two starts whose arms end at the same vertex.
+
+\tabletitle{branch:t-four}{Systems on the square, the paw and the diamond, and relaxed systems
+on the paw. The arms at $a$ and $h$ are $0$ and $3$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}llccccccl@{}}
+\toprule
+Graph & Row & $b$ & $c$ & $d$ & $e$ & $f$ & $g$ & Pairs\\
+\midrule
+Square & $S_1$ & \txt{0321} & \txt{10} & \txt{12} & \txt{2} & \txt{23} & \txt{301} & $ac,bg,de,fh$\\
+& $S_2$ & \txt{0321} & \txt{10} & \txt{1} & \txt{2} & \txt{23} & \txt{3012} & $ac,bd,eg,fh$\\
+& $S_3$ & \txt{032} & \txt{10} & \txt{123} & \txt{21} & \txt{2} & \txt{301} & $ac,bf,dh,eg$\\
+& $S_4$ & \txt{0321} & \txt{10} & \txt{123} & \txt{2} & \txt{2} & \txt{301} & $ac,bg,dh,ef$\\
+\addlinespace[2pt]
+Paw & $P_1$ & \txt{02} & \txt{1} & \txt{132} & \txt{21} & \txt{23} & \txt{3120} & $ag,bd,ce,fh$\\
+& $P_2$ & \txt{0231} & \txt{1} & \txt{12} & \txt{2} & \txt{23} & \txt{3120} & $ag,bc,de,fh$\\
+& $P_3$ & \txt{023} & \txt{1} & \txt{132} & \txt{21} & \txt{2} & \txt{3120} & $ag,bh,ce,df$\\
+& $P_4$ & \txt{0231} & \txt{1} & \txt{123} & \txt{2} & \txt{2} & \txt{3120} & $ag,bc,dh,ef$\\
+\addlinespace[2pt]
+Diamond & $D_1$ & \txt{0231} & \txt{1} & \txt{12} & \txt{210} & \txt{23} & \txt{3102} & $ae,bc,dg,fh$\\
+& $D_2$ & \txt{0231} & \txt{10} & \txt{12} & \txt{21} & \txt{23} & \txt{3102} & $ac,be,dg,fh$\\
+& $D_3$ & \txt{0231} & \txt{1} & \txt{123} & \txt{210} & \txt{2} & \txt{3102} & $ae,bc,dh,fg$\\
+& $D_4$ & \txt{0231} & \txt{10} & \txt{123} & \txt{21} & \txt{2} & \txt{3102} & $ac,be,dh,fg$\\
+& $D_5$ & \txt{0132} & \txt{1} & \txt{12} & \txt{201} & \txt{23} & \txt{3120} & $ag,bd,ce,fh$\\
+& $D_6$ & \txt{0132} & \txt{1} & \txt{123} & \txt{201} & \txt{2} & \txt{3120} & $ag,bf,ce,dh$\\
+\addlinespace[2pt]
+Relaxed paw & $Q_1$ & \txt{02} & \txt{1} & \txt{1320} & \txt{21} & \txt{23} & \txt{312} & $ad,bg,ce,fh$\\
+& $Q_2$ & \txt{023} & \txt{1} & \txt{1320} & \txt{21} & \txt{2} & \txt{312} & $ad,bh,ce,fg$\\
+& $Q_3$ & \txt{021} & \txt{1} & \txt{1320} & \txt{2} & \txt{23} & \txt{312} & $ad,bc,eg,fh$\\
+& $Q_4$ & \txt{0213} & \txt{1} & \txt{1320} & \txt{2} & \txt{2} & \txt{321} & $ad,bh,cg,ef$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $M$ be a perfect matching of the eight starts. We write pairs without braces. We use the
+following two facts about perfect matchings of six ports.
+\begin{enumerate}
+\item If $A'$ and $M'$ are perfect matchings of six ports, then $A'$ closes $M'$ if and only
+if they have no pair in common. Indeed, if $\Gamma(A',M')$ is disconnected, then one of its
+components has only two ports, and this component is a common pair.
+\item Let $A'$ and $A''$ be perfect matchings of six ports that have exactly one pair $\pi$ in
+common. If neither of them closes $M'$, then $\pi\in M'$. Indeed, otherwise by (i) the
+matching $M'$ contains a pair of $A'$ and a pair of $A''$ other than $\pi$. These are
+different pairs of $M'$, hence disjoint. This is impossible, since on the four ports outside
+$\pi$ the matchings $A'$ and $A''$ induce two different perfect matchings, and each pair of
+one of them meets each pair of the other.
+\end{enumerate}
+
+\case{Square}
+Let $ac\notin M$. All rows contain $ac$. By \cref{lem:contract}, with the group $\{a,c\}$
+contracted, a row closes $M$ if and only if its other three pairs close the induced matching
+$M'=M/\{ac\}$ on $\{b,d,e,f,g,h\}$. The rows $S_1$ and $S_2$ have exactly the pair $fh$ in
+common after the removal of $ac$, and $S_3$ and $S_4$ have exactly the pair $dh$ in common. If
+no row closed $M$, then (ii) would give $fh,dh\in M'$, a contradiction.
+
+\case{Paw}
+Let $ag\notin M$. All rows $P_1,\ldots,P_4$ contain $ag$, and we use $M'=M/\{ag\}$ on
+$\{b,c,d,e,f,h\}$. After the removal of $ag$, the rows $P_1$ and $P_3$ have exactly the pair
+$ce$ in common, and $P_2$ and $P_4$ have exactly the pair $bc$ in common. If no row closed $M$,
+then $M'$ would contain $ce$ and $bc$, a contradiction.
+
+\case{Diamond}
+Let $ce\notin M$. The rows $D_1,\ldots,D_4$ combine the two matchings $\{ae,bc\}$ and
+$\{ac,be\}$ of $\{a,b,c,e\}$ independently with the two matchings $\{dg,fh\}$ and $\{dh,fg\}$ of
+$\{d,f,g,h\}$. Both sets are flexible. If $M$ has a pair between the two groups, then one of
+the four rows closes $M$ by \cref{lem:choices}.
+
+Suppose that $M$ has no such pair. Since $ce\notin M$, the pairs of $M$ in $\{a,b,c,e\}$ are
+$ac,be$ or $ae,bc$. In both cases the matching $M'=M/\{ce\}$ on $\{a,b,d,f,g,h\}$ contains
+$ab$, and its other two pairs are the pairs of $M$ in $\{d,f,g,h\}$. The rows $D_5$ and
+$D_6$ contain $ce$, and their remaining pairs are $ag,bd,fh$ and $ag,bf,dh$. The pairs
+$ag,bd,bf$ do not belong to $M'$. By (i) the row $D_5$ closes $M$ if $fh\notin M$, and $D_6$
+closes $M$ if $dh\notin M$. At least one of these two conditions holds.
+
+\case{Relaxed paw}
+Every system is a relaxed system, so we may assume that $ag\in M$. Let $M_0$ be the set of the
+other three pairs of $M$, a perfect matching of $\{b,c,d,e,f,h\}$. For a row $Q_i$ with
+terminal matching $A$, \cref{branch:suppress}, together with its converse from
+\cref{lem:contract}, shows that $A$ closes $M$ if and only if the matching $A/\{ag\}$ closes
+$M_0$. The matchings $A/\{ag\}$ of the rows $Q_1,Q_2,Q_3,Q_4$ are
+\[
+  bd,ce,fh;\qquad bh,ce,df;\qquad bc,de,fh;\qquad bh,cd,ef .
+\]
+If neither $Q_1$ nor $Q_2$ closes $M$, then $ce\in M_0$ by (ii). In this case let $M_1$ be the
+set of the other two pairs of $M_0$. Contracting $ce$ in the last two matchings gives
+\[
+  bd,fh\qquad\text{and}\qquad df,bh ,
+\]
+and $Q_3$ or $Q_4$ closes $M$ if the first or the second of these matchings closes $M_1$,
+respectively. They are two different perfect matchings of the four ports $b,d,f,h$, so at
+least one of them closes $M_1$.
+\end{proof}
+
+In each of the three excluded pairs at least one of the two starts is a negative start at a
+vertex smaller than $3$. The lemma will be combined with \cref{lem:conditional}, where such a
+start provides the first of the two required links to a second group.

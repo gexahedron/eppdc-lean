@@ -1,0 +1,10 @@
+n=1: 1 ordered graphs, 1 flexible
+n=2: 2 ordered graphs, 0 flexible
+n=3: 8 ordered graphs, 1 flexible
+n=4: 64 ordered graphs, 3 flexible
+n=5: 1024 ordered graphs, 185 flexible
+n=6: on demand
+lem:greatest: 495 instances satisfy the hypotheses, 0 fail
+lem:substitute: 81 instances satisfy the hypotheses, 0 fail
+lem:extreme: 982 instances satisfy the hypotheses, 0 fail
+  (flexible order, but not with the nontrivial arm: 900 instances, conclusion false for 530)

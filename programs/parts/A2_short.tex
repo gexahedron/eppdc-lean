@@ -1,0 +1,1623 @@
+\section{Short clique orders}\label{s:shortclique}
+
+This section contains the constructions for the cases of parts (i) and (ii) of
+\cref{prop:dense} that are left open by \cref{A1:near,A1:partial}. We prove the following
+two propositions. The first one completes part (i).
+
+\begin{proposition}\label{A2:near}
+Let $4\le m\le9$. The natural order of the graph obtained from the complete graph on
+$\{0,1,\ldots,m\}$ by deleting the edge $0m$ is flexible.
+\end{proposition}
+
+The second one contains the remaining cases of part (ii).
+
+\begin{proposition}\label{A2:partial}
+Let $K$ be a complete graph with $m$ vertices, and add a new vertex $u$ with a set
+$N\subsetneq V(K)$ of $d\ge1$ neighbours, where
+\[
+  4\le m\le9,\qquad\text{or}\qquad m=10\ \text{and}\ d\le3,\qquad\text{or}\qquad
+  m=11\ \text{and}\ d\le4 .
+\]
+\begin{enumerate}
+\item The resulting graph has a flexible order whose smallest vertex is $u$. If
+$m\in\{4,5\}$, then any vertex of $V(K)\setminus N$ can be prescribed as the greatest
+vertex of such an order.
+\item If $m\ge6$ and $E_0$ is a set of pairwise disjoint edges of $K$ with all ends in
+$N$, then the graph obtained by deleting $E_0$ also has a flexible order whose smallest
+vertex is $u$.
+\end{enumerate}
+\end{proposition}
+
+\Cref{A2:coverage} shows which statement treats which case. There $e$ denotes the number
+of edges in $E_0$, which is at most $\lfloor d/2\rfloor$. Up to an isomorphism that fixes
+$u$, the graph is determined by $m$, $d$ and $e$.
+
+\tabletitle{A2:coverage}{The cases of \cref{A2:near,A2:partial}.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$m$ & $d$ & $e=0$ & $e=1$ & $e\ge2$\\
+\midrule
+$4,5$ & $m-1$ & \cref{A2:nearfour} & --- & ---\\
+$4,5$ & $1,\ldots,m-2$ & \cref{A2:fourfive} & --- & ---\\
+$6$ & $1$ & \cref{A2:leafshort} & --- & ---\\
+$6$ & $2,3$ & \cref{A2:contacts} & \cref{A2:sixlow} & ---\\
+$6$ & $4$ & \cref{A2:contacts} & \cref{A2:delete} & \cref{A2:sixtwo}\\
+$6$ & $5$ & \cref{A2:nearsix} & \cref{A2:delete} & \cref{A2:sixtwo}\\
+$7$ & $1$ & \cref{A2:leafshort} & --- & ---\\
+$7$ & $2,3$ & \cref{A2:contacts} & \cref{A2:sevenlow} & ---\\
+$7$ & $4,5$ & \cref{A2:contacts} & \cref{A2:delete} & \cref{A2:delete}\\
+$7$ & $6$ & \cref{A2:nearsix} & \cref{A2:delete} & \cref{A2:delete} for $e=2$,\\
+ & & & & \cref{A2:seventhree} for $e=3$\\
+$8,9$ & $1$ & \cref{A2:leafshort} & --- & ---\\
+$8,9$ & $2,3$ & \cref{A2:contacts} & \cref{A2:smalldelete} & ---\\
+$8,9$ & $4,\ldots,m-2$ & \cref{A2:contacts} & \cref{A2:delete} & \cref{A2:delete}\\
+$8,9$ & $m-1$ & \cref{A2:nearsix} & \cref{A2:delete} & \cref{A2:delete}\\
+$10,11$ & $1$ & \cref{A2:leafshort} & --- & ---\\
+$10,11$ & $2,3$ & \cref{A2:contacts} & \cref{A2:smalldelete} & ---\\
+$11$ & $4$ & \cref{A2:contacts} & \cref{A2:eleven} & \cref{A2:eleven}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We keep the conventions of \cref{s:dense}. In particular $L_i$ and $R_i$ are the arms at
+$i^-$ and $i^+$, the inventory $[\mathsf w]$ of a word is the sum of its pairs of
+consecutive letters, the letters $\mathtt A$ and $\mathtt B$ stand for $10$ and $11$, and
+the reflection is the map $i\mapsto\bar i=m-i$. All graphs in this section have the vertex
+set $\{0,1,\ldots,m\}$ with its natural order, and $u=0$. In inventories a string $\mathsf
+w_0/\mathsf w_1/\mathsf w_2/\cdots$ means that $\mathsf w_i$ lists the greater letters of
+the pairs with smaller letter $i$, each as often as the pair occurs, and a dash stands for
+the empty list. For example, \txt{14/23} denotes $01+04+12+13$.
+
+\subsection{Independent bundles}\label{A2:s-blocks}
+
+All our systems are assembled from partial families of words that are chosen independently
+of each other. Let $T$ be a set of starts. A \emph{partial family} on $T$ is a family
+$\beta=(\beta_s)_{s\in T}$ of words such that the first letter of $\beta_s$ is the origin
+of $s$ and all other letters of $\beta_s$ are vertices on the side of the origin that the
+sign of $s$ prescribes. Its \emph{target sequence} is the sequence of the last letters of
+the words, in the order in which the starts are listed. As for systems, we say that a
+partial family $\beta'$ on $T$ arises from $\beta$ by an \emph{exchange between} $u$ and
+$w$, where $u\ne w$, if one word ends at $u$ in $\beta$ and at $w$ in $\beta'$, another
+word ends at $w$ in $\beta$ and at $u$ in $\beta'$, and every other word has the same last
+letter in $\beta$ and in $\beta'$. The words themselves may differ. The following
+definition describes the sets from which the partial families are chosen.
+
+\begin{definition}[Bundles]\label{A2:block}
+A \emph{bundle} on a set $T$ of starts is a nonempty finite set $\mathfrak B$ of partial
+families on $T$, called its \emph{options}, such that all options have the same inventory,
+denoted by $[\mathfrak B]$, and for every vertex $v$ the number of words that end at $v$
+is the same in all options. The bundle \emph{connects} a set $U$ of vertices if for every
+$\beta\in\mathfrak B$ the graph on $V(D)$, in which $u$ and $w$ are adjacent whenever some
+option of $\mathfrak B$ arises from $\beta$ by an exchange between $u$ and $w$, has a
+component that contains $U$.
+
+If $\mathfrak B_1,\ldots,\mathfrak B_k$ are bundles on pairwise disjoint sets
+$T_1,\ldots,T_k$, their \emph{product} is the set of all partial families on
+$T_1\cup\cdots\cup T_k$ whose restriction to $T_i$ belongs to $\mathfrak B_i$ for every
+$i$.
+\end{definition}
+
+The product is a bundle. Its inventory is $\sum_i[\mathfrak B_i]$, and the numbers of words
+that end at a vertex are added. An exchange within one factor, with the options of the
+other factors kept, is an exchange within the product. The next lemma is the principle by
+which the rows of all tables in this section give flexible sets.
+
+\begin{lemma}[Independent bundles]\label{A2:blocks}
+Let $D$ be a graph on $\{0,\ldots,m\}$ with the natural order, and let $\mathfrak
+B_1,\ldots,\mathfrak B_k$ be bundles on pairwise disjoint sets of starts whose union is
+$\signset(D)$. Suppose that
+\begin{enumerate}
+\item $\sum_{i=1}^k[\mathfrak B_i]=2\sum_{e\in E(D)}e$, and
+\item for every vertex $v$ the numbers of words ending at $v$ in the bundles have the sum
+two.
+\end{enumerate}
+Then every member of the product of the bundles is a system on $D$. If moreover $\mathcal
+U$ is a collection of sets of vertices, each of which is connected by one of the bundles,
+and the graph on $V(D)$, in which two vertices are adjacent whenever they belong to a
+common member of $\mathcal U$, is connected, then these systems form a flexible set.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be a member of the product. Its inventory is $2\sum_{e\in E(D)}e$. All
+coefficients in the inventory of a word are non-negative, so every pair of consecutive
+letters of a word is an edge of $D$. Hence every word is a path, and by the definition of
+a partial family it is an arm at its start. By (i) every edge lies on exactly two arms,
+and by (ii) every vertex is the terminal vertex of exactly two arms. So $\Sigma$ is a
+system.
+
+For the second assertion consider the graph of \cref{cor:exchange} for $\Sigma$. It
+contains the graphs of exchanges within each bundle $\mathfrak B_i$ at the restriction of
+$\Sigma$, so the vertices of every member of $\mathcal U$ lie in one component. By the
+hypothesis on $\mathcal U$ all vertices lie in the same component. By \cref{cor:exchange}
+the set of systems is flexible.
+\end{proof}
+
+We say that the sets in a collection $\mathcal U$ \emph{link} all vertices if the graph in
+the last hypothesis of \cref{A2:blocks} is connected.
+
+A table of words defines a bundle in the following way. The starts are given in the heading
+of a column or by the first letters of the words, and every row, or every listed option,
+is one option of the bundle. That it is a bundle is verified for every option in the
+following steps: no letter is repeated in a word, all letters after the first one lie on
+the prescribed side, the pairs of consecutive letters add up to the stated inventory, and
+the target sequence is the stated one. The exchanges are read off from the target
+sequences: two rows differ by an exchange between $u$ and $w$ if their target sequences
+differ exactly in two positions, which contain $u,w$ in one row and $w,u$ in the other.
+
+One bundle occurs in almost all systems. The \emph{outer bundle} $\mathfrak O$ on
+$\{0^-,1^-,2^-\}$ has the two options \eqref{A1:common}, that is, $L_0=0$ and
+$(L_1,L_2)=(1,210)$ or $(10,21)$. Its inventory is $01+12$, two of its words end at $0$
+and one ends at $1$, and it connects $\{0,1\}$. The reflection of a bundle is again a
+bundle. For the reflection $\overline{\mathfrak O}$ on $\{m^+,(m-1)^+,(m-2)^+\}$ the
+inventory is $\langle m-1,m\rangle+\langle m-2,m-1\rangle$, two words end at $m$ and one
+ends at $m-1$, and $\{m-1,m\}$ is connected.
+
+For $m\in\{4,5\}$ we combine both outer bundles with one bundle at the $2m-4$ other starts.
+The following special case of \cref{A2:blocks} describes what has to be verified.
+
+\begin{lemma}\label{A2:inner}
+Let $m\in\{4,5\}$, let $D$ be a graph on $\{0,\ldots,m\}$, and let $\mathfrak T$ be a
+bundle on the set of the starts $i^-$ with $3\le i\le m$ and $i^+$ with $0\le i\le m-3$.
+Suppose that
+\[
+  [\mathfrak T]=2\sum_{e\in E(D)}e-01-12-\langle m-2,m-1\rangle-\langle m-1,m\rangle,
+\]
+that every option of $\mathfrak T$ has one word ending at $1$, one word ending at $m-1$
+and two words ending at each of $2,\ldots,m-2$, and that $\mathfrak T$ connects
+$\{1,\ldots,m-1\}$. Then the natural order of $D$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We apply \cref{A2:blocks} to $\mathfrak O$, $\overline{\mathfrak O}$ and $\mathfrak T$.
+The sum of the inventories is $2\sum_{e\in E(D)}e$. Two words of $\mathfrak O$ end at $0$,
+two words of $\overline{\mathfrak O}$ end at $m$, and the words that end at $1$ and at
+$m-1$ are one word of an outer bundle and one word of $\mathfrak T$. The other vertices are
+the last letters of two words of $\mathfrak T$. The sets $\{0,1\}$, $\{1,\ldots,m-1\}$ and
+$\{m-1,m\}$ link all vertices.
+\end{proof}
+
+For $m\ge6$ the systems consist of a part at the negative starts and a part at the
+positive starts, which are chosen independently. We put $c=\lceil m/2\rceil$, and we fix
+the following number $\tau_m(v)$ of words at negative starts that end at $v$.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$m$ & $c$ & $\tau_m(v)=2$ for & $\tau_m(v)=1$ for\\
+\midrule
+6 & 3 & $0,1,2$ & $3$\\
+7 & 4 & $0,1,2$ & $3,4$\\
+8 & 4 & $0,1,2,3$ & $4$\\
+9 & 5 & $0,1,2,3$ & $4,5$\\
+10 & 5 & $0,1,2,3$ & $4,5,6$\\
+11 & 6 & $0,1,2,3,4$ & $5,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all other vertices $\tau_m(v)=0$. In every row the sum of the numbers $\tau_m(v)$ is
+$m+1$, and
+\begin{equation}\label{A2:tau}
+  \tau_m(v)+\tau_m(m-v)=2\qquad\text{for }0\le v\le m .
+\end{equation}
+
+The two parts are defined as follows.
+
+\begin{definition}[Sides]\label{A2:side}
+Let $6\le m\le11$. A \emph{left side} for $m$ is a bundle on the set of all negative starts
+in which $\tau_m(v)$ words end at $v$ for every vertex $v$ and which connects
+$\{0,\ldots,c\}$. A \emph{right side} for $m$ is a bundle on the set of all positive starts
+in which $2-\tau_m(v)$ words end at $v$ for every vertex $v$ and which connects
+$\{c,\ldots,m\}$.
+\end{definition}
+
+The next lemma combines the two parts.
+
+\begin{lemma}\label{A2:sides}
+Let $6\le m\le11$.
+\begin{enumerate}
+\item The reflection of a left side for $m$ is a right side for $m$.
+\item If $\mathcal L$ is a left side and $\mathcal R$ is a right side for $m$ with
+$[\mathcal L]+[\mathcal R]=2\sum_{e\in E(D)}e$ for a graph $D$ on $\{0,\ldots,m\}$, then
+the product of $\mathcal L$ and $\mathcal R$ is a flexible set of systems on $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the reflection of a left side $\tau_m(m-v)$ words end at $v$, and this number is
+$2-\tau_m(v)$ by \eqref{A2:tau}. The reflection connects $\{m-c,\ldots,m\}$, which
+contains $\{c,\ldots,m\}$ because $m-c\le c$. This proves (i). Part (ii) is
+\cref{A2:blocks} for two bundles, since the sets $\{0,\ldots,c\}$ and $\{c,\ldots,m\}$ have
+the vertex $c$ in common and cover all vertices.
+\end{proof}
+
+Most left sides are products of the outer bundle and small bundles at consecutive starts. We
+define these small bundles next.
+
+\begin{definition}[Groups]\label{A2:group}
+Let $j\ge1$ and $p\in\{2,3,4\}$. A \emph{group of size $p$ at $j$} is a bundle on
+$\{(2j+1)^-,(2j+2)^-,\ldots,(2j+p)^-\}$ whose options, for the starts in this order, have
+exactly the target sequences
+\[
+\begin{array}{ll}
+  (j,j+1),\ (j+1,j) &\text{if }p=2,\\
+  (j,j+1,j+2),\ (j+1,j,j+2),\ (j,j+2,j+1),\ (j+2,j,j+1) &\text{if }p=3,
+\end{array}
+\]
+and, if $p=4$, the four sequences for $p=3$ with the last letter $j+3$ appended.
+\end{definition}
+
+The following lemma shows how groups are combined to a left side.
+
+\begin{lemma}[Concatenation of groups]\label{A2:concat}
+Let $6\le m\le11$. Put $p=2$ if $m\in\{6,8\}$, $p=3$ if $m$ is odd and $p=4$ if $m=10$,
+and let $t=(m-p)/2$. Let $\mathfrak G_j$ be a group of size two at $j$ for $1\le j<t$, and
+let $\mathfrak G_t$ be a group of size $p$ at $t$. Then the product of $\mathfrak
+O,\mathfrak G_1,\ldots,\mathfrak G_t$ is a left side for $m$ with the inventory
+$01+12+[\mathfrak G_1]+\cdots+[\mathfrak G_t]$.
+\end{lemma}
+
+\begin{proof}
+The starts of the bundles are $0^-,1^-,2^-$, then $(2j+1)^-,(2j+2)^-$ for $1\le j<t$, and
+$(2t+1)^-,\ldots,(2t+p)^-=m^-$, so every negative start occurs once. We count the words
+that end at $v$. Two words of $\mathfrak O$ end at $0$ and one ends at $1$. For $j<t$ one
+word of $\mathfrak G_j$ ends at $j$ and one at $j+1$, and one word of $\mathfrak G_t$ ends
+at each of $t,\ldots,t+p-1$. So two words end at each of $0,\ldots,t$ and one word ends at
+each of $t+1,\ldots,t+p-1$. For $m=6,\ldots,11$ we have $t=2,2,3,3,3,4$, and these numbers
+are $\tau_m(v)$.
+
+The outer bundle connects $\{0,1\}$, and a group of size two at $j$ connects $\{j,j+1\}$.
+Let $p\ge3$ and $j=t$. The first and the third target sequence of \cref{A2:group} differ
+by an exchange between $j+1$ and $j+2$, and so do the second and the fourth. The first and
+the second differ by an exchange between $j$ and $j+1$, and the third and the fourth by an
+exchange between $j$ and $j+2$. So the group connects $\{j,j+1,j+2\}$. The product
+therefore connects $\{0,\ldots,t+1\}$ if $p=2$ and $\{0,\ldots,t+2\}$ if $p\ge3$. In both
+cases this set is $\{0,\ldots,c\}$.
+\end{proof}
+
+The groups that we use are listed in \cref{s:grouptables}, where they are numbered from 1
+to 85, and in \cref{lcl:base}. By \cref{A1:bound} and its proof, the alternatives of
+$\mathcal B_{10}$ at the starts $3,4$, at $5,6$ and at $7,8,9$ form groups at $1$, $2$ and
+$3$, and those of $\mathcal B_{12}$ at $3,4$, at $5,6$, at $7,8$ and at $9,10,11$ form
+groups at $1$, $2$, $3$ and $4$. In particular every $6$-boundary is a left side for
+$m=11$: property (iii) of \cref{A1:boundary} with $\ell=6$ gives the numbers
+$\tau_{11}(v)$, and property (iv) gives the exchanges.
+
+\subsection{One missing edge}\label{s:nearshort}
+
+In this subsection $D$ is the complete graph on $\{0,\ldots,m\}$ without the edge $0m$.
+The two smallest cases are treated by the following lemma.
+
+\begin{lemma}\label{A2:nearfour}
+For $m\in\{4,5\}$ the natural order of the complete graph on $\{0,\ldots,m\}$ without the
+edge $0m$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We apply \cref{A2:inner} to the bundles $\mathfrak T$ given by \cref{A2:tab-n4,A2:tab-n5}.
+\tabletitle{A2:tab-n4}{The inner arms for $m=4$ and $N=\{1,2,3\}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cl@{}}
+\toprule
+Targets & $L_3,L_4,R_1,R_0$\\
+\midrule
+\txt{1223} & \txt{3021 41302 1342 01423}\\
+\txt{1232} & \txt{3201 41302 1243 03142}\\
+\txt{2123} & \txt{3012 42031 1432 02413}\\
+\txt{2132} & \txt{3102 42031 1423 03412}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-n5}{The inner arms for $m=5$ and $N=\{1,2,3,4\}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cl@{}}
+\toprule
+Targets & $L_3,L_4,L_5,R_2,R_1,R_0$\\
+\midrule
+\txt{122334} & \txt{3201 40312 531402 2453 15243 032514}\\
+\txt{122433} & \txt{3201 41302 514032 2534 12453 042513}\\
+\txt{123324} & \txt{3201 40312 520413 2453 15342 032514}\\
+\txt{123423} & \txt{3201 41302 521403 2354 15342 042513}\\
+\txt{212334} & \txt{3102 40231 514032 2453 15243 035214}\\
+\txt{212433} & \txt{3102 42031 514032 2354 15243 041253}\\
+\txt{213324} & \txt{3102 40231 512403 2453 14352 032514}\\
+\txt{213423} & \txt{3102 42031 512403 2354 14352 041523}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row of \cref{A2:tab-n4} has the inventory
+\[
+  01+12+23+34+2(02+03+13+14+24),
+\]
+and every row of \cref{A2:tab-n5} has the inventory
+\[
+  01+12+34+45+2(02+03+04+13+14+15+23+24+25+35).
+\]
+These are the inventories required in \cref{A2:inner}. In \cref{A2:tab-n4} the first two
+targets are $1,2$ in some order and the last two targets are $2,3$ in some order, and all
+four combinations occur. So every row allows an exchange between $1$ and $2$ and one
+between $2$ and $3$. In \cref{A2:tab-n5} the targets in the positions $1$ and $2$ are
+$1,2$, those in the positions $3$ and $5$ are $2,3$, and those in the positions $4$ and
+$6$ are $3,4$, in some order each time, and all eight combinations occur. So every row
+allows exchanges between $1$ and $2$, between $2$ and $3$, and between $3$ and $4$. Hence
+the bundles connect $\{1,\ldots,m-1\}$, and the numbers of words ending at the vertices are
+those of \cref{A2:inner}.
+\end{proof}
+
+For $6\le m\le10$ we define a left side $\mathcal C_m$ by \cref{A2:concat} or directly.
+\begin{itemize}
+\item For $6\le m\le9$ the group at $1$ is that of $\mathcal B_{10}$, with the options
+\txt{3201 40312} and \txt{3102 40321}. For $m\in\{8,9\}$ the group at $2$ is also that of
+$\mathcal B_{10}$, with the options \txt{503142 6024153} and \txt{514203 6053142}. The
+last group is given in \cref{A2:tab-near}.
+\item For $m=10$ the options of $\mathcal C_{10}$ consist of a member of $\mathcal B_{10}$
+and the word $L_{10}=\txt{A1928370546}$.
+\end{itemize}
+
+\tabletitle{A2:tab-near}{The last groups of $\mathcal C_m$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclc@{}}
+\toprule
+$m$ & Starts & Words & Targets\\
+\midrule
+6 & $5,6$ & \txt{503142 6152043} & \txt{23}\\
+ &  & \txt{514203 6134052} & \txt{32}\\
+7 & $5,6,7$ & \txt{531402 6051423 71625034} & \txt{234}\\
+ &  & \txt{502413 6051432 71625304} & \txt{324}\\
+ &  & \txt{503142 6023514 71625043} & \txt{243}\\
+ &  & \txt{502314 6150342 71406253} & \txt{423}\\
+8 & $7,8$ & \txt{70451623 817250634} & \txt{34}\\
+ &  & \txt{71605234 815407263} & \txt{43}\\
+9 & $7,8,9$ & \txt{71526043 807163254 9183462705} & \txt{345}\\
+ &  & \txt{71506234 807162543 9183640725} & \txt{435}\\
+ &  & \txt{71526043 807164325 9183627054} & \txt{354}\\
+ &  & \txt{71623405 817062543 9152708364} & \txt{534}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The next lemma records the inventories of these sides.
+
+\begin{lemma}\label{A2:Csides}
+For $6\le m\le10$ the set $\mathcal C_m$ is a left side for $m$ with the inventory in
+\cref{A2:tab-invc}, and $[\mathcal C_m]+[\overline{\mathcal C_m}]$ contains every pair
+$\langle i,j\rangle$ with $0\le i<j\le m$ except $\langle0,m\rangle$ exactly twice.
+\end{lemma}
+
+\tabletitle{A2:tab-invc}{The inventories of the left sides $\mathcal C_m$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ll@{}}
+\toprule
+Side & Inventory\\
+\midrule
+$[\mathcal C_{6}]$ & \txt{112233445/2233456/345/4}\\
+$[\mathcal C_{7}]$ & \txt{11223344556/223344567/33456/45}\\
+$[\mathcal C_{8}]$ & \txt{1122334455667/22334455678/3344567/456/5}\\
+$[\mathcal C_{9}]$ & \txt{112233445566778/2233445567789/334455667/44568/56}\\
+$[\mathcal C_{10}]$ & \txt{11223344556677889/22334455667789A/33445566789/4455678/5567}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+In \cref{A2:tab-near} the first letter of every word is its greatest letter, no letter is
+repeated in a word, and the target sequences are those of \cref{A2:group} with
+$j=2,2,3,3$. All options for the same $m$ have the same inventory, which is
+\[
+\begin{array}{ll}
+  \txt{2345/3456/45/4}&\text{for }m=6,\\
+  \txt{234556/344567/3456/45}&\text{for }m=7,\\
+  \txt{4567/5678/3567/46/5}&\text{for }m=8,\\
+  \txt{456778/567789/355667/4468/56}&\text{for }m=9.
+\end{array}
+\]
+So the last groups are groups in the sense of \cref{A2:group}. The groups of $\mathcal
+B_{10}$ at $1$ and $2$ have the inventories \txt{1234/23/3} and \txt{2356/3445/44/5} by
+\cref{A1:inv-ten}. By \cref{A2:concat} the set $\mathcal C_m$ is a left side for $6\le
+m\le9$, and adding $01+12$ and the inventories of its groups gives the first four rows of
+\cref{A2:tab-invc}.
+
+For $m=10$ the members of $\mathcal B_{10}$ have two words ending at each of $0,1,2,3$ and
+one word ending at each of $4,5$, and $\mathcal B_{10}$ connects $\{0,\ldots,5\}$, by
+\cref{A1:boundary}. The word $L_{10}$ ends at $6$. So $\mathcal C_{10}$ is a left side for
+$10$, and its inventory is the sum of the inventory of $\mathcal B_{10}$ in
+\cref{A1:inventories} and the pairs of $L_{10}$.
+
+The coefficient of $\langle i,j\rangle$ in $[\overline{\mathcal C_m}]$ is that of $\langle
+m-j,m-i\rangle$ in $[\mathcal C_m]$. The last assertion therefore says that in
+\cref{A2:tab-invc} the coefficients of $\langle i,j\rangle$ and $\langle m-j,m-i\rangle$
+add up to two for $\langle i,j\rangle\ne\langle0,m\rangle$ and that the coefficient of
+$\langle0,m\rangle$ is zero, which is read off from the table. For example, for $m=6$ the
+pairs $05$ and $16$ have the coefficients $1$ and $1$, the pair $23$ and its reflection
+$34$ have the coefficients $1$ and $1$, and $01$ and $56$ have the coefficients $2$ and
+$0$.
+\end{proof}
+
+We can now finish part (i) of \cref{prop:dense}. The following lemma also records two
+properties of the systems that correspond to those in \cref{A1:Nsystems}.
+
+\begin{lemma}\label{A2:nearsix}
+For $6\le m\le9$ the product of $\mathcal C_m$ and $\overline{\mathcal C_m}$ is a flexible
+set of systems on the complete graph on $\{0,\ldots,m\}$ without the edge $0m$. In all
+these systems, and in the systems of \cref{A2:nearfour}, the arm $R_0$ contains all
+vertices, and the terminal matching pairs $0^-$ with $1^-$ or $2^-$.
+\end{lemma}
+
+\begin{proof}
+The first assertion follows from \cref{A2:sides,A2:Csides}. For $6\le m\le9$ every word at
+the start $m$ in \cref{A2:tab-near} has $m+1$ letters, and $R_0$ is the reflection of such
+a word. In \cref{A2:tab-n4,A2:tab-n5} every word $R_0$ has $m+1$ letters. In the outer
+bundle $L_0$ and one of $L_1$ and $L_2$ end at $0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{A2:near}]
+This is contained in \cref{A2:nearfour,A2:nearsix}.
+\end{proof}
+
+\subsection{Partial attachment at four and five clique vertices}\label{A2:s-fourfive}
+
+For $m\in\{4,5\}$ no edges are deleted, but the greatest vertex of the order is
+prescribed. The following lemma treats all cases with $d\le m-2$.
+
+\begin{lemma}\label{A2:fourfive}
+Let $m\in\{4,5\}$, let $K$ be a complete graph with $m$ vertices, and add a new vertex $u$
+whose set $N$ of neighbours in $K$ satisfies $1\le|N|\le m-2$. For every $z\in
+V(K)\setminus N$ the resulting graph has a flexible order with smallest vertex $u$ and
+greatest vertex $z$.
+\end{lemma}
+
+The proof needs one more criterion for flexibility, in which the terminal matching is
+found by successive halving of a list. We consider a list $A_1,\ldots,A_{2^r}$ of perfect
+matchings of a set $S$ of $2r+2$ ports, where the pairs of every matching are written in a
+fixed order, $A_i=\{p_{i,1},\ldots,p_{i,r+1}\}$. For $0\le s\le r$ the \emph{segments of
+level $s$} are the $2^s$ sets of $2^{r-s}$ consecutive indices into which
+$\{1,\ldots,2^r\}$ is divided. A segment of level $s<r$ is the union of two segments of
+level $s+1$, its first and its second half.
+
+\begin{lemma}[Successive halving]\label{A2:halving}
+Suppose that for $1\le s\le r$ and for every segment $I$ of level $s-1$ the pairs
+$p_{i,1},\ldots,p_{i,s-1}$ do not depend on $i\in I$, and that there are three different
+ports $a,b,b'$ such that $p_{i,s}=\{a,b\}$ for all $i$ in the first half of $I$ and
+$p_{i,s}=\{a,b'\}$ for all $i$ in the second half. Then $\{A_1,\ldots,A_{2^r}\}$ is
+flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $S$. We choose segments $\{1,\ldots,2^r\}=I_0\supset
+I_1\supset\cdots\supset I_r$, where $I_s$ has the level $s$, such that the multigraph with
+the edge set $M\sqcup\{p_{i,1},\ldots,p_{i,s}\}$, for $i\in I_s$, has no cycle. For $s=0$
+this holds. Suppose that $I_{s-1}$ has been chosen, and let $M'$ be the matching induced
+by $M$ on the remaining ports after contracting the common pairs
+$p_{i,1},\ldots,p_{i,s-1}$. The two pairs $\{a,b\}$ and $\{a,b'\}$ have the port $a$ in
+common, so at least one of them does not belong to $M'$. We let $I_s$ be a half of
+$I_{s-1}$ for which the $s$-th pair does not belong to $M'$. The path components of the
+multigraph for $s-1$ are represented by the pairs of $M'$. The new pair joins the ends of
+two different components, so no cycle arises. After $r$ steps $I_r=\{i\}$, and two ports
+remain. They form the pair $p_{i,r+1}$, and this pair closes the only perfect matching on
+two ports. By \cref{lem:contract} the matching $A_i$ closes $M$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{A2:fourfive}]
+Every permutation of $V(K)$ extends to an isomorphism between graphs of the kind
+considered. Therefore it suffices to find, for each $m$ and each $d$ with $1\le d\le m-2$,
+one set $N\subseteq\{1,\ldots,m-1\}$ with $d$ elements for which the natural order of
+$\{0,\ldots,m\}$ with $u=0$ is flexible. We then name $z$ by $m$ and choose the other
+names such that $N$ is the given set.
+
+\case{$m=4$, $d=1$; $m=5$, $d=2$; $m=5$, $d=3$}
+Let $N=\{1,\ldots,d\}$. We apply \cref{A2:inner} to the bundles of
+\cref{A2:tab-41,A2:tab-52,A2:tab-53}.
+\tabletitle{A2:tab-41}{The inner arms for $m=4$ and $N=\{1\}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+Targets & $L_3,R_1,R_0,L_4$ & Exchanges\\
+\midrule
+\txt{1232} & \txt{31 142 01423 4312} & $12,23$\\
+\txt{1322} & \txt{31 1423 0142 4312} & $12,23$\\
+\txt{2231} & \txt{312 142 0143 4231} & $12,23$\\
+\txt{2321} & \txt{312 143 0142 4231} & $12,23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-52}{The inner arms for $m=5$ and $N=\{1,2\}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+Targets & $L_3,R_2,L_4,R_1,L_5,R_0$ & Exchanges\\
+\midrule
+\txt{232314} & \txt{312 253 43102 15423 53241 02514} & $14,23,34$\\
+\txt{232341} & \txt{312 2543 4132 14253 51024 02351} & $14,23,34$\\
+\txt{233214} & \txt{312 2543 42013 1532 53241 02514} & $14,23,34$\\
+\txt{233241} & \txt{312 253 41023 1542 52314 024351} & $14,23,34$\\
+\txt{242313} & \txt{312 254 43102 1523 53241 024153} & $13,23,34$\\
+\txt{242331} & \txt{312 254 43102 14253 51423 02351} & $13,23,34$\\
+\txt{243213} & \txt{312 254 42013 1532 53241 025143} & $13,23,34$\\
+\txt{243231} & \txt{312 254 42013 1532 51423 025341} & $13,23,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-53}{The inner arms for $m=5$ and $N=\{1,2,3\}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+Targets & $R_2,L_3,L_4,R_1,L_5,R_0$ & Exchanges\\
+\midrule
+\txt{322413} & \txt{2543 312 41302 15324 530241 01523} & $13,23,34$\\
+\txt{322431} & \txt{2543 312 41302 15324 524103 02351} & $13,23,34$\\
+\txt{323412} & \txt{2543 312 41023 15324 530241 03152} & $12,23,34$\\
+\txt{323421} & \txt{2543 312 41023 15324 51302 035241} & $12,23,34$\\
+\txt{422313} & \txt{2534 312 41302 15423 530241 01523} & $13,23,34$\\
+\txt{422331} & \txt{2534 312 41302 15423 524103 02351} & $13,23,34$\\
+\txt{423312} & \txt{2534 312 41023 15423 530241 03152} & $12,23,34$\\
+\txt{423321} & \txt{2534 312 41023 15423 51302 035241} & $12,23,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inventories of the rows in the three tables are, respectively,
+\begin{gather*}
+  01+12+23+34+2(13+14+24),\\
+  01+12+34+45+2(02+13+14+15+23+24+25+35),\\
+  01+12+34+45+2(02+03+13+14+15+23+24+25+35).
+\end{gather*}
+These are the inventories required in \cref{A2:inner}. In every target sequence $1$ and
+$m-1$ occur once and the other vertices between them occur twice. The last column of the
+tables lists, for every row, pairs $u,w$ such that another row of the same table arises by
+an exchange between $u$ and $w$. In every row these pairs connect $1,\ldots,m-1$.
+
+\case{$m=4$, $d=2$}
+Let $N=\{1,3\}$. We denote the starts $0^-,0^+,1^-,1^+,\ldots,4^-,4^+$ by the digits
+$0,1,\ldots,9$ in this order. \Cref{A2:tab-42} gives eight families of words, in the order
+of these ten starts, together with the pairs of starts whose words have the same last
+letter.
+\tabletitle{A2:tab-42}{Eight systems for $m=4$ and $N=\{1,3\}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ll@{}}
+\toprule
+Pairs of starts & Words\\
+\midrule
+\txt{02 41 63 58 79} & \txt{0 03241 10 132 21 243 312 34 4103 4}\\
+\txt{02 41 63 59 78} & \txt{0 03241 10 1342 21 234 312 3 4103 4}\\
+\txt{02 41 68 35 79} & \txt{0 031 10 1423 21 243 3012 34 4132 4}\\
+\txt{02 41 68 39 57} & \txt{0 03241 10 134 21 243 312 3 41032 4}\\
+\txt{02 46 13 58 79} & \txt{0 03142 10 132 21 243 321 34 4103 4}\\
+\txt{02 46 13 59 78} & \txt{0 03142 10 1342 21 234 321 3 4103 4}\\
+\txt{02 46 18 35 79} & \txt{0 0312 10 1423 21 243 301 34 4132 4}\\
+\txt{02 46 18 37 59} & \txt{0 03142 10 1423 21 234 31 3 43012 4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Eight further families arise from these by replacing $(L_1,L_2)=(10,21)$ by $(1,210)$.
+This does not change the inventory. It interchanges the last letters of the words at the
+starts $2$ and $4$, so the pairs of starts of a new family arise from those of the old one
+by interchanging the digits $2$ and $4$.
+
+All words satisfy the sign conditions, and all families have the inventory
+$2(01+03+12+13+14+23+24+34)$. Every vertex is the last letter of two words. So the sixteen
+families are systems. We list the eight terminal matchings of \cref{A2:tab-42} in the
+order of the table, followed by the eight new ones in the same order, and verify the
+hypothesis of \cref{A2:halving} with $r=4$. The first pair is \txt{02} in the first half
+and \txt{04} in the second half. In the first half the second pair is \txt{41} in the
+first four rows and \txt{46} in the other four. The third pairs in the four segments of
+two rows are \txt{63}, \txt{68}, \txt{13}, \txt{18}. So the alternatives are \txt{63} and
+\txt{68} after \txt{41}, and \txt{13} and \txt{18} after \txt{46}. The fourth pairs are
+the alternatives \txt{58}, \txt{59}, then \txt{35}, \txt{39}, then \txt{58}, \txt{59}, and
+finally \txt{35}, \txt{37}. Each time the two alternatives have exactly one start in
+common. In the second half the same holds after the interchange of $2$ and $4$. By
+\cref{A2:halving} the set of the sixteen systems is flexible.
+
+\case{$m=5$, $d=1$}
+Let $N=\{1\}$. We apply \cref{A2:blocks} to $\mathfrak O$, $\overline{\mathfrak O}$, the
+bundle with the single option $R_2=253$, the bundle on $\{3^-,4^-\}$ with the options
+$(31,412)$ and $(312,41)$, and a bundle $\mathfrak T$ on $\{5^-,1^+,0^+\}$ with six
+options. An option of $\mathfrak T$ is given by a row of the following table. The arm
+$L_5$ is the word in the first column. One of the two words in the second column is $R_1$,
+and the other one with the letter $0$ prefixed is $R_0$; both assignments are allowed.
+\begin{center}\smalltable
+\begin{tabular}{@{}llcc@{}}
+\toprule
+$L_5$ & Two words at $1$ & Target of $L_5$ & Targets of the two words\\
+\midrule
+\txt{51432} & \txt{13524}, \txt{15423} & $2$ & $4,3$\\
+\txt{51423} & \txt{13524}, \txt{15432} & $3$ & $4,2$\\
+\txt{51324} & \txt{14352}, \txt{15423} & $4$ & $2,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three words of every row have the inventory $13+14+25+34+35+45+2(15+23+24)$, and the
+prefix adds $01$. The two outer bundles contribute $01+12+34+45$, the word $R_2$
+contributes $25+35$, and the options at $3^-,4^-$ contribute $12+13+14$. The sum of all
+inventories is twice the sum of the edges of $D$. The six options of $\mathfrak T$ have
+the six permutations of $2,3,4$ as target sequences, so $\mathfrak T$ connects
+$\{2,3,4\}$. The bundle at $3^-,4^-$ connects $\{1,2\}$, and one of its words ends at $1$
+and the other at $2$. Together with the words of the outer bundles, which end at $0,0,1$
+and $5,5,4$, and with $R_2$, which ends at $3$, exactly two words end at every vertex. The
+sets $\{0,1\},\{1,2\},\{2,3,4\},\{4,5\}$ link all vertices.
+\end{proof}
+
+For $d=1$ the graph of \cref{A2:fourfive} is the graph $\Lambda_m$, in which $1,\ldots,m$
+form a complete graph and $0$ is a leaf at $1$. The next lemma records properties of the
+systems of the preceding proof on this graph, which are used in \cref{s:doubleclique}.
+
+\begin{lemma}\label{A2:fourfive-leaf}
+Let $m\in\{4,5\}$. The natural order of $\Lambda_m$ has a flexible set of systems in all
+of whose members the arms $L_0,L_1,L_2$ are given by \eqref{A1:common}, the arm $R_0$
+begins with $0,1$ and contains $m$, and the arm $R_1$ is non-trivial. For $m=4$ the arm
+$R_0$ begins with $0,1,4$ and the arm $R_1$ begins with $1,4$ in every member.
+\end{lemma}
+
+\begin{proof}
+We take the sets of systems of the proof of \cref{A2:fourfive} for $N=\{1\}$, which are
+flexible. In both of them the arms at the starts $0^-,1^-,2^-$ are those of the bundle
+$\mathfrak O$, and these are given by \eqref{A1:common}. For $m=4$ the arms $R_1$ and $R_0$
+are listed in \cref{A2:tab-41}: the arm $R_1$ is \txt{142}, \txt{1423} or \txt{143}, and
+$R_0$ is \txt{01423}, \txt{0142} or \txt{0143}. For $m=5$ the arm $R_1$ is one of the two
+words at $1$ in a row of the table of the bundle $\mathfrak T$, and $R_0$ is the other one
+with the letter $0$ prefixed. All these words have at least two letters and contain $5$.
+\end{proof}
+
+\subsection{Inventory rules for six to eleven clique vertices}\label{s:rules}
+
+For $6\le m\le11$ let $\Lambda_m$ be the graph on $\{0,\ldots,m\}$ in which $1,\ldots,m$
+form a complete graph and $0$ is a leaf at $1$, as in \cref{s:largeclique}. We now define
+the left sides for $\Lambda_m$ and for the graphs that arise by changing the neighbours of
+$0$ and by deleting edges. \Cref{A2:tab-fp,A2:tab-d,A2:tab-q} specify them as follows. A
+row names two or three groups of \cref{s:grouptables}, which are a group at $1$, a group
+at $2$ and, for $m\ge8$, a group at $3$; for $m=11$ there is a fourth group, at $4$. The
+corresponding side is the product of $\mathfrak O$ and these groups. For $m=11$ we put
+$\mathcal F_{11}=\mathcal B_{12}$. A set of digits is written as a word, and a dash in the
+position of $O$ denotes the empty set.
+
+\tabletitle{A2:tab-fp}{The left sides $\mathcal F_m$ and $\mathcal P_m(N)$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ll@{\qquad}ll@{\qquad}ll@{}}
+\toprule
+Side & Groups & Side & Groups & Side & Groups\\
+\midrule
+$\mathcal F_{6}$ & $3,13$ & $\mathcal P_{7}(1456)$ & $4,39$ & $\mathcal P_{9}(145678)$ & $4,26,67$\\
+$\mathcal F_{7}$ & $1,35$ & $\mathcal P_{7}(156)$ & $1,38$ & $\mathcal P_{9}(15678)$ & $1,25,66$\\
+$\mathcal F_{8}$ & $1,14,48$ & $\mathcal P_{7}(16)$ & $1,36$ & $\mathcal P_{9}(1678)$ & $1,17,66$\\
+$\mathcal F_{9}$ & $1,14,62$ & $\mathcal P_{8}(134567)$ & $8,24,53$ & $\mathcal P_{9}(178)$ & $1,20,63$\\
+$\mathcal F_{10}$ & $1,14,77$ & $\mathcal P_{8}(14567)$ & $4,24,53$ & $\mathcal P_{9}(18)$ & $1,20,61$\\
+$\mathcal P_{6}(1345)$ & $8,23$ & $\mathcal P_{8}(1567)$ & $1,25,52$ & $\mathcal P_{10}(189)$ & $1,14,79$\\
+$\mathcal P_{6}(145)$ & $4,23$ & $\mathcal P_{8}(167)$ & $1,17,52$ & $\mathcal P_{10}(19)$ & $1,14,78$\\
+$\mathcal P_{6}(15)$ & $3,16$ & $\mathcal P_{8}(17)$ & $1,14,51$ &  & \\
+$\mathcal P_{7}(13456)$ & $8,39$ & $\mathcal P_{9}(1345678)$ & $8,26,67$ &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-d}{The left sides $\mathcal D_m(O;J)$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ll@{\qquad}ll@{\qquad}ll@{}}
+\toprule
+Side & Groups & Side & Groups & Side & Groups\\
+\midrule
+$\mathcal D_{6}(-;13)$ & $7,31$ & $\mathcal D_{8}(-;13,24)$ & $6,28,55$ & $\mathcal D_{9}(2;13)$ & $5,29,70$\\
+$\mathcal D_{6}(2;13)$ & $5,27$ & $\mathcal D_{8}(2;13)$ & $5,29,56$ & $\mathcal D_{9}(23;14)$ & $4,18,71$\\
+$\mathcal D_{7}(-;13)$ & $7,41$ & $\mathcal D_{8}(23;14)$ & $4,18,57$ & $\mathcal D_{9}(234;15)$ & $1,30,64$\\
+$\mathcal D_{7}(2;13)$ & $5,40$ & $\mathcal D_{8}(246;13)$ & $5,21,49$ & $\mathcal D_{9}(2345;17)$ & $1,17,65$\\
+$\mathcal D_{7}(25;13)$ & $5,37$ & $\mathcal D_{9}(-;13)$ & $7,32,68$ &  & \\
+$\mathcal D_{8}(-;13)$ & $7,32,54$ & $\mathcal D_{9}(-;13,24)$ & $6,28,69$ &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-q}{The left sides $\mathcal Q_m(Y)$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ll@{\qquad}ll@{\qquad}ll@{}}
+\toprule
+Side & Groups & Side & Groups & Side & Groups\\
+\midrule
+$\mathcal Q_{7}(3)$ & $2,34$ & $\mathcal Q_{9}(345)$ & $2,10,60$ & $\mathcal Q_{11}(3)$ & $2,22,47,80$\\
+$\mathcal Q_{7}(45)$ & $2,33$ & $\mathcal Q_{9}(3456)$ & $2,9,59$ & $\mathcal Q_{11}(34)$ & $2,11,45,85$\\
+$\mathcal Q_{8}(3)$ & $2,19,43$ & $\mathcal Q_{10}(3)$ & $2,22,73$ & $\mathcal Q_{11}(345)$ & $2,9,50,82$\\
+$\mathcal Q_{8}(34)$ & $2,12,43$ & $\mathcal Q_{10}(34)$ & $2,11,75$ & $\mathcal Q_{11}(3456)$ & $2,9,46,83$\\
+$\mathcal Q_{8}(345)$ & $2,10,44$ & $\mathcal Q_{10}(345)$ & $2,9,76$ & $\mathcal Q_{11}(34567)$ & $2,9,42,84$\\
+$\mathcal Q_{9}(3)$ & $2,22,58$ & $\mathcal Q_{10}(3456)$ & $2,9,74$ & $\mathcal Q_{11}(345678)$ & $2,9,42,81$\\
+$\mathcal Q_{9}(34)$ & $2,15,58$ & $\mathcal Q_{10}(34568)$ & $2,9,72$ &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The meaning of the names is given by the inventories in the following lemma.
+
+\begin{lemma}[Inventory rules]\label{A2:rules}
+All sets in \cref{A2:tab-fp,A2:tab-d,A2:tab-q} and the set $\mathcal F_{11}$ are left
+sides for the respective $m$. The inventories of the sets $\mathcal F_m$ are given in
+\cref{A2:tab-invf}, and for all other sets in the tables
+\begin{align*}
+  [\mathcal P_m(N)]&=[\mathcal C_m]-2\sum_{\substack{1\le x\le m-1\\x\notin N}}
+    \langle0,x\rangle,\\
+  [\mathcal D_m(O;J)]&=[\mathcal C_m]-2\sum_{x\in O}\langle0,x\rangle-2\sum_{e\in J}e,\\
+  [\mathcal Q_m(Y)]&=[\mathcal F_m]-2\sum_{y\in Y}\langle1,y\rangle .
+\end{align*}
+\end{lemma}
+
+\tabletitle{A2:tab-invf}{The inventories of $\mathcal F_m$ and $\mathcal F_m^+$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+$m$ & Side & Inventory\\
+\midrule
+6 & $[\mathcal F_m]$ & \txt{1/22334556/345/4}\\
+ & $[\mathcal F_m^+]$ & \txt{1/46/34566/45566/5566/66}\\
+7 & $[\mathcal F_m]$ & \txt{1/2233445566/33467/45}\\
+ & $[\mathcal F_m^+]$ & \txt{1/77/45567/456677/556677/6677/77}\\
+8 & $[\mathcal F_m]$ & \txt{1/223344556778/3344567/456/5}\\
+ & $[\mathcal F_m^+]$ & \txt{1/68/56788/4567788/5667788/667788/7788/88}\\
+9 & $[\mathcal F_m]$ & \txt{1/22334455667889/334456678/44556/57}\\
+ & $[\mathcal F_m^+]$ & \txt{1/79/57899/6778899/56678899/66778899/778899/8899/99}\\
+10 & $[\mathcal F_m]$ & \txt{1/223344556678899A/33445566789/4455677/5567}\\
+ & $[\mathcal F_m^+]$ & \txt{1/7A/789AA/68899AA/678899AA/66778899AA/}\\
+ &  & \txt{778899AA/8899AA/99AA/AA}\\
+11 & $[\mathcal F_m]$ & \txt{1/223344556677889AAB/334455667789A/445567789/55667/68}\\
+ & $[\mathcal F_m^+]$ & \txt{1/9B/89ABB/689AABB/78899AABB/677899AABB/}\\
+ &  & \txt{778899AABB/8899AABB/99AABB/AABB/BB}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+By \cref{A2:groups} the numbered sets are groups, and by the headings of
+\cref{A2:tab-g2,A2:tab-g2b,A2:tab-g3,A2:tab-g3b,A2:tab-g3c,A2:tab-g4} the groups in every
+row are at $1,2,\ldots,t$ and have the sizes required in \cref{A2:concat}. So all sets are
+left sides. For $\mathcal F_{11}=\mathcal B_{12}$ this was shown in \cref{A2:s-blocks}.
+The inventory of a side is the sum of $01+12$ and the inventories of its groups in
+\cref{A2:tab-i1,A2:tab-i2,A2:tab-i3,A2:tab-i4}. For $\mathcal F_m$ with $m\le10$ this sum
+is the row of \cref{A2:tab-invf}, and for $m=11$ the inventory is that of
+\cref{A1:inventories}. For the other sets the sum is compared with the inventory of
+$\mathcal C_m$ in \cref{A2:tab-invc} or that of $\mathcal F_m$. In every case it differs
+by exactly the stated pairs, each with coefficient two.
+\end{proof}
+
+We carry out one comparison of each kind. For $\mathcal P_6(145)$ the groups 4 and 23 have
+the inventories \txt{14/23} and \txt{45/3456/345/4}, and with $01+12$ the sum is
+\txt{11445/2233456/345/4}, which is $[\mathcal C_6]-2(02)-2(03)$. For $\mathcal D_6(2;13)$
+the groups 5 and 27 have the inventories \txt{13/24} and \txt{3445/56/345/4}, and the sum
+\txt{1133445/22456/345/4} is $[\mathcal C_6]-2(02)-2(13)$. For $\mathcal Q_7(3)$ the
+groups 2 and 34 give the sum \txt{1/22445566/33467/45}, which is $[\mathcal F_7]-2(13)$.
+
+\subhead{Right sides for a leaf}
+To complete $\mathcal F_m$ to systems on $\Lambda_m$ we need right sides with the
+complementary inventories. For $6\le m\le11$ let $\mathcal F_m^+$ be the product of the
+following bundles. The first one is the reflection of a part of $\mathcal B_{10}$, which
+consists of $\mathfrak O$ and the first groups of $\mathcal B_{10}$. The others are given
+by \cref{A2:tab-right}, where the two entries for $R_1,R_0$ are the options of one bundle,
+and the word $R_2$, if it is given, is the only option of a further bundle.
+
+\tabletitle{A2:tab-right}{The right sides $\mathcal F_m^+$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclcl@{}}
+\toprule
+$m$ & Part of $\mathcal B_{10}$ & Its reflection & $R_2$ & $R_1,R_0$\\
+\midrule
+6 & $L_0,\ldots,L_4$ & $R_6,\ldots,R_2$ & & \txt{146253 016324}\\
+ & & & & \txt{163524 014623}\\
+7 & $L_0,\ldots,L_4$ & $R_7,\ldots,R_3$ & \txt{257463} & \txt{1726354 0173425}\\
+ & & & & \txt{1726345 0173524}\\
+8 & $L_0,\ldots,L_6$ & $R_8,\ldots,R_2$ & & \txt{16527384 01826345}\\
+ & & & & \txt{16273845 01825634}\\
+9 & $L_0,\ldots,L_6$ & $R_9,\ldots,R_3$ & \txt{27659384} & \txt{173829465 019254736}\\
+ & & & & \txt{192837456 017364925}\\
+10 & $L_0,\ldots,L_9$ & $R_{10},\ldots,R_1$ & & \txt{017283A564} (only $R_0$)\\
+11 & $L_0,\ldots,L_9$ & $R_{11},\ldots,R_2$ & & \txt{193A284B675 01B29483657}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following lemma gives flexible orders for $d=1$.
+
+\begin{lemma}\label{A2:leafshort}
+Let $6\le m\le11$. The set $\mathcal F_m^+$ is a right side for $m$ with the inventory in
+\cref{A2:tab-invf}, and the product of $\mathcal F_m$ and $\mathcal F_m^+$ is a flexible
+set of systems on the natural order of $\Lambda_m$. In every option of $\mathcal F_m^+$
+the arm $R_0$ begins with $0,1$ and contains $m$, and the arm $R_1$ is non-trivial.
+\end{lemma}
+
+\begin{proof}
+In \cref{A2:tab-right} the first letter of every word is its smallest letter, no letter is
+repeated in a word, and the two options for $R_1,R_0$ have the same inventory. The part of
+$\mathcal B_{10}$ up to $L_4$, $L_6$ or $L_9$ is the product of $\mathfrak O$ and one, two
+or three groups. By the count in the proof of \cref{A2:concat} its words end at the
+vertices
+\[
+  0,0,1,1,2,\qquad 0,0,1,1,2,2,3,\qquad 0,0,1,1,2,2,3,3,4,5,
+\]
+respectively, and it connects $\{0,1,2\}$, $\{0,1,2,3\}$ and $\{0,\ldots,5\}$. We obtain
+the following last letters.
+\begin{center}\smalltable
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+$m$ & Reflected part & Connected & $R_2$ & $R_1,R_0$\\
+\midrule
+6 & $6,6,5,5,4$ & $4,5,6$ & & $3,4$ or $4,3$\\
+7 & $7,7,6,6,5$ & $5,6,7$ & $3$ & $4,5$ or $5,4$\\
+8 & $8,8,7,7,6,6,5$ & $5,6,7,8$ & & $4,5$ or $5,4$\\
+9 & $9,9,8,8,7,7,6$ & $6,7,8,9$ & $4$ & $5,6$ or $6,5$\\
+10 & $10,10,9,9,8,8,7,7,6,5$ & $5,\ldots,10$ & & $4$ (only $R_0$)\\
+11 & $11,11,10,10,9,9,8,8,7,6$ & $6,\ldots,11$ & & $5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $2-\tau_m(v)$ words end at $v$. The reflected part, together with the
+exchange between the last letters of $R_1$ and $R_0$ for $m\le9$, connects
+$\{c,\ldots,m\}$. So $\mathcal F_m^+$ is a right side. Its inventory is the sum of the
+reflection of the inventory of the part of $\mathcal B_{10}$, which is given by
+\cref{A1:inv-ten}, and the pairs of the words in \cref{A2:tab-right}. This gives
+\cref{A2:tab-invf}, in which the two inventories for every $m$ add up to
+$2(01)+2\sum_{1\le i<j\le m}\langle i,j\rangle=2\sum_{e\in E(\Lambda_m)}e$. By
+\cref{A2:sides} the product is a flexible set of systems on $\Lambda_m$. The last
+assertion is read off from \cref{A2:tab-right}; for $m=10$ the arm $R_1$ is the reflection
+of a word at the start $9^-$ in \cref{lcl:base}.
+\end{proof}
+
+The sides $\mathcal Q_m(Y)$ will be used in \cref{s:doubleclique}. The next lemma
+describes the systems that they provide.
+
+\begin{lemma}\label{A2:deleteone}
+For every set $\mathcal Q_m(Y)$ in \cref{A2:tab-q} the product of $\mathcal Q_m(Y)$ and
+$\mathcal F_m^+$ is a flexible set of systems on the natural order of the graph obtained
+from $\Lambda_m$ by deleting the edges $1y$ with $y\in Y$. In all these systems
+$L_0,L_1,L_2$ are given by \eqref{A1:common}.
+\end{lemma}
+
+\begin{proof}
+By \cref{A2:rules,A2:leafshort} the sum of the two inventories is
+\[
+  2\sum_{e\in E(\Lambda_m)}e-2\sum_{y\in Y}\langle1,y\rangle ,
+\]
+and \cref{A2:sides} applies. The first three arms belong to the outer bundle.
+\end{proof}
+
+\subhead{More neighbours without deleted edges}
+The next lemma treats the case $E_0=\varnothing$ for $2\le d\le m-2$.
+
+\begin{lemma}\label{A2:contacts}
+Let $6\le m\le9$ and $2\le d\le m-2$, or $m=10$ and $d\in\{2,3\}$, or $m=11$ and
+$d\in\{2,3,4\}$. Then \cref{A2:partial}\textup{(ii)} holds for $E_0=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider one set $N$ of $d$ vertices for each $m$ and $d$.
+
+Let $m\le10$. \Cref{A2:tab-fp} contains exactly one set $\mathcal P_m(N)$ with $|N|=d$. By
+\cref{A2:rules,A2:Csides} the inventories of $\mathcal P_m(N)$ and of $\overline{\mathcal
+C_m}$ add up to twice the sum of all pairs in $\{0,\ldots,m\}$ except $0m$ and the pairs
+$\langle0,x\rangle$ with $1\le x\le m-1$ and $x\notin N$. By \cref{A2:sides} the natural
+order of the graph, in which $1,\ldots,m$ form a complete graph and $0$ has the set $N$ of
+neighbours, is flexible.
+
+Let $m=11$. For $d=3$ and $d=4$ we use the $6$-boundaries $\mathcal
+B_{12}(67,\varnothing)$ and $\mathcal B_{12}(678,\varnothing)$ of \cref{lcl:twelve}, which
+are left sides for $11$. By \cref{A1:bound} their inventories arise from that of $\mathcal
+B_{12}$ by adding $2(06+07)$ and $2(06+07+08)$. By \cref{A2:leafshort,A2:sides} their
+products with $\mathcal F_{11}^+$ are flexible sets of systems on the graphs in which $0$
+has the neighbours $1,6,7$ and $1,6,7,8$.
+
+For $m=11$ and $d=2$ we change the systems of \cref{A2:leafshort}. In every member of
+$\mathcal B_{12}$ the word $L_{11}$ begins with $11,1,10$ and does not contain $0$, and
+$R_0=\txt{01B29483657}$ does not contain $10$. We insert $0$ between $1$ and $10$ on
+$L_{11}$ and $10$ between $0$ and $1$ on $R_0$. The new words satisfy the sign conditions
+and have the same last letters. The inventory changes by
+\[
+  \bigl(01+\langle0,10\rangle-\langle1,10\rangle\bigr)
+  +\bigl(\langle0,10\rangle+\langle1,10\rangle-01\bigr)=2\langle0,10\rangle .
+\]
+So the new families are systems on the graph in which $0$ has the neighbours $1$ and $10$.
+They have the same terminal matchings as the systems of \cref{A2:leafshort}, so they form
+a flexible set.
+\end{proof}
+
+\subhead{Two or three neighbours and one deleted edge}
+For $m\ge8$ this case follows from \cref{lcl:small}, as stated in the following lemma.
+
+\begin{lemma}\label{A2:smalldelete}
+Let $8\le m\le11$ and $d\in\{2,3\}$. Then \cref{A2:partial}\textup{(ii)} holds for
+$|E_0|=1$.
+\end{lemma}
+
+\begin{proof}
+The first two groups of $\mathcal F_m$ have the options \txt{31 412} and \txt{312 41} at
+the starts $3,4$ and the options \txt{5132 61423} and \txt{51423 6132} at $5,6$. For
+$m\le10$ these are the groups 1 and 14, and for $m=11$ they are groups of $\mathcal
+B_{12}$. Let $\mathcal R$ be the product of the remaining groups of $\mathcal F_m$ and
+$\mathcal F_m^+$. By \cref{A2:leafshort} the first hypothesis of \cref{lcl:small} holds.
+The remaining groups of $\mathcal F_m$ are at $3$ and, for $m=11$, at $4$, and by the
+proof of \cref{A2:concat} they connect $\{3,\ldots,c\}$. Since $\mathcal F_m^+$ connects
+$\{c,\ldots,m\}$, the exchanges within $\mathcal R$ connect $3,\ldots,m$ at every member.
+By \cref{lcl:small} the natural order is flexible for the graphs in which $0$ has the
+neighbours $1,3$ or $1,2,3$ and the edge $13$ is deleted.
+\end{proof}
+
+\subhead{Deletion of several edges}
+The following lemma treats most of the cases with $d\ge4$ and $E_0\ne\varnothing$.
+
+\begin{lemma}\label{A2:delete}
+Let $6\le m\le9$, $4\le d\le m-1$ and $1\le e\le\lfloor d/2\rfloor$, where $e=1$ if $m=6$
+and $e\le2$ if $m=7$. Then \cref{A2:partial}\textup{(ii)} holds for $|E_0|=e$.
+\end{lemma}
+
+\begin{proof}
+For every $m$ and $d$ we use the set $N=\{1,\ldots,m-1\}\setminus O$ of neighbours of $0$,
+where $O$ is given in \cref{A2:tab-del}. The left side is $\mathcal D_m(O;J)$ and the
+right side is the reflection of $\mathcal C_m$ or of $\mathcal D_m(-;J')$, where $J$ and
+$J'$ are given in the table; the last column lists the reflections of the pairs in $J'$.
+\tabletitle{A2:tab-del}{Deleted edges for $6\le m\le9$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccclccc@{}}
+\toprule
+$m$ & $d$ & $O$ & $N$ & $J$ & $J'$ & Reflection of $J'$\\
+\midrule
+6 & 4 & $2$ & $1345$ & $13$ & --- & ---\\
+6 & 5 & --- & $12345$ & $13$ & --- & ---\\
+7 & 4 & $25$ & $1346$ & $13$ & $13$ & $46$\\
+7 & 5 & $2$ & $13456$ & $13$ & $13$ & $46$\\
+7 & 6 & --- & $123456$ & $13$ & $13$ & $46$\\
+8 & 4 & $246$ & $1357$ & $13$ & $13$ & $57$\\
+8 & 5 & $23$ & $14567$ & $14$ & $13$ & $57$\\
+8 & 6 & $2$ & $134567$ & $13$ & $13,24$ & $57,46$\\
+8 & 7 & --- & $1234567$ & $13,24$ & $13$ & $57$\\
+9 & 4 & $2345$ & $1678$ & $17$ & $13$ & $68$\\
+9 & 5 & $234$ & $15678$ & $15$ & $13$ & $68$\\
+9 & 6 & $23$ & $145678$ & $14$ & $13,24$ & $68,57$\\
+9 & 7 & $2$ & $1345678$ & $13$ & $13,24$ & $68,57$\\
+9 & 8 & --- & $12345678$ & $13,24$ & $13,24$ & $68,57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the pairs in $J$ and the reflected pairs are disjoint, and all their ends
+belong to $N$. All required sides of the form $\mathcal D_m(O;J)$ are listed in \cref{A2:tab-d}. This includes the sides
+in which a set $\{13,24\}$ is replaced by $\{13\}$, and the row $\mathcal D_m(-;13)$ for
+$J'=\{13\}$. We delete $e$ edges in the following way.
+\begin{itemize}
+\item For $e=1$ we use one pair at the left, which is the pair in $J$, or $13$ if $J$ has
+two elements, and the right side $\overline{\mathcal C_m}$.
+\item For $e=2$ we use the same left side and the reflection of $\mathcal D_m(-;13)$.
+\item For $e=3$ we have $m\in\{8,9\}$ and $d\ge6$, and one of $J$ and $J'$ has two
+elements. We use two pairs on this side and one pair on the other side.
+\item For $e=4$ we have $m=9$ and $d=8$, and we use $J$ and $J'$.
+\end{itemize}
+Let $J_1$ be the set of the pairs used at the left and $J_1'$ the set of the pairs used at
+the right, before reflection. By \cref{A2:rules,A2:Csides} the inventories of the two
+sides add up to twice the sum of all pairs in $\{0,\ldots,m\}$ except $0m$, the pairs $0x$
+with $x\in O$, the pairs in $J_1$ and the reflections of the pairs in $J_1'$. By
+\cref{A2:sides} the natural order of the graph with the set $N$ of neighbours of $0$ and
+these $e$ deleted edges is flexible.
+\end{proof}
+
+One pair $m,d$ with $m\ge8$ remains. The following lemma treats it.
+
+\begin{lemma}\label{A2:eleven}
+Let $m=11$ and $d=4$. Then \cref{A2:partial}\textup{(ii)} holds for $|E_0|\in\{1,2\}$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\{1,6,7,8\}$. The left side is the $6$-boundary $\mathcal B_{12}(678,\{17\})$ of
+\cref{lcl:twelve}. The right side is $\mathcal F_{11}^+$, or it arises if we replace in
+$\mathcal F_{11}^+$ the reflection of $\mathcal B_{10}$ by the reflection of the
+$5$-boundary $\mathcal B_{10}(0,\{35\})$ of \cref{lcl:ten}. The latter has the same
+starts, the same numbers of words ending at each vertex and the same connected set as
+$\mathcal B_{10}$, so the result is again a right side. By \cref{A1:bound} its inventory
+is $[\mathcal F_{11}^+]-2(68)$, because $68$ is the reflection of $35$. By
+\cref{A1:bound,A2:leafshort,A2:sides} the natural order is flexible for the graphs in
+which $0$ has the neighbours $1,6,7,8$ and in which $17$, or $17$ and $68$, are deleted.
+\end{proof}
+
+\subsection{The remaining matching deletions at six and seven clique
+vertices}\label{A2:s-remaining}
+
+There remain the cases $m\in\{6,7\}$ and $d\in\{2,3\}$ with one deleted edge, $m=6$ and
+$d\in\{4,5\}$ with two deleted edges, and $m=7$ and $d=6$ with three deleted edges. For
+$m=6$ the set of systems from which we choose depends on the exterior matching $M$. After
+some pairs of the terminal matching have been fixed, the exchange argument is applied to
+the remaining pairs. The next lemma states this procedure.
+
+\begin{lemma}\label{A2:reduce}
+Let $\mathfrak S$ be a nonempty set of systems on an ordered graph $D$, and let $M$ be a
+perfect matching of $\signset(D)$. Let $S_1$ be a nonempty subset of $\signset(D)$, let
+$M_1$ be a perfect matching of $S_1$, and let $W$ be a set of vertices. Suppose that for
+every $\Sigma\in\mathfrak S$ there is a perfect matching $A_1(\Sigma)$ of $S_1$, whose
+pairs are labelled bijectively by the elements of $W$, with the following properties.
+\begin{enumerate}
+\item If $A_1(\Sigma)$ closes $M_1$, then $A(\Sigma)$ closes $M$.
+\item The graph on $W$ is connected in which $u$ and $w$ are adjacent if there is a
+$\Sigma'\in\mathfrak S$ such that $A_1(\Sigma')\ne A_1(\Sigma)$ and $A_1(\Sigma')$ agrees
+with $A_1(\Sigma)$ outside the four ports of the pairs with the labels $u$ and $w$.
+\end{enumerate}
+Then some member of $\mathfrak S$ closes $M$.
+\end{lemma}
+
+\begin{proof}
+By (ii) and \cref{lem:exchange} the set $\{A_1(\Sigma):\Sigma\in\mathfrak S\}$ is
+flexible. We choose $\Sigma$ such that $A_1(\Sigma)$ closes $M_1$ and apply (i).
+\end{proof}
+
+We shall use the lemma in two situations. In the first one a set $B$ of pairs is contained
+in $A(\Sigma)$ for all $\Sigma\in\mathfrak S$, and the multigraph $(\signset(D),M\sqcup
+B)$ has no cycle. Then we take the ports outside $B$ as $S_1$, the induced matching $M/B$
+as $M_1$ and $A(\Sigma)\setminus B$ as $A_1(\Sigma)$, where the label of a pair is the
+common terminal vertex of its two arms. Property (i) is \cref{lem:contract}. In the second
+one the matching to be closed contains a pair $\{p_1,p_2\}$ of ports whose arms end at
+different vertices $u_1$ and $u_2$. If $q_i$ is the port paired with $p_i$, then by
+\cref{lem:link} we may remove $p_1,p_2$ and replace the pairs $\{p_1,q_1\}$ and
+$\{p_2,q_2\}$ by $\{q_1,q_2\}$. We say that the new pair \emph{joins} the two pairs, and
+we label it by $u_2$.
+
+In both situations an exchange between two vertices $u,w\in W$ within a bundle of
+$\mathfrak S$, which does not change the terminal vertices of the removed ports, gives an
+adjacency of $u$ and $w$ in (ii).
+
+The first application concerns $m=6$ and few neighbours.
+
+\begin{lemma}\label{A2:sixlow}
+Let $m=6$ and $d\in\{2,3\}$. Then \cref{A2:partial}\textup{(ii)} holds for $|E_0|=1$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\{1,3\}$ for $d=2$ and $N=\{1,2,3\}$ for $d=3$, and let $E_0=\{13\}$. Let $D$ be
+the resulting graph on $\{0,\ldots,6\}$. For the positive starts we use the right side
+$\mathcal F_6^+$, which connects $\{3,4,5,6\}$ and none of whose words ends at $0,1,2$. By
+\cref{A2:tab-invf} the words at the negative starts must have the inventory
+\begin{equation}\label{A2:sixinv}
+  [\mathcal F_6]+2(03)-2(13)
+  =01+2(03+12+15)+14+16+23+24+25+34
+\end{equation}
+for $d=2$, and for $d=3$ this inventory plus $2(02)$. Their last letters must be
+$0,0,1,1,2,2,3$ in some order. In all cases we put $L_0=0$ and $L_1=1$. Let $M$ be a
+perfect matching of $\signset(D)$.
+
+\case{The case $\{1^-,2^-\}\in M$}
+We put $L_2=2$ and use the following words. For every bijection
+$f:\{4^-,5^-,6^-\}\to\{0,2,3\}$ with $f(4^-)\ne0$ the arm at $4^-$, $5^-$ or $6^-$ is the
+word with first letter $4$, $5$ or $6$ in the column of the assigned letter.
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$d$ & $L_3$ & Assigned $0$ & Assigned $2$ & Assigned $3$\\
+\midrule
+2 & \txt{301} & \txt{512430 6152430} & \txt{412 512 6152} & \txt{4123 5123 61523}\\
+3 & \txt{3201} & \txt{512430 6152430} & \txt{412 512 6152} & \txt{41203 51203 615203}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every word has its greatest letter first and has no repeated letter. Let $d=2$. The word
+$L_3$ has the pairs $01+03$, and the initial parts \txt{412}, \txt{512}, \txt{6152} have
+the pairs $2(12+15)+14+16+25$. The letter $3$ that is appended for the assigned letter $3$
+adds $23$, and the letters $4,3,0$ that are appended for the assigned letter $0$ add
+$24+34+03$. The sum is \eqref{A2:sixinv}. For $d=3$ the pair $03$ in $L_3$ is replaced by
+$23+02$, and the pair $23$ in the arm that is assigned $3$ is replaced by $02+03$. This
+adds $2(02)$.
+
+The arms $L_1$ and $L_3$ end at $1$. By the assumption on $M$ the pair $\{1^-,3^-\}$ is
+not in $M$. So $(\signset(D),M\sqcup B)$ with $B=\{\{1^-,3^-\}\}$ has no cycle, and we are
+in the first situation above with $W=\{0,2,3,4,5,6\}$. We verify property (ii) of
+\cref{A2:reduce}. If $f(4^-)=2$, then $5^-,6^-$ are assigned $0$ and $3$. Interchanging
+these two values is an exchange between $0$ and $3$, and interchanging the values of $4^-$
+and of the start assigned $3$ is an exchange between $2$ and $3$. If $f(4^-)=3$, then in
+the same way there are an exchange between $0$ and $2$ and one between $2$ and $3$. The
+exchanges within $\mathcal F_6^+$ connect $3,4,5,6$. So all of $W$ is connected, and some
+system closes $M$.
+
+\case{The case $\{1^-,2^-\}\notin M$}
+We put $L_2=21$. The arms at $1^-$ and $2^-$ end at $1$, and we contract the pair
+$\{1^-,2^-\}$. Let $M'$ be the induced matching on the other ports. The four remaining
+arms are given by a row of the following table.
+\begin{center}\smalltable
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Row & $L_3,L_4,L_5,L_6$ for $d=2$ & $L_3,L_4,L_5,L_6$ for $d=3$ & Targets\\
+\midrule
+1 & \txt{30 42103 51432 6152} & \txt{320 42103 514302 6152} & \txt{0322}\\
+2 & \txt{30 412 510342 61523} & \txt{320 412 510342 615203} & \txt{0223}\\
+3 & \txt{32 4103 512430 6152} & \txt{302 41023 512430 6152} & \txt{2302}\\
+4 & \txt{32 412 5103 6152430} & \txt{302 412 51023 6152430} & \txt{2230}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All words have their greatest letter first and no repeated letter. In each row the four
+words have, for $d=2$, the inventory \eqref{A2:sixinv} diminished by $12$, which is the
+contribution of $L_2$, and for $d=3$ the same inventory plus $2(02)$. The last letters are
+those required.
+
+If $\{0^-,3^-\}\notin M'$, we use the rows 1 and 2. The arms at $0^-$ and $3^-$ end at
+$0$, and we contract this pair as well. The set of labels is $W=\{2,3,4,5,6\}$. The rows 1
+and 2 differ by an exchange between $2$ and $3$, in which $4^-$ and $6^-$ interchange
+their targets. Together with the exchanges within $\mathcal F_6^+$ this connects $W$.
+
+If $\{0^-,3^-\}\in M'$, we use the rows 3 and 4. The arm at $0^-$ ends at $0$ and the arm
+at $3^-$ ends at $2$. By \cref{lem:link} we remove these two ports and join the pairs with
+the labels $0$ and $2$; the new pair gets the label $2$. In row 3 it is $\{5^-,6^-\}$, and
+the pair with the label $3$ consists of $4^-$ and a positive start $r$. In row 4 the new
+pair is $\{4^-,6^-\}$, and the pair with the label $3$ consists of $5^-$ and $r$. The rows
+therefore give an adjacency between $2$ and $3$ in \cref{A2:reduce}(ii), and with the
+exchanges within $\mathcal F_6^+$ the set $W=\{2,3,4,5,6\}$ is connected. In both cases
+some system closes $M$ by \cref{A2:reduce}.
+\end{proof}
+
+For $m=7$ the same graphs have a left side that does not depend on the exterior matching.
+
+\begin{lemma}\label{A2:sevenlow}
+Let $m=7$ and $d\in\{2,3\}$. Then \cref{A2:partial}\textup{(ii)} holds for $|E_0|=1$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\{1,3\}$ or $N=\{1,2,3\}$ and $E_0=\{13\}$. We construct a left side $\mathcal L$
+for $7$ and combine it with $\mathcal F_7^+$. Let $L_0=0$ and $L_1=1$, and make the
+following four choices independently.
+\begin{enumerate}
+\item $(L_2,L_3)$ is $(2,321)$ or $(21,32)$ for $d=2$, and $(2,3201)$ or $(201,32)$ for
+$d=3$.
+\item $\{i,k\}=\{5,6\}$ in one of the two possible ways. The arm $L_i$ begins with the
+word $i103$ for $d=2$ and with $i1203$ for $d=3$, the arm $L_k$ begins with $k142$, and
+$L_4$ begins with $412$.
+\item Exactly one of the arms $L_4$ and $L_k$ is continued by $3,0$. So these two arms are
+$41230$ and $k142$, or $412$ and $k14230$.
+\item Either $L_7=7261534$ and $L_i$ is the word given in (ii), or $L_7=726153$ and $L_i$
+is continued by $4$ to $i1034$ or $i12034$.
+\end{enumerate}
+All these words have distinct letters, and the first letter is the greatest one. For $d=2$
+the arms $L_2,\ldots,L_6$, without the continuation in (iv), have the inventory
+\begin{multline*}
+  (12+23)+(14+12)+(\langle1,i\rangle+01+03)+(\langle1,k\rangle+14+24)+(23+03)\\
+  =01+2(03+12+14+23)+15+16+24,
+\end{multline*}
+where the last bracket belongs to (iii). The pair $34$ occurs once in both cases of (iv),
+so $L_7$ and the continuation contribute $15+16+26+27+34+35$. The sum is $[\mathcal
+F_7]+2(03)-2(13)$ by \cref{A2:tab-invf}. For $d=3$ the pair $12$ in (i) is replaced by
+$01+02$, and the pair $01$ on $L_i$ is replaced by $12+02$. This adds $2(02)$.
+
+The last letters of $L_0,\ldots,L_7$ are $0$; $1$; $2$ and $1$ in some order; $0$ and $2$
+in some order at $4^-$ and $k^-$; and $3$ and $4$ in some order at $i^-$ and $7^-$. These
+are the numbers $\tau_7(v)$. Changing the choice (i), (iii) or (iv) is an exchange between
+$1$ and $2$, between $0$ and $2$, and between $3$ and $4$, respectively. If the choice
+(ii) is changed and the others are kept, then $5^-$ and $6^-$ interchange their targets,
+one of which is $0$ or $2$ and the other one is $3$ or $4$, and all other targets are
+unchanged. So the bundle connects $\{0,1,2,3,4\}$, and $\mathcal L$ is a left side. By
+\cref{A2:sides} the natural order is flexible for the graph with the set $N$ of neighbours
+of $0$ and the deleted edge $13$.
+\end{proof}
+
+The next lemma deletes two edges for $m=6$. Its right part depends on the exterior
+matching.
+
+\begin{lemma}\label{A2:sixtwo}
+Let $m=6$ and $d\in\{4,5\}$. Then \cref{A2:partial}\textup{(ii)} holds for $|E_0|=2$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\{1,3,4,5\}$ for $d=4$ and $N=\{1,2,3,4,5\}$ for $d=5$, and let $E_0=\{13,45\}$. At
+the negative starts we use the left side $\mathcal D_6(2;13)$ for $d=4$ and $\mathcal
+D_6(-;13)$ for $d=5$. It connects $\{0,1,2,3\}$, and its inventory is $[\mathcal
+C_6]-2(02)-2(13)$ or $[\mathcal C_6]-2(13)$. Since $45$ is the reflection of $12$, by
+\cref{A2:Csides} the words at the positive starts must have the reflection of the
+inventory
+\begin{equation}\label{A2:sixright}
+  [\mathcal C_6]-2(12)=2(01+02+03+04+13)+05+14+15+16+23+24+25+34 ,
+\end{equation}
+and their last letters must be the reflections of $0,0,1,1,2,2,3$. We describe these words
+before reflection. Thus we choose words $L_0,\ldots,L_6$ below, and the arm at $(6-i)^+$
+is the reflection of $L_i$. For a perfect matching $M$ of the starts let $\hat M$ be the
+matching in which the positive start $(6-i)^+$ is renamed $i^-$ and the negative start
+$(6-i)^-$ is renamed $i^+$. With these names the exchanges within the given side connect
+$\{3,4,5,6\}$, and none of its words ends at $0$, $1$ or $2$. Let $L_0=0$. In the first
+two cases let
+\[
+  (L_5,L_6)=(503142,6152043)\quad\text{or}\quad(514203,6134052)
+\]
+be a free choice. The two options have the inventory \txt{2345/3456/45/4} by the proof of
+\cref{A2:Csides}, and they differ by an exchange between $2$ and $3$.
+
+\case{The case $\{0^-,1^-\}\notin\hat M$}
+Let $L_1=10$, and choose $(L_2,L_3,L_4)$ among
+\[
+  (2,3201,4031),\qquad(201,32,4031),\qquad(201,31,4032).
+\]
+The words $L_1,\ldots,L_4$ have the inventory $2(01)+02+03+04+13+23$ in each case, and the
+last letters of $L_2,L_3,L_4$ are $(2,1,1)$, $(1,2,1)$ and $(1,1,2)$. The arms at $0^-$
+and $1^-$ end at $0$, and we contract this pair. Any two of the three choices differ by an
+exchange between $1$ and $2$. With the exchange between $2$ and $3$ and those of the given
+side, the set $W=\{1,\ldots,6\}$ is connected.
+
+\case{The case $\{0^-,1^-\}\in\hat M$ and $\{2^-,3^-\}\notin\hat M$}
+Here we use the words
+\[
+  L_1=1,\qquad L_2=20,\qquad L_3=301,\qquad L_4=40132 ,
+\]
+which have the same inventory $2(01)+02+03+04+13+23$ as in the first case. The arms at
+$0^-,2^-$ end at $0$, those at $1^-,3^-$ end at $1$, and $L_4$ ends at $2$. Let $B$
+consist of the pairs $\{0^-,2^-\}$ and $\{1^-,3^-\}$. In the multigraph with the edge set
+$\hat M\sqcup B$ these pairs and $\{0^-,1^-\}$ form a path from $2^-$ to $3^-$. Since
+$\{2^-,3^-\}\notin\hat M$, there is no cycle, and we contract $B$. The set
+$W=\{2,\ldots,6\}$ is connected by the exchange between $2$ and $3$ and the exchanges of
+the given side.
+
+\case{The case $\{0^-,1^-\},\{2^-,3^-\}\in\hat M$}
+Let $(L_1,L_2,L_3,L_4)=(1,201,3102,4130)$ and
+\[
+  (L_5,L_6)=(52403,6150432)\quad\text{or}\quad(50432,6152403).
+\]
+The inventory of the first four words is $2(01+02+13)+03+14$, and that of the last two
+words is \txt{3445/56/345/4} for both options. The last letters of $L_0,\ldots,L_4$ are
+$0,1,1,2,0$, and those of $L_5,L_6$ are $3,2$ or $2,3$. Let $x$ be the start among
+$5^-,6^-$ whose arm ends at $2$. The pairs of the terminal matching with the labels
+$0,1,2$ are
+\[
+  \{0^-,4^-\},\qquad\{1^-,2^-\},\qquad\{3^-,x\}.
+\]
+We contract $\{1^-,2^-\}$. The pairs $\{0^-,1^-\}$ and $\{2^-,3^-\}$ of $\hat M$ show that
+no cycle arises and that the induced matching contains $\{0^-,3^-\}$. By \cref{lem:link}
+we remove $0^-$ and $3^-$ and join the pairs with the labels $0$ and $2$ to the pair
+$\{4^-,x\}$, which gets the label $2$. The two options for $(L_5,L_6)$ interchange the
+starts with the targets $2$ and $3$, so they give an adjacency between $2$ and $3$. With
+the exchanges of the given side the set $W=\{2,\ldots,6\}$ is connected.
+
+In all three cases every word has its greatest letter first and no repeated letter, the
+inventories add up to \eqref{A2:sixright}, and the last letters are $0,0,1,1,2,2,3$ in
+some order. By \cref{A2:reduce} some system closes the given matching.
+\end{proof}
+
+The last case has three deleted edges, and one of them is shared by the two parts.
+
+\begin{lemma}\label{A2:seventhree}
+Let $m=7$ and $d=6$. Then \cref{A2:partial}\textup{(ii)} holds for $|E_0|=3$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\{1,\ldots,6\}$ and $E_0=\{13,25,46\}$. Let $\mathcal L$ be the product of
+$\mathfrak O$ and the bundle on $\{3^-,\ldots,7^-\}$ whose options are given by
+\cref{A2:tab-three}. An option consists of a row and one of the two entries for $L_3,L_4$
+in this row.
+\tabletitle{A2:tab-three}{The arms $L_3,\ldots,L_7$ for $m=7$ and three deleted edges.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Row & $L_3,L_4$ & $L_5,L_6,L_7$ & Targets of $L_5,L_6,L_7$\\
+\midrule
+1 & \txt{3021 402} or \txt{302 4021} & \txt{51403 6105324 71432605} & \txt{345}\\
+2 & \txt{3021 402} or \txt{302 4021} & \txt{51403 6234105 71605324} & \txt{354}\\
+3 & \txt{3021 402} or \txt{302 4021} & \txt{53014 6051423 71623405} & \txt{435}\\
+4 & \txt{3021 4032} or \txt{302 40321} & \txt{5014 6023415 71624053} & \txt{453}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All words have their greatest letter first and no repeated letter. In the rows 1 to 3 the
+words $L_3,L_4$ have the inventory $2(02)+03+04+12$, and in row 4 they have
+$02+2(03)+04+12+23$. The words $L_5,L_6,L_7$ have in the rows 1 to 3 the inventory
+\[
+  01+03+04+2(05)+06+2(14)+15+16+17+2(23)+24+26+34+35 ,
+\]
+and in row 4 this inventory plus $02-03-23$. Hence all options of $\mathcal L$ have the
+inventory
+\[
+  2(01+02+03+04+05+12+14+23)+06+15+16+17+24+26+34+35 ,
+\]
+which is $[\mathcal C_7]-2(13)-25$. Since $46$ and $25$ are the reflections of $13$ and
+$25$, the sum of $[\mathcal L]$ and $[\overline{\mathcal L}]$ is twice the sum of all
+pairs in $\{0,\ldots,7\}$ except $07,13,25,46$, by \cref{A2:Csides}.
+
+In every option of $\mathcal L$ two words end at each of $0$ and $1$, one word ends at
+each of $2,3,4,5$, and no word ends at $6$ or $7$. So the numbers of words of $\mathcal L$
+and $\overline{\mathcal L}$ that end at a vertex add up to two. The outer bundle connects
+$\{0,1\}$. The two entries for $L_3,L_4$ in a row differ by an exchange between $1$ and
+$2$. If the first entries or the second entries for $L_3,L_4$ are used in two rows, then
+their target sequences for $L_3,L_4$ are equal. So the rows 1 and 2 differ by an exchange
+between $4$ and $5$, the rows 2 and 4 by an exchange between $3$ and $4$, the rows 4 and 3
+by an exchange between $3$ and $5$, and the rows 3 and 1 by an exchange between $3$ and
+$4$. Every row has two of these exchanges, and they connect $\{3,4,5\}$. Hence $\mathcal
+L$ connects $\{0,1,2\}$ and $\{3,4,5\}$, and $\overline{\mathcal L}$ connects $\{5,6,7\}$
+and $\{2,3,4\}$. These four sets link all vertices. By \cref{A2:blocks} for the two bundles
+$\mathcal L$ and $\overline{\mathcal L}$ the natural order is flexible.
+\end{proof}
+
+We can now collect the results of the last three subsections.
+
+\begin{proof}[Proof of \cref{A2:partial}]
+The graph in part (ii) is determined up to an isomorphism that fixes $u$ by $m$, $d$ and
+$e=|E_0|\le\lfloor d/2\rfloor$, because any two sets of $e$ disjoint pairs in $N$
+correspond to each other under a permutation of $N$. For $m\in\{4,5\}$ part (i) is
+\cref{A2:fourfive} if $d\le m-2$, and it follows from \cref{A2:near} if $d=m-1$, where the
+vertex outside $N$ is named $m$. Let $m\ge6$. For $e=0$ we use \cref{A2:leafshort} if
+$d=1$, \cref{A2:contacts} if $2\le d\le m-2$, and \cref{A2:near} if $d=m-1$. This also
+proves part (i) for $m\ge6$. For $e\ge1$ we have $d\ge2$. If $d\in\{2,3\}$, then $e=1$,
+and we use \cref{A2:sixlow} for $m=6$, \cref{A2:sevenlow} for $m=7$ and
+\cref{A2:smalldelete} for $m\ge8$. Let $d\ge4$. For $m=11$ we have $d=4$ and use
+\cref{A2:eleven}, and $m=10$ does not occur. For $m\in\{8,9\}$ we use \cref{A2:delete}.
+For $m=7$ we use \cref{A2:delete} if $e\le2$ and \cref{A2:seventhree} if $e=3$, where
+$d=6$. For $m=6$ we use \cref{A2:delete} if $e=1$ and \cref{A2:sixtwo} if $e=2$.
+\end{proof}
+
+Together with \cref{A1:near,A1:partial} this proves parts (i) and (ii) of
+\cref{prop:dense}. For $m\ge12$, for $m=11$ and $d\ge5$, and for $m=10$ and $d\ge4$, part
+(ii) is contained in \cref{A1:partial}. All other values of $m$ and $d$ are those of
+\cref{A2:partial}.
+
+\subsection{Groups of short words}\label{s:grouptables}
+
+This subsection contains the 85 groups to which \cref{s:rules} refers. Every number
+denotes one group, and every listed option is a sequence of words whose starts are the
+negative starts of their first letters. A horizontal rule separates different sets of
+starts. The following lemma states what the tables provide.
+
+\begin{lemma}\label{A2:groups}
+\begin{enumerate}
+\item The numbers 1 to 8 are groups of size two at $1$, the numbers 9 to 32 are groups of
+size two at $2$, and the numbers 42 to 57 are groups of size two at $3$.
+\item The numbers 33 to 41, 58 to 71 and 80 to 85 are groups of size three at $2$, at $3$
+and at $4$, respectively, and the numbers 72 to 79 are groups of size four at $3$.
+\item The inventories of the groups are those in
+\cref{A2:tab-i1,A2:tab-i2,A2:tab-i3,A2:tab-i4}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every option we verify the following three statements. The first letters are the
+consecutive numbers $2j+1,\ldots,2j+p$, every first letter is greater than all other
+letters of its word, and no letter is repeated in a word. The last letters are $j,j+1$ in
+the first option and $j+1,j$ in the second one if $p=2$; if $p\ge3$, the last letters of
+the options 1 to 4 are the sequences of \cref{A2:group} in the order given there. The
+pairs of consecutive letters add up to the inventory in
+\cref{A2:tab-i1,A2:tab-i2,A2:tab-i3,A2:tab-i4}. By \cref{A2:block} the options form a
+bundle, and by the second statement it is a group.
+\end{proof}
+
+For example, the options \txt{31 4312} and \txt{312 431} of the group 3 have the target
+sequences $1,2$ and $2,1$, and both have the inventory $12+2(13)+34$. The options
+\txt{5142 61523} and \txt{51423 6152} of the group 13 have the target sequences $2,3$ and
+$3,2$ and the inventory $14+2(15)+16+23+24+25$.
+
+\tabletitle{A2:tab-g2}{Groups of size two at $1$ and at $2$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rll@{\quad}rll@{}}
+\toprule
+No. & Option 1 & Option 2 & No. & Option 1 & Option 2\\
+\midrule
+1 & \txt{31 412} & \txt{312 41} & 5 & \txt{301 412} & \txt{3012 41}\\
+2 & \txt{321 42} & \txt{32 421} & 6 & \txt{301 402} & \txt{302 401}\\
+3 & \txt{31 4312} & \txt{312 431} & 7 & \txt{3021 402} & \txt{302 4021}\\
+4 & \txt{31 4012} & \txt{312 401} & 8 & \txt{301 40312} & \txt{3012 4031}\\
+\midrule
+9 & \txt{52 623} & \txt{523 62} & 18 & \txt{532 6150423} & \txt{50423 61532}\\
+10 & \txt{52 6243} & \txt{5243 62} & 19 & \txt{5142 614523} & \txt{51423 61452}\\
+11 & \txt{52 61523} & \txt{523 6152} & 20 & \txt{51432 642513} & \txt{51423 643152}\\
+12 & \txt{542 61523} & \txt{523 61542} & 21 & \txt{51432 615423} & \txt{51423 615432}\\
+13 & \txt{5142 61523} & \txt{51423 6152} & 22 & \txt{51432 614253} & \txt{51423 614352}\\
+14 & \txt{5132 61423} & \txt{51423 6132} & 23 & \txt{51342 6140523} & \txt{51423 6134052}\\
+15 & \txt{5342 61523} & \txt{523 615342} & 24 & \txt{53142 6041523} & \txt{51423 6041352}\\
+16 & \txt{5142 610523} & \txt{51423 61052} & 25 & \txt{50132 6051423} & \txt{501423 605132}\\
+17 & \txt{5132 601423} & \txt{51423 60132} & 26 & \txt{51432 6042513} & \txt{51423 6043152}\\
+27 & \txt{50432 6152403} & \txt{52403 6150432} & 30 & \txt{501432 605423} & \txt{501423 605432}\\
+28 & \txt{503412 615023} & \txt{502143 615032} & 31 & \txt{514032 6105243} & \txt{510423 6143052}\\
+29 & \txt{514032 605243} & \txt{50423 6034152} & 32 & \txt{530142 6051423} & \txt{501423 6035142}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-g2b}{Groups of size two at $3$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rll@{}}
+\toprule
+No. & Option 1 & Option 2\\
+\midrule
+42 & \txt{7243 82534} & \txt{72534 8243}\\
+43 & \txt{7153 8172634} & \txt{71534 817263}\\
+44 & \txt{7163 8172354} & \txt{716354 81723}\\
+45 & \txt{716243 81534} & \txt{71534 816243}\\
+46 & \txt{7243 8172534} & \txt{72534 817243}\\
+47 & \txt{715263 8162734} & \txt{7152634 816273}\\
+48 & \txt{7154263 8172534} & \txt{7152634 8172453}\\
+49 & \txt{72503 817053624} & \txt{7053624 8172503}\\
+50 & \txt{7164253 8162734} & \txt{7162534 8164273}\\
+51 & \txt{7154263 81072534} & \txt{7152634 81072453}\\
+52 & \txt{7162453 815270634} & \txt{7162534 815427063}\\
+53 & \txt{71605423 815072634} & \txt{71506324 816270543}\\
+54 & \txt{71604523 815072634} & \txt{71605234 815407263}\\
+55 & \txt{72514063 817062354} & \txt{71532604 814527063}\\
+56 & \txt{71605423 815362704} & \txt{71605324 815407263}\\
+57 & \txt{71506243 813607254} & \txt{70625134 817245063}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-g3}{Groups of size three at $2$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rll@{}}
+\toprule
+No. & Options 1 and 3 & Options 2 and 4\\
+\midrule
+33 & \txt{532 613 726134} & \txt{53 6132 726134}\\
+ & \txt{532 6134 72613} & \txt{534 6132 72613}\\
+34 & \txt{51432 6153 72614} & \txt{5143 61532 72614}\\
+ & \txt{51432 614 726153} & \txt{514 61532 726143}\\
+35 & \txt{5132 61423 7261534} & \txt{51423 61532 726134}\\
+ & \txt{51432 615324 72613} & \txt{51324 61532 726143}\\
+36 & \txt{5132 614253 7106234} & \txt{51423 61352 7106234}\\
+ & \txt{51432 613524 710623} & \txt{51324 614352 710623}\\
+37 & \txt{5342 6041523 7162304} & \txt{5243 614032 71532604}\\
+ & \txt{5342 6152304 7140623} & \txt{5234 6153042 7140623}\\
+38 & \txt{51432 610523 71350624} & \txt{52413 610532 71506234}\\
+ & \txt{5132 6105234 71426053} & \txt{52314 6105342 7150623}\\
+39 & \txt{51432 6140523 71350624} & \txt{52413 6140532 71506234}\\
+ & \txt{51432 6132504 71426053} & \txt{52314 6150432 71426053}\\
+40 & \txt{53042 6140523 71506234} & \txt{50423 6140352 71506234}\\
+ & \txt{50432 6150324 71406253} & \txt{50324 6150432 71406253}\\
+41 & \txt{530142 6140523 71506234} & \txt{501423 6140352 71506234}\\
+ & \txt{501432 6150324 71406253} & \txt{523014 6150432 71426053}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-g3b}{Groups of size three at $3$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rll@{}}
+\toprule
+No. & Options 1 and 3 & Options 2 and 4\\
+\midrule
+58 & \txt{7153 816274 91826345} & \txt{7154 8162743 9182635}\\
+ & \txt{7153 8162745 9182634} & \txt{715 81627453 9182634}\\
+59 & \txt{7453 8172634 9182435} & \txt{726354 81743 9182435}\\
+ & \txt{7453 8172435 9182634} & \txt{7435 8172453 9182634}\\
+60 & \txt{7163 8162354 91827435} & \txt{716354 8162743 918235}\\
+ & \txt{7163 81627435 9182354} & \txt{71635 81627453 918234}\\
+61 & \txt{716253 8172634 91083245} & \txt{7162534 817263 91083245}\\
+ & \txt{716253 81726345 9108324} & \txt{7162435 817263 91083254}\\
+62 & \txt{7162543 81536274 9182435} & \txt{7162534 81547263 9182435}\\
+ & \txt{7154263 81627435 9182534} & \txt{7162435 81547263 9182534}\\
+63 & \txt{716253 81072634 917083245} & \txt{7162534 8107263 917083245}\\
+ & \txt{716253 810726345 91708324} & \txt{7162435 8107263 917083254}\\
+64 & \txt{716253 81360724 9170834625} & \txt{7135264 81706243 916380725}\\
+ & \txt{716253 817063425 913807264} & \txt{7163425 81706253 913807264}\\
+65 & \txt{7064253 8152634 9162708345} & \txt{7062534 8152463 9162708345}\\
+ & \txt{7062543 8162435 9152708364} & \txt{7062435 8162543 9152708364}\\
+66 & \txt{7152463 817062534 9162708345} & \txt{7152634 817064253 9162708345}\\
+ & \txt{7162543 817062435 9152708364} & \txt{7162435 817062543 9152708364}\\
+67 & \txt{71605423 817052634 9146270835} & \txt{71605234 817054263 9146270835}\\
+ & \txt{71605423 814362705 9170835264} & \txt{71432605 817052463 9162708354}\\
+68 & \txt{71526043 817052364 9162708345} & \txt{71523604 817052643 9162708345}\\
+ & \txt{71625043 817062345 9152708364} & \txt{71623405 817062543 9152708364}\\
+69 & \txt{71526043 817063254 9146270835} & \txt{71523604 817062543 9146270835}\\
+ & \txt{71406253 817062345 9152708364} & \txt{71406235 817062543 9152708364}\\
+70 & \txt{71524063 817053264 9162708345} & \txt{71506324 817046253 9162708345}\\
+ & \txt{71624053 817062345 9152708364} & \txt{71623405 817062453 9152708364}\\
+71 & \txt{71506243 813607254 9170834625} & \txt{70625134 817245063 9170834625}\\
+ & \txt{71506243 813460725 9170836254} & \txt{71342605 817062543 9152708364}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-g4}{Groups of size four at $3$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rl@{}}
+\toprule
+No. & Options 1 to 4\\
+\midrule
+72 & \txt{726453 825374 917345 A192436}\\
+ & \txt{7354 825473 91726435 A192436}\\
+ & \txt{7453 827345 91735264 A192436}\\
+ & \txt{7345 827453 91735264 A192436}\\
+73 & \txt{7153 8162734 918263745 A192546}\\
+ & \txt{7154 816273 918263745 A1925346}\\
+ & \txt{7153 81627345 91826374 A192546}\\
+ & \txt{716345 81546273 91825374 A1926}\\
+74 & \txt{72543 817354 918264735 A192436}\\
+ & \txt{7354 8172543 918264735 A192436}\\
+ & \txt{726453 817345 91825374 A192436}\\
+ & \txt{7345 81726453 91825374 A192436}\\
+75 & \txt{71543 81627354 918264735 A192436}\\
+ & \txt{7351624 817453 91826345 A1927346}\\
+ & \txt{71543 81624735 91826354 A1927346}\\
+ & \txt{7162435 815473 91826354 A1927346}\\
+76 & \txt{716453 81625374 91827345 A192436}\\
+ & \txt{7162534 816473 91827345 A1924536}\\
+ & \txt{716453 81627345 91825374 A192436}\\
+ & \txt{716435 81625473 91827354 A192436}\\
+77 & \txt{7162543 8152734 918264735 A1924536}\\
+ & \txt{7162534 81526473 91827345 A1924536}\\
+ & \txt{7152643 81627345 91825374 A1924536}\\
+ & \txt{7342615 81745263 91827354 A1925346}\\
+78 & \txt{7152643 8172534 916283745 A10924536}\\
+ & \txt{7162534 81526473 91728345 A10924536}\\
+ & \txt{7162543 81726435 91528374 A10924536}\\
+ & \txt{7342615 81745263 91728354 A10925346}\\
+79 & \txt{7162543 81726354 910824735 A152908346}\\
+ & \txt{7162534 8172453 9108263745 A152908346}\\
+ & \txt{7162453 81726345 910825374 A152908346}\\
+ & \txt{7162435 81745263 910827354 A152908346}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-g3c}{Groups of size three at $4$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rll@{}}
+\toprule
+No. & Options 1 and 3 & Options 2 and 4\\
+\midrule
+80 & \txt{93718564 A192745 B1A283546} & \txt{93817465 A192854 B1A273546}\\
+ & \txt{9183564 A173928546 B1A2745} & \txt{9183546 A173928564 B1A2745}\\
+81 & \txt{938564 A19263745 B1A273546} & \txt{937465 A19263854 B1A273546}\\
+ & \txt{938564 A19273546 B1A263745} & \txt{938546 A19273564 B1A263745}\\
+82 & \txt{918354 A174639285 B1A273456} & \txt{91746385 A1829354 B1A273456}\\
+ & \txt{9183564 A174582936 B1A27345} & \txt{91745836 A18293564 B1A27345}\\
+83 & \txt{91856374 A17392645 B1A283546} & \txt{9173645 A185629374 B1A283546}\\
+ & \txt{9183564 A173928546 B1A263745} & \txt{9183546 A173928564 B1A263745}\\
+84 & \txt{91856374 A18392645 B1A273546} & \txt{9183645 A185629374 B1A273546}\\
+ & \txt{9183564 A185473926 B1A273645} & \txt{91853746 A18392654 B1A273645}\\
+85 & \txt{918273654 A174629385 B1A273546} & \txt{918263745 A172938564 B1A273546}\\
+ & \txt{918273564 A172938546 B1A263745} & \txt{918273546 A172938564 B1A263745}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-i1}{Inventories of the groups 1 to 32.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rl@{\quad}rl@{\quad}rl@{}}
+\toprule
+No. & Inventory & No. & Inventory & No. & Inventory\\
+\midrule
+1 & \txt{-/234} & 12 & \txt{-/56/345/-/5} & 23 & \txt{45/3456/345/4}\\
+2 & \txt{-/2/34} & 13 & \txt{-/4556/345} & 24 & \txt{46/3445/345/5}\\
+3 & \txt{-/233/-/4} & 14 & \txt{-/3456/334} & 25 & \txt{1556/345/334}\\
+4 & \txt{14/23} & 15 & \txt{-/56/345/45} & 26 & \txt{46/3455/345/4}\\
+5 & \txt{13/24} & 16 & \txt{15/456/345} & 27 & \txt{3445/56/345/4}\\
+6 & \txt{1234} & 17 & \txt{16/345/334} & 28 & \txt{2355/2456/3/4}\\
+7 & \txt{2234/2} & 18 & \txt{45/56/334/5} & 29 & \txt{3456/45/345/4}\\
+8 & \txt{1334/23} & 19 & \txt{-/4456/345/-/5} & 30 & \txt{1556/4/334/4/5}\\
+9 & \txt{-/-/356} & 20 & \txt{-/3455/345/4/6} & 31 & \txt{1345/456/345/4}\\
+10 & \txt{-/-/456/4} & 21 & \txt{-/4556/334/4/5} & 32 & \txt{1356/445/344/5}\\
+11 & \txt{-/56/355} & 22 & \txt{-/4456/345/45} &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-i2}{Inventories of the groups 33 to 57.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rl@{\quad}rl@{}}
+\toprule
+No. & Inventory & No. & Inventory\\
+\midrule
+33 & \txt{-/3366/367/45} & 46 & \txt{-/78/4577/445}\\
+34 & \txt{-/445566/367/45} & 47 & \txt{-/5678/5667/467}\\
+35 & \txt{-/345566/33467/45} & 48 & \txt{-/5778/4567/456/5}\\
+36 & \txt{16/34567/33456/45} & 49 & \txt{3557/78/4567/56}\\
+37 & \txt{3446/4567/33456/45} & 50 & \txt{-/6678/4567/457/6}\\
+38 & \txt{1556/34567/33456/45} & 51 & \txt{17/578/4567/456/5}\\
+39 & \txt{4556/344567/33456/45} & 52 & \txt{67/5678/4567/456/5}\\
+40 & \txt{344556/4567/33456/45} & 53 & \txt{5567/5678/3467/46/5}\\
+41 & \txt{134556/44567/33456/45} & 54 & \txt{4567/5678/3567/46/5}\\
+42 & \txt{-/-/4578/445} & 55 & \txt{4667/4578/3567/56/5}\\
+43 & \txt{-/5778/67/456} & 56 & \txt{4567/5678/3467/56/5}\\
+44 & \txt{-/6778/37/56/5} & 57 & \txt{5667/3578/4567/46/5}\\
+45 & \txt{-/5678/46/445} &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-i3}{Inventories of the groups 58 to 71.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rl@{\quad}rl@{}}
+\toprule
+No. & Inventory & No. & Inventory\\
+\midrule
+58 & \txt{-/567889/6678/456/57} & 65 & \txt{6778/5689/455667/44568/56}\\
+59 & \txt{-/7889/4678/44556/57} & 66 & \txt{6778/567789/455667/44568/56}\\
+60 & \txt{-/667889/3678/4556/57} & 67 & \txt{556778/467789/345667/4568/56}\\
+61 & \txt{18/67789/345667/4568/5} & 68 & \txt{456778/567789/355667/4468/56}\\
+62 & \txt{-/567889/456678/44556/57} & 69 & \txt{466778/457789/355667/4568/56}\\
+63 & \txt{1778/67789/345667/4568/5} & 70 & \txt{456778/567789/345667/4568/56}\\
+64 & \txt{6778/367789/455667/4568/6} & 71 & \txt{566778/357789/455667/4468/56}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{A2:tab-i4}{Inventories of the groups 72 to 85.}
+\begin{center}\smalltable
+\begin{tabular}{@{}rl@{}}
+\toprule
+No. & Inventory\\
+\midrule
+72 & \txt{-/799A/456789/4455677/5567}\\
+73 & \txt{-/5678899A/566789/45677/5567}\\
+74 & \txt{-/78899A/456789/4455677/5567}\\
+75 & \txt{-/5678899A/466789/4455677/5567}\\
+76 & \txt{-/6678899A/456789/4455677/5567}\\
+77 & \txt{-/5678899A/45566789/4455677/5567}\\
+78 & \txt{19/567789A/45566789/4455678/5567}\\
+79 & \txt{1889/567789A/45566789/4455678/5567}\\
+80 & \txt{-/789AAB/789A/5789/55667/68}\\
+81 & \txt{-/9AAB/679A/567789/55667/68}\\
+82 & \txt{-/789AAB/789A/456789/5567/68}\\
+83 & \txt{-/789AAB/689A/567789/55667/68}\\
+84 & \txt{-/889AAB/679A/567789/55667/68}\\
+85 & \txt{-/789AAB/67789A/567789/55667/68}\\
+\bottomrule
+\end{tabular}
+\end{center}

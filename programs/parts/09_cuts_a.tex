@@ -1,0 +1,863 @@
+\section{Traversing the branch of the prescribed vertex}\label{s:cuts}
+
+This section and the next two treat the graphs with a cut vertex in the inductive
+proof of \cref{th:root}. We keep the notation of \cref{ind:setup}: $n\ge5$, the graph $G$
+is connected and has $n$ vertices, $x$ is an eligible vertex of $G$, and \eqref{ind:IH}
+holds, to which we refer as the \emph{induction hypothesis}. By \cref{s:induction} we may
+assume that
+\begin{equation}\label{cuts:eq-standing}
+  d(x)\ge 2,\quad\text{and every bridge of $G$ has a side with exactly one vertex.}
+\end{equation}
+Let $v$ be a cut vertex of $G$. Since $G-x$ is connected, $x\ne v$. Let $Y$ be the vertex
+set of the component of $G-v$ that contains $x$, and put
+\[
+J=Y\setminus\{x\},\qquad B=V(G)\setminus Y,\qquad W=B\setminus\{v\},\qquad H=G-x .
+\]
+We use the same letters for the subgraphs induced by these sets. The set $W$ is nonempty
+because $v$ is a cut vertex, and $J$ is nonempty because $d(x)\ge2$. We shall use the
+following three consequences.
+\begin{enumerate}[label=\textnormal{(C\arabic*)},ref=\textnormal{(C\arabic*)}]
+\item\label{cuts:C1} The graph $B$ is connected, $|B|\ge2$, and every neighbour of a vertex
+of $W$ lies in $B$. In particular no vertex of $Y$ is adjacent to a vertex of $W$.
+\item\label{cuts:C2} Every component of $J$ contains a neighbour of $x$, because $Y$ is
+connected, and a neighbour of $v$, because $H$ is connected.
+\item\label{cuts:C3} If $c$ is a cut vertex of $G$ and $C$ is a component of $G-c$ with at
+least two vertices, then $c$ has at least two neighbours in $C$. Otherwise the edge from
+$c$ to its only neighbour in $C$ would be a bridge both of whose sides have at least two
+vertices. In particular $v$ has at least two neighbours in $Y$.
+\end{enumerate}
+
+For a vertex $u$ and a set or subgraph $D$ not containing $u$, the \emph{contacts of $u$
+in $D$} are the neighbours of $u$ in $D$, and $u$ is \emph{complete to} $D$ if every
+vertex of $D$ is a contact of $u$. If $D_1,\dots,D_k$ are disjoint ordered graphs or
+single vertices, then the \emph{order} $D_1,\dots,D_k$ is the order of their union in
+which every vertex of $D_i$ precedes every vertex of $D_j$ for $i<j$ and which agrees with
+the given order on every $D_i$. An ordered graph written in this way always carries all
+edges of $G$ between its vertices.
+
+A flexible order of $G$ with $x$ as greatest vertex gives one with $x$ as smallest
+vertex by reversal. The aim of this section is to find such an order when $J$ is
+disconnected and $n\ge7$ (\cref{cuts:disconnected}). The auxiliary results
+\cref{cuts:glue,cuts:sweep,cuts:stack,cuts:twomarks,cuts:singleton} hold without
+these two restrictions and are used again in \cref{s:connectedcut,s:smallcut}, where
+$J$ is connected or $n\le6$.
+
+\subsection{Double systems and links}\label{cuts:s:double}
+
+Several constructions replace the two starts at $v$ by two positive starts, as in the
+two-fold unit systems of \cref{branch:unit-system}. In this section we use the following
+names for them.
+
+\begin{definition}[Double systems]\label{cuts:def-double}
+Let $Q$ be a nonempty ordered graph and let $v$ be a vertex outside $Q$ with a neighbour
+in $Q$. A \emph{double system} on the order $v,Q$ is a two-fold unit system $\Sigma$ on
+$v,Q$. We write $F$ and $G$ for its departures, so that its ports are $F$, $G$ and the
+starts of $Q$, and its terminal matching $A(\Sigma)$ pairs two ports whose paths end at the
+same vertex. The order $v,Q$ is \emph{strongly double} if the set of all double systems on
+it is a strong double system in the sense of \cref{branch:strong}, that is, if their
+terminal matchings form a flexible set.
+
+Let $x$ be the greatest vertex of $Q$ and let $vx$ be an edge. The order $v,Q$ is strongly
+double \emph{with one mark} if the double systems $\Sigma$ in which $\Sigma_F$ visits $x$
+already form a flexible set. It is strongly double \emph{with two marks} if this holds for
+the double systems in which both $\Sigma_F$ and $\Sigma_G$ begin with the edge $vx$.
+\end{definition}
+
+A set of systems that contains a flexible set is flexible. Hence the order $v,Q$ is
+strongly double if and only if there is a strong double system on $v,Q$. The paths
+$\Sigma_F$ and $\Sigma_G$ are nontrivial paths that start at the smallest vertex $v$, so
+they are arms at $v^+$ and do not end at $v$, and the positive arms at the vertices of $Q$
+avoid $v$. Hence the two ports whose arms end at $v$ are negative starts of vertices of
+$Q$. They are the \emph{arrivals} of $\Sigma$.
+
+The combination of several sets of systems follows one pattern, which we describe now.
+Let a set $P$ of ports be the disjoint union of groups $S_1,\dots,S_k$, and let $L$ be a
+set of disjoint pairs of ports of $P$. The pairs in $L$ are called \emph{links}, the ports
+in them \emph{artificial}, and the set $S$ of the remaining ports is assumed to be
+nonempty. For a perfect matching $A$ of $P$ let $A/L$ be the matching of $S$ induced by
+$A$ after contracting $L$, as in \cref{lem:contract}. Thus $q,q'\in S$ are paired in $A/L$
+if $(P,A\sqcup L)$ has a path
+\begin{equation}\label{cuts:chain}
+q=q_0,\,q_1,\,q_2,\dots,q_{2m+1}=q',
+\end{equation}
+in which $q_{2i}q_{2i+1}\in A$ and $q_{2i-1}q_{2i}\in L$. The next lemma chooses the
+matchings in all groups together.
+
+\begin{lemma}[Linked groups]\label{cuts:linked}
+Let $P=S_1\sqcup\dots\sqcup S_k$, $L$ and $S$ be as above, let $\mathcal A_i$ be a set of
+perfect matchings of $S_i$, and let $M$ be a perfect matching of $S$. Suppose that one of
+the following holds.
+\begin{enumerate}
+\item Every $\mathcal A_i$ is flexible, and the graph on $\{1,\dots,k\}$ in which $i$ and
+$j$ are adjacent whenever $M\cup L$ has a pair between $S_i$ and $S_j$ is connected.
+\item $k=2$, the set $\mathcal A_2$ is flexible, $|S_1|\ge4$, and there are ports $i,d$ of
+$S_1$ such that $\mathcal A_1$ closes every perfect matching of $S_1$ that does not contain
+$\{i,d\}$. Moreover $M\cup L$ pairs $d$ with a port of $S_2$, and it pairs a port of
+$S_1\setminus\{i,d\}$ with a port of $S_2$.
+\end{enumerate}
+Then there are $A_i\in\mathcal A_i$ such that, for $A=A_1\cup\dots\cup A_k$, the multigraph
+$(P,A\sqcup L)$ has no cycle and $A/L$ closes $M$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:choices} in case (i) and by \cref{lem:conditional} in case (ii) there are
+$A_i\in\mathcal A_i$ whose union $A$ closes the perfect matching $M\cup L$ of $P$. Since
+$\Gamma(A,M\cup L)=\Gamma(M\cup L,A)$, the assertion follows from \cref{lem:contract}, in
+which $S$, $L$, $A$ and $M$ play the roles of $S_1$, $B$, $M$ and $A_1$.
+\end{proof}
+
+If all sets $\mathcal A_i$ are flexible and $L$ alone connects the groups, then
+\cref{cuts:linked}(i) applies to every $M$, so the matchings $A/L$ form a flexible set.
+This is how the lemma is used most often.
+
+We often cut the pair of ports whose paths end at $v$ and continue the two paths
+separately, by \cref{lem:split}. When this lemma is applied to the terminal matchings of a
+set of double systems, $\{\gamma_A,\delta_A\}$ is always the pair of arrivals. More precisely, we then choose one
+double system for every matching in the set, so that arrivals are assigned to matchings. We
+proceed in the same way for other families of paths with exactly two paths that end at $v$.
+
+\subsection{Extending an order beyond the cut vertex}\label{cuts:s:glue}
+
+We now reduce our task to one component at a cut vertex. The vertices outside this
+component are treated once and for all by the next two lemmas. The first one supplies
+orders in which a new leaf is extreme.
+
+\begin{lemma}[A new leaf]\label{cuts:leaf-order}
+Let $K$ be a connected graph with $2\le|V(K)|\le n-2$ that is not a triangle, and let
+$K'$ be obtained from $K$ by adding a new vertex $w$ and one edge from $w$ to a vertex
+of $K$. Then $K'$ has a flexible order with smallest vertex $w$ and a flexible order
+with greatest vertex $w$.
+\end{lemma}
+
+\begin{proof}
+It suffices to find one of the two orders, since the reverse of a flexible order is
+flexible. If $|V(K)|\ge4$, then $K'$ is a connected graph with at least five and at most
+$n-1$ vertices, $K'-w=K$ is connected, and $w$ has only one neighbour. Hence $w$ is
+eligible in $K'$, and the induction hypothesis applies. If $|V(K)|\le3$, then $K$ is a
+tree, because it is connected and not a triangle. So $K'$ is a tree with three or four
+vertices, $w$ is one of its leaves, and $K'$ has another leaf. The assertion follows
+from \cref{lem:trees}.
+\end{proof}
+
+The second lemma is the form of \cref{lem:glue} that we use. It is stated for an
+arbitrary cut vertex $c$, since we shall sometimes replace $v$ by another one. For a
+component $D$ of $G-c$ with a given order, $c,D$ denotes the order of the graph induced by
+$\{c\}\cup V(D)$ in which $c$ is the smallest vertex. We say that the order $c,D$
+\emph{gives a fully linked single unit} if the set of all systems on $c,D$ whose arm at
+$c^+$ is nontrivial is flexible; by \cref{branch:single} these systems then form a fully
+linked single unit on $c,D$.
+
+\begin{lemma}[Cut gluing]\label{cuts:glue}
+Let $c$ be a cut vertex of $G$ and let $D$ be a component of $G-c$ with at least two
+vertices. Let an order of $D$ be given, and suppose that one of the following holds.
+\begin{enumerate}
+\item The order of $D$ is flexible.
+\item The order $c,D$ gives a fully linked single unit.
+\item The order $c,D$ is strongly double.
+\end{enumerate}
+Then $G$ has a flexible order in which the vertices of $D$ are greater than all others
+and appear in the given order. In particular, for $c=v$ and an order of $D=Y$ with
+greatest vertex $x$, the graph $G$ has a flexible order with greatest vertex $x$.
+\end{lemma}
+
+\begin{proof}
+Put $K=G-V(D)$. This graph is connected and contains $c$ and at least one other vertex.
+It has at most $n-2$ vertices, and $K$ and the graph induced by $\{c\}\cup V(D)$ have only
+the vertex $c$ in common, with no other edges between $K$ and $D$. The three hypotheses
+are the conditions (i), (ii) and (iii) of \cref{lem:glue}. If $K$ is not a triangle, then
+by \cref{cuts:leaf-order} the graph obtained from $K$ by adding a leaf $w$ at $c$ has a
+flexible order with greatest vertex $w$, and \cref{lem:glue} gives the assertion. If $K$
+is a triangle, the assertion is the last part of \cref{lem:glue}. The additional
+requirement in (i), that $c$ have two neighbours in $D$, is satisfied by \ref{cuts:C3}.
+\end{proof}
+
+\subsection{Two sweeps with a common last neighbour}\label{s:sweep}
+
+We now construct a strongly double order in which all contacts of $v$ and of $x$ in a
+graph $J$ are used one after another. The contacts of $x$ are treated in increasing order
+by positive arms that pass through $x$. The contacts of $v$ are treated in decreasing order
+by negative arms that pass through $v$. If an arm of the new system is a concatenation
+$Q\Sigma_t$ of a path $Q$ and the arm $\Sigma_t$ of a given system, we say that the start of
+$Q$ \emph{feeds} the start $t$. The next lemma allows, besides flexible orders, the three
+orders of \cref{lem:four}.
+
+\begin{lemma}[Two sweeps]\label{cuts:sweep}
+Let $J$ be an ordered graph with greatest vertex $j$, and let $v,x$ be two adjacent
+vertices outside $J$, both adjacent to $j$ and each with at least one further contact in
+$J$. Suppose that
+\begin{enumerate}
+\item the order of $J$ is flexible, or
+\item $J$ is a square, a paw or a diamond with four vertices, ordered as in
+\cref{lem:four}, and $v$ and $x$ are complete to $J$.
+\end{enumerate}
+Then the order $v,J,x$ is strongly double with one mark. More precisely, the double systems
+in which the arm at $F$ begins with the edge $vx$ form a flexible set.
+\end{lemma}
+
+\begin{proof}
+Write the contacts other than $j$ as
+\[
+N_J(x)\setminus\{j\}=\{t_1<\dots<t_s\},\qquad N_J(v)\setminus\{j\}=\{u_1>\dots>u_r\},
+\]
+where $r,s\ge1$. Let $\Sigma$ be a system on $J$. We make two further choices. The first is
+an option $\mathrm A$ or $\mathrm B$. The second is a bijection $\rho$ from the set
+\[
+R=\{u_r^-,\dots,u_1^-,x^-,j^-\}
+\]
+of \emph{sources} to the set $\{\eta',\eta'',e_r,\dots,e_1\}$ of \emph{targets}, where
+\begin{equation}\label{cuts:row}
+\rho(u_i^-)\in\{\eta',\eta'',e_r,\dots,e_{i+1}\}\qquad(1\le i\le r).
+\end{equation}
+The target $\eta'$ or $\eta''$ means that the arm stops at $v$, and $e_m$ means that it
+feeds $u_m^-$.
+
+\subhead{The arms}
+The positive starts of the contacts of $x$, the starts at $x$ and $j$ and the ports $F,G$
+receive the following paths. For both options
+\[
+\Phi_F=vxt_1\,\Sigma_{t_1^+},\qquad
+\Phi_{t_i^+}=t_ixt_{i+1}\,\Sigma_{t_{i+1}^+}\ (1\le i<s),\qquad
+\Phi_{x^+}=x .
+\]
+The arm $\Sigma_{j^+}$ is trivial because $j$ is the greatest vertex of $J$. The other
+paths depend on the option. In the last two rows $Q_{x^-}$ and $Q_{j^-}$ are initial
+segments that end at $v$.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Path & Option $\mathrm A$ & Option $\mathrm B$\\
+\midrule
+$\Phi_{t_s^+}$ & $t_sxj\,\Sigma_{j^+}=t_sxj$ & $t_sx$\\
+$\Phi_{j^+}$ & $jx$ & $\Sigma_{j^+}=j$\\
+$\Phi_G$ & $vj\,\Sigma_{j^-}$ & $vxj\,\Sigma_{j^-}$\\
+$Q_{x^-}$ & $xv$ & $xjv$\\
+$Q_{j^-}$ & $jv$ & $jv$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $Q_{u_i^-}=u_iv$. For a source $b\in R$ let
+\[
+\Phi_b=Q_b\ \text{ if }\rho(b)\in\{\eta',\eta''\},\qquad
+\Phi_b=Q_b\,vu_m\,\Sigma_{u_m^-}\ \text{ if }\rho(b)=e_m .
+\]
+All other starts of vertices of $J$ keep their arms in $\Sigma$.
+
+\subhead{Paths and signs}
+The arm $\Sigma_{t_{i+1}^+}$ consists of $t_{i+1}$ and larger vertices of $J$. As
+$t_i<t_{i+1}$ and $v,x\notin J$, the words $\Phi_F$ and $\Phi_{t_i^+}$ are paths whose
+vertices after the first are greater than the first. The same holds for the three positive
+words $t_sxj$, $t_sx$ and $jx$. The words $vj\Sigma_{j^-}$ and $vxj\Sigma_{j^-}$ are paths,
+because $\Sigma_{j^-}$ lies in $J$, and they are arms at $v^+$, because $v$ is the smallest
+vertex. The arm $\Sigma_{u_m^-}$ consists of $u_m$ and smaller vertices of $J$. If
+$b=u_i^-$ feeds $u_m^-$, then $m>i$ by \eqref{cuts:row}, so $u_m<u_i$ and $\Phi_b$ is an arm
+at $u_i^-$. If $b\in\{x^-,j^-\}$ feeds $u_m^-$, then the vertices of $Q_b$ belong to
+$\{x,j,v\}$ and $u_m<j$, so $\Phi_b$ is an arm at $b$. The arms $\Phi_F$ and $\Phi_G$ are
+nontrivial, and $\Phi_F$ begins with $vx$.
+
+\subhead{Edges}
+In the new family the arm $\Sigma_{t_i^+}$ occurs in $\Phi_F$ or $\Phi_{t_{i-1}^+}$, the arm
+$\Sigma_{j^-}$ in $\Phi_G$, the arm $\Sigma_{u_m^-}$ in the arm of the source $\rho^{-1}(e_m)$,
+and every other arm of $\Sigma$ is kept, where $\Sigma_{j^+}$ has no edges. So every edge
+of $J$ is used twice. The edge $xt_i$ is used once by the arm that feeds $t_i^+$ and once at
+the beginning of $\Phi_{t_i^+}$. The edge $vu_m$ is used once in $Q_{u_m^-}$ and once by the
+source that feeds $u_m^-$. For the remaining edges the uses are as follows.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edge & Option $\mathrm A$ & Option $\mathrm B$\\
+\midrule
+$vx$ & $\Phi_F,\ Q_{x^-}$ & $\Phi_F,\ \Phi_G$\\
+$vj$ & $\Phi_G,\ Q_{j^-}$ & $Q_{x^-},\ Q_{j^-}$\\
+$xj$ & $\Phi_{t_s^+},\ \Phi_{j^+}$ & $\Phi_G,\ Q_{x^-}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Terminal vertices}
+We describe the terminal matching with the help of three groups of ports. The first group
+$S_J$ consists of disjoint copies of the starts of $J$, with matching $A(\Sigma)$.
+For fixed feeders we use the following names. The copies of $t_1^+$,
+$t_{i+1}^+$ for $1\le i<s$, and $j^-$ stand for $F$, $t_i^+$ and $G$,
+respectively. The copies of $j^+,u_1^-,\dots,u_r^-$ are artificial,
+and every other copy stands for its original start. The
+second group is $T=\{t_s^+,j^+,x^+,e_0\}$, with the matching
+\[
+A_{\mathrm A}=\{\{t_s^+,e_0\},\{x^+,j^+\}\}\quad\text{or}\quad
+A_{\mathrm B}=\{\{j^+,e_0\},\{x^+,t_s^+\}\}
+\]
+according to the option. The third group is $R\cup\{e_1,\dots,e_r\}$. Its matching $A_\rho$
+contains $\{b,e_m\}$ whenever $\rho(b)=e_m$, and it contains the pair of the two sources
+that are mapped to $\eta'$ and $\eta''$. The set $L$ of links consists of the pair of $e_0$
+and the name $j^+$ and of the pairs of $e_m$ and the name $u_m^-$ for $1\le m\le r$. The ports
+outside the links are exactly the ports $F$, $G$ and the starts of $J$ and $x$.
+
+Along a path \eqref{cuts:chain} every link leads from a target to the name that is fed, and
+the arm of the feeding start ends where the local arm of this name ends. Hence two ports
+that are paired in $(A(\Sigma)\cup A_{\mathrm A}\cup A_\rho)/L$, or in the corresponding
+matching for option $\mathrm B$, have arms with the same terminal vertex. At $x$ exactly the
+two arms of the pair of $T$ that contains $x^+$ end. At $v$ exactly the two arms with targets
+$\eta',\eta''$ end. At a vertex of $J$ exactly two arms end, since two arms of $\Sigma$ end
+there and each of them is either kept or replaced by the arm that feeds it. In option
+$\mathrm A$ the name $j^+$ is fed by $t_s^+$, and in option $\mathrm B$ it is fed by $j^+$
+itself. Thus $\Phi$ is a double system on $v,J,x$ with the matching just described.
+
+\subhead{Exterior matchings}
+Let $M$ be a perfect matching of the ports of the double systems on $v,J,x$. Choose the
+option such that the pair of $T$ that contains $x^+$, which is $\{x^+,j^+\}$ or
+$\{x^+,t_s^+\}$, does not belong to $M$, and let $A_T$ be the matching of $T$ for this
+option. The port $e_0$ is linked to a port outside $T$. Therefore a cycle of
+$A_T\sqcup(M\cup L)$ contained in $T$ would consist of the two ports of the pair that
+contains $x^+$, and this is excluded by the choice of the option. By \cref{lem:contract} it
+is enough to find $A(\Sigma)$ and $A_\rho$ whose union closes $N=(M\cup L)/A_T$. The pairs
+$\{e_m,u_m^-\}$ with $1\le m\le r$ do not meet $T$, so they belong to $N$.
+
+The matchings $A_\rho$ form a flexible set. To see this, list the sources as
+$u_r^-,\dots,u_1^-,x^-,j^-$ and the targets as $\eta',\eta'',e_r,\dots,e_1$. By
+\eqref{cuts:row} the source $u_i^-$, which is in position $r+1-i$, may be mapped to the
+first $r+2-i$ targets. The sources $x^-$ and $j^-$ may be mapped to all $r+2$ targets. This
+is the situation of \cref{lem:lists} for a single row whose targets are the ports
+$e_r,\dots,e_1$ and the two copies $\eta',\eta''$ of the stop $v$, and $A_\rho$ is the matching
+of this row. So exchanges connect the row at every admissible $\rho$, and by
+\cref{lem:rows}(ii) the set of the matchings $A_\rho$ is flexible.
+
+In case (i) the two groups $S_J$ and $R\cup\{e_1,\dots,e_r\}$ have flexible sets of matchings
+and are connected by the pair $\{e_1,u_1^-\}$ of $N$, so \cref{lem:choices} gives the
+required union. In case (ii) the vertices of $J$ are $0,1,2,3$ with $j=3$ and
+$u_1,u_2,u_3=2,1,0$. By \cref{lem:four} the systems on $J$ close every perfect matching that
+does not contain one particular pair, which is
+\[
+\{0^-,1^-\},\qquad\{0^-,3^-\},\qquad\{1^-,2^-\}
+\]
+for the square, the paw and the diamond, respectively. Each of these pairs contains one of
+the names $0^-,1^-,2^-$, which $N$ pairs with ports of the other group, and at least one of
+these three names lies outside the pair. Hence \cref{lem:conditional} applies with the
+group $S_J$ of eight ports and gives the required union.
+\end{proof}
+
+\subsection{Inserting further components between $v$ and $x$}\label{s:stack}
+
+Suppose now that $vx$ is an edge and that $J$ is disconnected. We call the components of
+$J$ \emph{pieces}. The orders that we construct have the form $v,D_1,\dots,D_l,P,x$, where
+$D_1,\dots,D_l,P$ are the pieces. The pieces $D_1,\dots,D_l$ are traversed by two paths that
+enter them from $v$ and one path that enters them from $x$. The following definition
+describes what these paths have to achieve in the union $K$ of the lower pieces.
+
+\begin{definition}[Relays]\label{cuts:def-relay}
+Let $K$ be a nonempty ordered graph and let $v,x$ be two vertices outside $K$ that both
+have contacts in $K$. Let $t$ be the greatest contact of $x$ in $K$ and put $\tau=t^+$. Let
+$\alpha,\beta,\varphi$ be three further ports. A \emph{relay} on $K$ is a family $\Lambda$ of
+paths, indexed by $\{u^-,u^+:u\in V(K)\}\cup\{\alpha,\beta,\varphi\}$, with the following
+properties.
+\begin{enumerate}
+\item $\Lambda_\alpha$ and $\Lambda_\beta$ start at $v$, $\Lambda_\varphi$ is nontrivial and
+starts at $x$, and all other vertices of these three paths lie in $K$.
+\item For $u\in V(K)$ the path $\Lambda_{u^\pm}$ is an arm at $u^\pm$ in the order $v,K,x$,
+and $\Lambda_\tau$ ends at $x$.
+\item Every edge of $K$ and every edge between $\{v,x\}$ and $K$ lies on exactly two of the
+paths, and the edge $vx$, if present, lies on none of them.
+\item Every vertex of $\{v\}\cup V(K)$ is the terminal vertex of exactly two of the paths
+other than $\Lambda_\tau$.
+\end{enumerate}
+The \emph{ports} of the relay are the indices other than $\tau$, and its terminal matching
+$A(\Lambda)$ pairs two ports whose paths end at the same vertex. The ordered graph $K$ is
+\emph{relayed} if the set of terminal matchings of its relays is flexible.
+\end{definition}
+
+A relay has $2|K|+2$ ports, and by (iv) the paths of all of them end in $\{v\}\cup V(K)$.
+Property (iii) holds automatically for the edge $vx$, as (i) and (ii) show: the paths at
+$\alpha,\beta$ and the negative arms avoid $x$, and the others avoid $v$.
+
+The next lemma lists the pieces for which relays are available. The letters (a) to (d)
+are used in the rest of the section.
+
+\begin{lemma}[Relays on one piece]\label{cuts:single}
+Let $D$ be an ordered graph and let $v,x\notin D$ be two vertices with contacts in $D$. Then
+$D$ is relayed in each of the following cases.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item The order of $D$ is flexible. This includes a single vertex.
+\item The order $v,D$ of the graph induced by $\{v\}\cup V(D)$ is flexible.
+\item $D$ is a triangle, and its smallest vertex is the only contact of $v$ in $D$.
+\item The order $v,D$ is strongly double.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $t_1<\dots<t_k$ be the contacts of $x$ and $i_1>\dots>i_r$ the contacts of $v$ in $D$.
+Then $k,r\ge1$ and $\tau=t_k^+$. Let $\Sigma$ be a system on $D$ in case (a), a system on
+$v,D$ in cases (b) and (c), and a double system on $v,D$ in case (d). In all cases the
+positive arms of the vertices of $D$ lie in $D$. We define
+\[
+\Lambda_\varphi=xt_1\,\Sigma_{t_1^+},\qquad
+\Lambda_{t_m^+}=t_mxt_{m+1}\,\Sigma_{t_{m+1}^+}\ (1\le m<k),\qquad
+\Lambda_\tau=t_kx,
+\]
+and $\Lambda_{u^+}=\Sigma_{u^+}$ for every vertex $u\in V(D)$ that is no contact of $x$.
+Since $\Sigma_{t_{m+1}^+}$ consists of $t_{m+1}>t_m$ and larger vertices of $D$, these words
+are paths and satisfy (i) and (ii) of \cref{cuts:def-relay}. Every arm $\Sigma_{t_m^+}$ occurs
+once, and every edge $xt_m$ is used twice, once before $\Sigma_{t_m^+}$ and once at the
+beginning of $\Lambda_{t_m^+}$. The port that feeds $t_m^+$ ends where $\Sigma_{t_m^+}$ ends.
+We identify the name $t_m^+$ of a start for $\Sigma$ with the port that feeds it, that is,
+with $\varphi$ for $m=1$ and with the port $t_{m-1}^+$ for $m\ge2$. This accounts for all
+positive starts of $D$ other than $\tau$, and for $\varphi$. We turn to the negative starts
+and to $\alpha,\beta$.
+
+\case{(d)} Put $\Lambda_\alpha=\Sigma_F$, $\Lambda_\beta=\Sigma_G$ and
+$\Lambda_{u^-}=\Sigma_{u^-}$ for $u\in V(D)$. All properties of a relay follow from those of
+the double system $\Sigma$, and $A(\Lambda)$ is $A(\Sigma)$ up to the names of the ports.
+Hence $D$ is relayed.
+
+\case{(a)} Let $\{\lambda,\mu\}=\{\alpha,\beta\}$, in one of the two possible ways. Put
+\[
+\Lambda_\lambda=vi_1\,\Sigma_{i_1^-},\quad \Lambda_\mu=v,\quad
+\Lambda_{i_m^-}=i_mvi_{m+1}\,\Sigma_{i_{m+1}^-}\ (1\le m<r),\quad
+\Lambda_{i_r^-}=i_rv,
+\]
+and $\Lambda_{u^-}=\Sigma_{u^-}$ for every $u\in V(D)$ that is no contact of $v$. Since
+$i_{m+1}<i_m$ and the vertices of $\Sigma_{i_{m+1}^-}$ are at most $i_{m+1}$, these words are
+paths with the required signs. Every edge $vi_m$ is used twice and every arm of $\Sigma$
+once. The paths that end at $v$ are those of $\mu$ and $i_r^-$, and every vertex of $D$ is
+the terminal vertex of two paths as in $\Sigma$. So $\Lambda$ is a relay.
+
+For the terminal matching we use a group with the names of the starts of $D$ and the
+matching $A(\Sigma)$, and the group $\{\alpha,\beta,p,i_r^-\}$ with one of the matchings
+\begin{equation}\label{cuts:fourports}
+\{\{\alpha,p\},\{\beta,i_r^-\}\},\qquad \{\{\beta,p\},\{\alpha,i_r^-\}\}
+\end{equation}
+for $\lambda=\alpha$ and $\lambda=\beta$, respectively. In the first group the name
+$i_{m+1}^-$ stands for the port $i_m^-$ that feeds it, for $1\le m<r$, and the name $i_1^-$ is
+artificial and linked to $p$. Then $A(\Lambda)$ is the matching induced after contracting
+this link. The first group is flexible by assumption and the second one because its two
+matchings are different. As the link joins the groups, $D$ is relayed by
+\cref{cuts:linked}(i).
+
+\case{(b) and (c)} Again let $\{\lambda,\mu\}=\{\alpha,\beta\}$. Put
+$\Lambda_\lambda=\Sigma_{v^+}$, $\Lambda_\mu=v$ and $\Lambda_{u^-}=\Sigma_{u^-}$ for
+$u\in V(D)$. The arm $\Sigma_{v^-}$ is trivial because $v$ is the smallest vertex, and it is
+replaced by the trivial path of $\mu$. Hence all properties of a relay hold. We use the
+group with the names of the starts of $v$ and $D$ and the matching $A(\Sigma)$, and the group
+$\{\alpha,\beta,p,q\}$ with the matching $\{\{\lambda,p\},\{\mu,q\}\}$. The links are
+$\{p,v^+\}$ and $\{q,v^-\}$. If $\{v^-,b\}\in A(\Sigma)$ with $b\ne v^+$, then $\mu$ is paired
+with $b$ after contracting the links, and both end at $v$. If $\{v^-,v^+\}\in A(\Sigma)$, then
+$\lambda$ is paired with $\mu$, and both paths are the trivial path $v$. Every other pair is
+inherited from $A(\Sigma)$ with $\lambda$ in the place of $v^+$. So $A(\Lambda)$ is the
+matching induced after contracting the two links. In case (b) \cref{cuts:linked}(i) shows
+that $D$ is relayed.
+
+In case (c) let $c$ be the smallest vertex of $D$. The graph induced by $\{v\}\cup V(D)$ is a
+triangle with a leaf $v$ at $c$, in the order $v,c,a,b$ of \cref{branch:triangle-leaf}. By
+that lemma its systems close every perfect matching of the eight starts that does not
+contain $\{c^+,v^+\}$. We apply \cref{cuts:linked}(ii) with $i=c^+$ and $d=v^+$. The port
+$v^+$ is linked to $p$, and $v^-\notin\{i,d\}$ is linked to $q$. Hence $D$ is relayed.
+\end{proof}
+
+The name $c^+$ in the last paragraph stands for the port that feeds $c^+$ if $c$ is a contact
+of $x$, and for $c^+$ itself otherwise. This does not affect the argument. The next lemma
+puts relays on top of each other.
+
+\begin{lemma}[Composition of relays]\label{cuts:compose}
+Let $K_1$ and $K_2$ be disjoint relayed ordered graphs with respect to the same vertices
+$v,x$, and suppose that there are no edges between $K_1$ and $K_2$. Then the order $K_1,K_2$
+is relayed.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda^i$ be a relay on $K_i$. We mark its additional ports and the start $\tau$ by the
+index $i$. Let $\{\gamma,\delta\}$ be the pair of $A(\Lambda^2)$ whose paths end at $v$. The
+path $\Lambda^2_{\varphi_2}$ and the positive arms avoid $v$, so $\gamma$ and $\delta$ belong
+to $\{\alpha_2,\beta_2\}$ or are negative starts of vertices of $K_2$. After naming them in one
+of the two possible ways, let
+\[
+\Lambda_\gamma=\Lambda^2_\gamma\,\Lambda^1_{\alpha_1},\qquad
+\Lambda_\delta=\Lambda^2_\delta\,\Lambda^1_{\beta_1},\qquad
+\Lambda_{\tau_1}=\Lambda^1_{\tau_1}\,\Lambda^2_{\varphi_2},\qquad
+\Lambda_{\varphi}=\Lambda^1_{\varphi_1},
+\]
+and let all other starts of $K_1$ and $K_2$ and the ports $\alpha=\alpha_2$ and
+$\beta=\beta_2$ keep their paths if they have not been assigned one yet. The greatest contact
+of $x$ is the one in $K_2$, so $\tau=\tau_2$.
+
+The two parts of $\Lambda_\gamma$ have only $v$ in common, since the first lies in
+$\{v\}\cup K_2$ and the second in $\{v\}\cup K_1$. If $\gamma$ is a negative start of $K_2$,
+then all vertices of $\{v\}\cup K_1$ are smaller than its origin, so $\Lambda_\gamma$ is an arm
+at $\gamma$. If $\gamma\in\{\alpha_2,\beta_2\}$, then $\Lambda^2_\gamma$ starts and ends at $v$
+and is trivial, so $\Lambda_\gamma=\Lambda^1_{\alpha_1}$. The same holds for $\delta$. The two
+parts of $\Lambda_{\tau_1}$ lie in $K_1\cup\{x\}$ and $\{x\}\cup K_2$, and all vertices of the
+second part are greater than the origin of $\tau_1$. So (i) and (ii) of
+\cref{cuts:def-relay} hold. Every path of the two relays has been used once, which gives
+(iii). At a vertex of $K_1$ or $K_2$ two paths end as before, where $\gamma$, $\delta$ and
+$\tau_1$ end where $\alpha_1$, $\beta_1$ and $\varphi_2$ ended. At $v$ the two paths end that
+ended there in $\Lambda^1$, with $\gamma$ and $\delta$ in the places of $\alpha_1$ and
+$\beta_1$. Hence $\Lambda$ is a relay.
+
+Apply \cref{lem:split} to the terminal matchings of the relays on $K_2$ with the pair
+$\{\gamma,\delta\}$ and two new ports $p,q$. This gives a flexible set. The terminal matching
+of $\Lambda$ is obtained from such a matching and $A(\Lambda^1)$ by contracting the links
+$\{p,\alpha_1\}$ and $\{q,\beta_1\}$ and by writing $\tau_1$ for $\varphi_2$ and $\varphi$ for
+$\varphi_1$. The links join the two groups. By \cref{cuts:linked}(i) the order $K_1,K_2$ is
+relayed.
+\end{proof}
+
+By induction, the order $D_1,\dots,D_l$ is relayed whenever $D_1,\dots,D_l$ are pieces of the
+types in \cref{cuts:single}. We now place a relayed graph below a strongly double order.
+
+\begin{lemma}[Stacking]\label{cuts:stack}
+Let $v,Q$ be a strongly double order with one mark, and let $x$ be the greatest vertex of
+$Q$. Let $K$ be a relayed ordered graph disjoint from $Q\cup\{v\}$, and suppose that $x$ is
+the only vertex of $Q$ with neighbours in $K$. Then the order $v,K,Q$ is strongly double
+with one mark.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be a double system on $v,Q$ whose arm $\Sigma_F$ visits $x$, and write
+$\Sigma_F=UU'$, where $U$ ends and $U'$ starts at $x$. Let $\Lambda$ be a relay on $K$ and let
+$\gamma,\delta$ be the arrivals of $\Sigma$, named in one of the two possible ways. Put
+\[
+\Phi_F=U\Lambda_\varphi,\qquad \Phi_\tau=\Lambda_\tau U',\qquad
+\Phi_\gamma=\Sigma_\gamma\Lambda_\alpha,\qquad \Phi_\delta=\Sigma_\delta\Lambda_\beta ,
+\]
+$\Phi_u=\Lambda_u$ for the other starts $u$ of $K$, and $\Phi_u=\Sigma_u$ for $G$ and the
+other starts $u$ of $Q$.
+
+The path $U$ lies in $\{v\}\cup Q$ and $\Lambda_\varphi$ in $\{x\}\cup K$, so $\Phi_F$ is a
+path. It is an arm at $v^+$ because $v$ is the smallest vertex, and it is nontrivial and
+visits $x$. The path $\Lambda_\tau$ lies in $K\cup\{x\}$, and $U'$ lies in $Q$, which is
+greater than $K$. So $\Phi_\tau$ is an arm at $\tau$. The arrival $\gamma$ is a negative
+start of a vertex of $Q$, the path $\Sigma_\gamma$ lies in $\{v\}\cup Q$, and
+$\Lambda_\alpha$ lies in $\{v\}\cup K$, all of whose vertices are smaller than the origin of
+$\gamma$. So $\Phi_\gamma$ is an arm at $\gamma$, and $\Phi_\delta$ is an arm at $\delta$ for the
+same reason. Every path of $\Sigma$ and $\Lambda$ has been used once, and by
+\cref{cuts:def-relay}(iii) every edge of the graph induced by $\{v\}\cup K\cup Q$ is used
+twice. At every vertex of $Q$ two paths end as in $\Sigma$, with $\tau$ in the place of $F$.
+At every vertex of $\{v\}\cup K$ two paths end as in $\Lambda$, with $F,\gamma,\delta$ in the
+places of $\varphi,\alpha,\beta$. Hence $\Phi$ is a double system.
+
+By \cref{lem:split} the matchings that arise from the matchings $A(\Sigma)$ by splitting the
+pair of arrivals with two new ports $p,q$ form a flexible set. The matching $A(\Phi)$ is
+obtained from such a matching and $A(\Lambda)$ by contracting the links $\{p,\alpha\}$ and
+$\{q,\beta\}$ and by writing $\tau$ for the port $F$ of $\Sigma$ and $F$ for $\varphi$. The
+links join the two groups, so \cref{cuts:linked}(i) gives the assertion.
+\end{proof}
+
+For a two-vertex piece complete to $v$, both the piece and its union with
+$v$ are complete, so neither has a flexible order by \cref{s:universal}.
+In every double system the two negative starts of the piece must be
+the two arrivals and hence form a fixed pair. Thus none of the cases
+of \cref{cuts:single} applies. The next lemma inserts such pieces with
+the help of two marks.
+
+\begin{lemma}[Inserting an edge]\label{cuts:twomarks}
+Let $v,Q$ be a strongly double order with two marks, and let $x$ be the greatest vertex of
+$Q$. Let $ab$ be an edge disjoint from $Q\cup\{v\}$ such that $v$ and $x$ are adjacent to both
+$a$ and $b$ and no other vertex of $Q$ is adjacent to $a$ or $b$. Then the order $v,a,b,Q$ is
+strongly double with two marks.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be a double system on $v,Q$ with $\Sigma_F=vx\,U_F$ and $\Sigma_G=vx\,U_G$, where
+$U_F$ and $U_G$ start at $x$. Name the arrivals of $\Sigma$ in one of the two possible ways as
+$\gamma,\delta$, let $\{\lambda,\mu\}=\{F,G\}$ and $\{\nu,\nu'\}=\{F,G\}$, each in one of the
+two possible ways, and put
+\begin{align*}
+\Phi_\gamma&=\Sigma_\gamma\,vba, & \Phi_\delta&=\Sigma_\delta, & \Phi_{b^-}&=bva, &
+\Phi_{a^-}&=av,\\
+\Phi_\lambda&=vxab, & \Phi_\mu&=vx\,U_\nu, & \Phi_{a^+}&=axb, & \Phi_{b^+}&=bx\,U_{\nu'} .
+\end{align*}
+All other starts of $Q$ keep their arms.
+
+The arm $\Sigma_\gamma$ lies in $\{v\}\cup Q$ and its origin is greater than $a$ and $b$, so
+$\Phi_\gamma$ is an arm at $\gamma$. The words $bva$ and $av$ are arms at $b^-$ and $a^-$, and
+$vxab$, $vxU_\nu$, $axb$ and $bxU_{\nu'}$ are arms at $v^+$, $v^+$, $a^+$ and $b^+$, because
+$v<a<b<Q$ and $U_\nu,U_{\nu'}$ lie in $Q$. Both $\Phi_F$ and $\Phi_G$ begin with $vx$. The edges
+inside $\{v\}\cup Q$ are used as in $\Sigma$. In particular $vx$ is used by $\Phi_F$ and
+$\Phi_G$. The other edges are used as follows: $ab$ by $\Phi_\gamma,\Phi_\lambda$; $va$ by
+$\Phi_{b^-},\Phi_{a^-}$; $vb$ by $\Phi_\gamma,\Phi_{b^-}$; $xa$ by $\Phi_\lambda,\Phi_{a^+}$;
+and $xb$ by $\Phi_{a^+},\Phi_{b^+}$. The arms that end at $a$ are those of $\gamma,b^-$, at $b$
+those of $\lambda,a^+$, and at $v$ those of $\delta,a^-$. At a vertex of $Q$ two arms end as in
+$\Sigma$, with $\mu$ and $b^+$ in the places of $\nu$ and $\nu'$. Hence $\Phi$ is a double
+system.
+
+For the terminal matching consider two disjoint groups, using distinct
+copies of $F,G$ in the two groups. The first one contains the ports of $\Sigma$
+together with $a^-$ and $b^-$. Its matching is obtained from $A(\Sigma)$ by replacing the pair
+$\{\gamma,\delta\}$ by $\{\gamma,b^-\}$ and $\{\delta,a^-\}$. By \cref{lem:split} the set of
+these matchings is flexible. The second group is $\{F,G,a^+,b^+,f,g\}$ with the matching
+\[
+\{\{\lambda,a^+\},\{\mu,o\},\{b^+,o'\}\},
+\]
+where $\{o,o'\}=\{f,g\}$, and $o=f$ if and only if $\nu=F$. The links join $f$ and $g$ to the
+ports $F$ and $G$ of the first group, respectively. Then $A(\Phi)$ is the matching induced
+after contracting the two links. In the second group, interchanging $\lambda$ and $\mu$
+changes exactly the pairs $\{\lambda,a^+\}$ and $\{\mu,o\}$, and interchanging $o$ and $o'$
+changes exactly the pairs $\{\mu,o\}$ and $\{b^+,o'\}$. By \cref{lem:exchange} its four
+matchings form a flexible set. The links join the groups, and \cref{cuts:linked}(i) gives
+the assertion.
+\end{proof}
+
+The last construction has a single vertex $j$ above the relayed graph. The triangle $vjx$
+itself has no strongly double order, so the relay and the triangle are treated together.
+
+\begin{lemma}[A single vertex on top]\label{cuts:singleton}
+Let $vjx$ be a triangle and let $K$ be a relayed ordered graph with respect to $v,x$, disjoint
+from $\{v,j,x\}$, such that $j$ has no neighbours in $K$. Then the order $v,K,j,x$ is
+strongly double.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda$ be a relay on $K$. Let $\{\lambda,\mu\}=\{F,G\}$ in one of the two possible ways,
+and choose an option $\mathrm A$ or $\mathrm B$. Put
+\[
+\Phi_\lambda=vx\,\Lambda_\varphi,\qquad \Phi_{j^-}=jv\,\Lambda_\beta,\qquad \Phi_{x^+}=x,
+\]
+let all starts of $K$ other than $\tau$ keep their paths in $\Lambda$, and define the
+remaining arms by the following table.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Arm & Option $\mathrm A$ & Option $\mathrm B$\\
+\midrule
+$\Phi_\tau$ & $\Lambda_\tau\,xj$ & $\Lambda_\tau$\\
+$\Phi_{j^+}$ & $jx$ & $j$\\
+$\Phi_\mu$ & $vj$ & $vxj$\\
+$\Phi_{x^-}$ & $xv\,\Lambda_\alpha$ & $xjv\,\Lambda_\alpha$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The paths $\Lambda_\alpha$ and $\Lambda_\beta$ lie in $\{v\}\cup K$, the path $\Lambda_\varphi$
+lies in $\{x\}\cup K$, and $\Lambda_\tau$ lies in $K\cup\{x\}$ and ends at $x$. As
+$v<K<j<x$, all words are paths and satisfy the sign conditions, and $\Phi_F,\Phi_G$ are
+nontrivial. The edges inside $K$ and between $K$ and $\{v,x\}$ are used as in $\Lambda$. In
+option $\mathrm A$ the edge $vx$ is used by $\Phi_\lambda,\Phi_{x^-}$, the edge $vj$ by
+$\Phi_\mu,\Phi_{j^-}$, and $xj$ by $\Phi_\tau,\Phi_{j^+}$. In option $\mathrm B$ the edge $vx$ is
+used by $\Phi_\lambda,\Phi_\mu$, the edge $vj$ by $\Phi_{x^-},\Phi_{j^-}$, and $xj$ by
+$\Phi_\mu,\Phi_{x^-}$. In option $\mathrm A$ the arms of $\tau,\mu$ end at $j$ and those of
+$x^+,j^+$ at $x$. In option $\mathrm B$ the arms of $j^+,\mu$ end at $j$ and those of
+$x^+,\tau$ at $x$. At the vertices of $\{v\}\cup K$ two arms end as in $\Lambda$, with
+$\lambda,x^-,j^-$ in the places of $\varphi,\alpha,\beta$. So $\Phi$ is a double system.
+
+Its terminal matching is the union of a matching of the group
+\[
+T_\mu=\{\tau,\mu,x^+,j^+\},
+\]
+which is $\{\{\tau,\mu\},\{x^+,j^+\}\}$ or $\{\{j^+,\mu\},\{x^+,\tau\}\}$, and of the
+matching $A(\Lambda)$ on the remaining ports, where $\lambda,x^-,j^-$ are written for
+$\varphi,\alpha,\beta$. For fixed $\lambda$ and $\mu$ both groups have flexible sets of
+matchings. Let $M$ be an exterior matching. By \cref{lem:choices} some choice of the
+option and of $\Lambda$ closes $M$ if $M$ has a pair with exactly one port in $T_\mu$. Suppose
+that this fails for $\mu=G$. Then the port that $M$ pairs with $G$ belongs to
+$\{\tau,x^+,j^+\}\subseteq T_F$, while $G\notin T_F$. Hence $M$ has a pair with exactly one port
+in $T_F$, and the choice $\mu=F$ is possible.
+\end{proof}
+
+\subsection{Disconnected $J$ and at least seven vertices}\label{s:disconnected}
+
+We return to the graph $G$ and the notation fixed at the beginning of the section. The next
+proposition settles all graphs with $n\ge7$ in which $J$ is disconnected.
+
+\begin{proposition}[Disconnected $J$]\label{cuts:disconnected}
+In the situation fixed at the beginning of this section, let $n\ge7$ and suppose that $J$
+is disconnected. Then $G$ has a flexible order with smallest vertex $x$.
+\end{proposition}
+
+The proof occupies the rest of this section. We use two consequences of the definition of a
+piece. Different pieces are not joined by edges, and the neighbours of a piece $D$ outside
+$D$ are $x$, $v$ or both, where both occur. Hence for every set $D'$ of vertices of $J$ the
+graph $H-D'$ is connected if every component of $D\setminus D'$ contains a contact of $v$ for
+each piece $D$. In particular, if a vertex $y$ of a piece is no cut vertex of $H$, then every
+component of this piece minus $y$ contains a contact of $v$. A vertex $z$ of another piece
+that is no cut vertex of $H$ is therefore no cut vertex of $H-y$.
+
+We say that we \emph{append} a set $R$ to an ordered graph $D$ if we apply
+\cref{lem:greatest}. For this we have to exhibit the greatest vertex $h$ of $D$ with a
+neighbour in $R$ and a flexible order of the graph induced by $\{h\}\cup R$ with smallest
+vertex $h$. We \emph{append a pair} $a,b$ if we apply \cref{lem:pair}(i). For this $a$ and
+$b$ must be adjacent, $a$ must have a neighbour in $D$ that is no neighbour of $b$, and the
+greatest vertex of $D$ with a neighbour in $\{a,b\}$ must be adjacent to exactly one of them.
+
+\begin{proof}[Proof of \cref{cuts:disconnected}]
+In each of the following steps we either find the required order or obtain further
+properties of $G$, which are assumed from then on.
+
+\case{Large pieces with a non-neighbour of $x$}
+Let $D$ be a piece with $|D|\ge4$ that contains a non-neighbour of $x$. The graph induced by
+$\{x\}\cup D$ is connected, has at least five vertices and fewer than $n$, because $v$ is
+missing. The vertex $x$ is eligible in it, since $D$ is connected and contains a
+non-neighbour of $x$. By the induction hypothesis it has a flexible order with smallest
+vertex $x$. Put $K=H-D$. It contains $v$, the set $W$ and another piece, and it is connected.
+A vertex of $D$ has a neighbour in $K$ if and only if it is a contact of $v$, and then $v$ is
+its only neighbour in $K$. Such a vertex exists and is greater than $x$. So the greatest
+vertex $h$ of $\{x\}\cup D$ with a neighbour in $K$ lies in $D$, and $\{h\}\cup K$ induces the
+graph $K$ with a leaf $h$ at $v$. If $|K|\ge4$, this graph is connected with at least five
+and fewer than $n$ vertices, and the leaf $h$ is eligible in it. The induction hypothesis
+gives a flexible order with smallest vertex $h$. If $|K|=3$, then $K$ consists of $v$ and
+two non-adjacent neighbours of $v$, so $\{h\}\cup K$ induces a tree with four vertices and
+leaf $h$, and \cref{lem:trees} gives such an order. We append $K$.
+
+\case{Large pieces with a non-neighbour of $v$}
+Let $D$ be a piece with $|D|\ge4$ that contains a non-neighbour of $v$. The graph induced by
+$\{v\}\cup D$ is connected, has at least five vertices and fewer than $n$, because $x$ is
+missing, and $v$ is eligible in it, since $D$ is connected. By the induction hypothesis
+there is a flexible order $v,D$. The graph $G-D$ contains $x$, $v$, the set $W$ and another
+piece, so it has at least four vertices. It is connected, and so is $G-D-x$. The neighbours
+of $D$ in $G-D$ are $x$ and $v$. Hence, whenever $G-D$ has a flexible order with smallest
+vertex $x$, the greatest vertex with a neighbour in $D$ is $v$, and we can append $D$ in the
+order $v,D$.
+
+If $|G-D|\ge5$, such an order exists by the induction hypothesis, since $|G-D|<n$ and $x$ is
+eligible in $G-D$, having no neighbour in $W$. If $|G-D|=4$, then $W=\{w\}$, and $D$ and a
+single vertex $j$ are the only pieces. The vertex $w$ is a leaf at $v$, and $j$ is adjacent
+to $v$ and $x$. If $vx$ is no edge, then $G-D$ is the path $xjvw$, whose path order is
+flexible by \cref{lem:trees}. If $vx$ is an edge, then $D$ is relayed by
+\cref{cuts:single}(b), the order $v,D,j,x$ is strongly double by \cref{cuts:singleton}, and
+\cref{cuts:glue}(iii) gives the required order after reversal.
+
+From now on $v$ and $x$ are complete to every piece with at least four vertices. No vertex
+of such a piece is a cut vertex of $H$.
+
+\case{A cut vertex of $H$ in a small piece}
+Let $C$ be a piece with at most three vertices that contains a cut vertex $a$ of $H$. Let $X$
+be the vertex set of the component of $H-a$ that contains $v$, and let $K=H-X$. Then $K$ is
+connected, because it consists of $a$ and the other components of $H-a$. All vertices of
+$W$ and of the other pieces belong to $X$, so $K\subseteq C$ and $2\le|K|\le3$. The vertex $x$
+has a contact in $X$, in another piece, and it has the non-neighbours $W\subseteq X$. The
+vertex $a$ is the only vertex of $K$ with neighbours in $X$. As $X$ contains $v$, a vertex of
+$W$ and a vertex of another piece, $|X|\ge3$.
+
+Suppose first that $|X|=3$. Then $X=\{v,w,j\}$ with $W=\{w\}$ and a piece $\{j\}$. Since $n\ge7$
+and $n=1+|X|+|K|$, we have $n=7$, $|K|=3$ and $K=C$. The graph induced by $\{x\}\cup X$ is the
+path $xjvw$, or it contains in addition the edge $vx$. If $vx$ is an edge, then $K$ is
+relayed. Indeed, $K$ is either a path, whose path order is flexible by \cref{lem:trees}, or a
+triangle in which $a$ is the only contact of $v$, so \cref{cuts:single}(a) or (c) applies.
+The order $v,K,j,x$ is strongly double by \cref{cuts:singleton}, and \cref{cuts:glue}(iii)
+gives the required order.
+
+In all remaining cases of this step the graph induced by $\{x\}\cup X$ has a flexible order
+with smallest vertex $x$. For $|X|=3$ this is the path order of $xjvw$. For $|X|\ge4$ the graph
+is connected with at least five and fewer than $n$ vertices, and $x$ is eligible in it since
+$X$ is connected, so the induction hypothesis applies. In this order the greatest vertex $h$
+with a neighbour in $K$ belongs to $X$, because $a$ has a neighbour in $X$ and $x$ is the
+smallest vertex. Its only neighbour in $K$ is $a$. If $K$ is a tree, then $\{h\}\cup K$ induces
+a tree with three or four vertices and leaf $h$, and we append $K$ by \cref{lem:trees}.
+
+There remains the case that $K$ is a triangle $\{a,b,c\}$. Then $K=C$, and $a$ is the only
+contact of $v$ in this piece. Depending on the contacts of $x$ in $\{b,c\}$ there are three
+possibilities.
+
+If $x$ is adjacent to neither $b$ nor $c$, then $x$ is adjacent to $a$, since every piece
+contains a contact of $x$. The vertex $a$ is a cut vertex of $G$, and $G$ is the union of the
+triangle $abc$ and of the graph induced by $\{a,x\}\cup X$, which have only $a$ in common. The
+graph induced by $\{x\}\cup X$ has a flexible order with greatest vertex $x$, the reverse of
+the one above, and $a$ has the two contacts $v$ and $x$ in it. The triangle clause of
+\cref{lem:glue} with \cref{lem:glue}(i), applied at the cut vertex $a$, shows that the order
+$b,c,a$ followed by this order is flexible. Its greatest vertex is $x$.
+
+If $x$ is adjacent to exactly one of $b,c$, let this be $b$. The graph $H-b$ is connected and
+has $n-2\ge5$ vertices. The vertex $c$ is a leaf of it, with neighbour $a$, so $c$ is
+eligible. By the induction hypothesis $H-b$ has a flexible order with greatest vertex $c$. We
+append the pair $b,x$. The vertex $c$ is adjacent to $b$ and not to $x$, and it is the
+greatest vertex of the order, so the requirements are satisfied. The greatest vertex of the
+new order is $x$.
+
+If $x$ is adjacent to both $b$ and $c$, we proceed to the next step. Thus from now on every
+piece $C$ satisfies one of the following two conditions.
+\begin{enumerate}[label=\textnormal{(\Roman*)}]
+\item No vertex of $C$ is a cut vertex of $H$.
+\item $C$ is a triangle $\{a,b,c\}$ in which $a$ is the only contact of $v$, and $b$ and $c$
+are adjacent to $x$.
+\end{enumerate}
+In case (II) the vertices $b,c$ are no cut vertices of $H$. So every piece contains a
+neighbour of $x$ that is no cut vertex of $H$.
+
+\case{A neighbour of $x$ with a neighbour outside $N(x)$}
+Suppose that some $y\in J$ is a neighbour of $x$, is no cut vertex of $H$ and has a neighbour
+$y'$ in $H$ that is not adjacent to $x$. Let $z$ be a neighbour of $x$ in another piece that
+is no cut vertex of $H$. Then $H-y$ is connected and has $n-2\ge5$ vertices, and $H-y-z$ is
+connected by the remark before the proof. As $z$ has no neighbour in $W$, it is eligible in
+$H-y$. By the induction hypothesis $H-y$ has a flexible order with greatest vertex $z$. We
+append the pair $y,x$. The vertex $y'$ is adjacent to $y$ and not to $x$, and the greatest
+vertex $z$ is adjacent to $x$ and not to $y$, since $y$ and $z$ lie in different pieces. The
+new order has greatest vertex $x$.
+
+We may therefore assume that there is no such vertex $y$. Then $x$ is complete to every
+piece $C$. Otherwise the connected graph $C$ has an edge $yy'$ with $y\in N(x)$ and
+$y'\notin N(x)$. In case (I) the vertex $y$ is no cut vertex of $H$. In case (II) we have
+$y'=a$, and $y\in\{b,c\}$ is no cut vertex of $H$. Both contradict the assumption.
+
+\case{The edge $vx$ is absent}
+Every contact $y$ of $v$ in $J$ is a neighbour of $x$ and has the neighbour $v\notin N(x)$. By
+the assumption it is a cut vertex of $H$. Since every piece has a contact of $v$, all pieces
+satisfy (II). Let $\{a,b,c\}$ be a piece with contact $a$ of $v$, and let $z$ be a vertex of
+another piece that is not adjacent to $v$. The graph $D=H-\{a,b,c\}$ is connected and
+contains $v$, a vertex of $W$ and another triangle, so it has at least five and fewer than
+$n$ vertices. The graph $D-z$ is connected, and $z$ is not adjacent to $v$, so $z$ is eligible
+in $D$. By the induction hypothesis $D$ has a flexible order with greatest vertex $z$. The
+vertices $a,b,c,x$ induce a complete graph, and we apply \cref{lem:kfour} with $a,b,c,x$ in the
+places of $y,a,b,x$. The vertices $b$ and $c$ have no neighbours in $D$. The only neighbour of
+$a$ in $D$ is $v$, which is not adjacent to $x$. The greatest vertex $z$ is adjacent to $x$ and
+not to $a$. Hence the order $D,a,b,c,x$ is flexible.
+
+\case{The edge $vx$ is present}
+Now $x$ is complete to all pieces. We show that the graph induced by $\{v\}\cup Y$ has a
+strongly double order $v,Y$ with greatest vertex $x$; then \cref{cuts:glue}(iii) completes
+the proof. We first describe the pieces with at least three vertices, and simultaneously
+two ways to use them.
+
+A piece $C$ with two vertices satisfies (I), so both of its vertices are adjacent to $v$,
+since otherwise the only contact of $v$ would be a cut vertex of $H$. Every other piece is
+relayed for a suitable order, and every piece $P$ with at least three vertices has an order
+such that $v,P,x$ is strongly double with one mark. We verify this for all possible pieces.
+\begin{itemize}
+\item \emph{A single vertex} is relayed by \cref{cuts:single}(a).
+\item \emph{A path with three vertices} satisfies (I), so both of its ends are adjacent to
+$v$; if one of them were not, the middle vertex would be a cut vertex of $H$. The path order
+is flexible by \cref{lem:trees}, so the path is relayed by \cref{cuts:single}(a). Its last
+vertex is adjacent to $v$ and $x$, and both have a further contact in the path. By
+\cref{cuts:sweep}(i) the order $v,P,x$ is strongly double with one mark.
+\item \emph{A triangle with one contact of $v$}, placed first in its order, is relayed by
+\cref{cuts:single}(c). \emph{A complete graph with at least three vertices of which at least
+two are contacts of $v$} is relayed by \cref{cuts:single}(d), because
+\cref{prop:dense}(iii), applied with one of the contacts of $v$ as last vertex, gives a
+strongly double order.
+\item Let $P$ be \emph{a complete graph with at least three vertices} and consider $v,P,x$.
+Then $P\cup\{x\}$ induces a complete graph with at least four vertices, and $v$ is adjacent to
+$x$ and to a vertex of $P$. If $|P|=3$, this complete graph has four vertices. If $|P|\ge4$,
+then $v$ is complete to $P\cup\{x\}$. In both cases \cref{prop:dense}(iii) gives an order of
+$P\cup\{x\}$ with greatest vertex $x$ such that $v,P,x$ is strongly double and one specified
+port, which we call $F$, may be required to visit $x$. So the order is strongly double with
+one mark.
+\item All other pieces have at least four vertices, are not complete, and $v$ and $x$ are
+complete to them. \emph{A tree with four vertices} has a flexible order by \cref{lem:trees}.
+\emph{A piece with at least five vertices} has fewer than $n$ vertices and, being connected
+and not complete, contains an eligible vertex. So it has a flexible order by the induction
+hypothesis. In both cases the piece is relayed by \cref{cuts:single}(a), and $v,P,x$ is
+strongly double with one mark by \cref{cuts:sweep}(i).
+\item The remaining connected graphs with four vertices are \emph{the square, the paw and
+the diamond}. By \cref{ind:fourfull} the order $v,P$ is strongly double for a suitable
+order of $P$, so $P$ is relayed by \cref{cuts:single}(d). By \cref{cuts:sweep}(ii) the order
+$v,P,x$ is strongly double with one mark, for the order of $P$ in \cref{lem:four}.
+\end{itemize}
+
+It remains to combine the pieces, of which there are at least two. The hypotheses on the
+absence of edges in \cref{cuts:compose,cuts:stack,cuts:twomarks,cuts:singleton} hold because
+different pieces are not joined by edges.
+
+Suppose that some piece $\{a,b\}$ has two vertices. The set $\{a,b,x\}$ induces a triangle to
+which $v$ is complete. By \cref{prop:dense}(iii) it has an order with greatest vertex $x$ such
+that $v,\{a,b\},x$ is strongly double with two marks. We insert all other pieces with two
+vertices one after another by \cref{cuts:twomarks}. The resulting order is strongly double
+with two marks, and therefore also with one mark. If there are further pieces, they are
+relayed, the union of all of them is relayed in a suitable order by \cref{cuts:compose}, and
+\cref{cuts:stack} places it immediately after $v$.
+
+Suppose that no piece has two vertices and that some piece consists of a single vertex $j$.
+The union of the other pieces is nonempty and relayed in a suitable order $K$ by
+\cref{cuts:compose}. As $vjx$ is a triangle, the order $v,K,j,x$ is strongly double by
+\cref{cuts:singleton}.
+
+Suppose finally that all pieces have at least three vertices. Choose any piece $P$ and an
+order for which $v,P,x$ is strongly double with one mark. The union $K$ of the other pieces is
+relayed in a suitable order by \cref{cuts:compose}. By \cref{cuts:stack} the order
+$v,K,P,x$ is strongly double.
+
+In all three cases we have found a strongly double order of $\{v\}\cup Y$ with smallest vertex
+$v$ and greatest vertex $x$, as required.
+\end{proof}

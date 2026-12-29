@@ -1,0 +1,634 @@
+\subsection{A neighbour of degree two after deleting the root}\label{fin:degree}
+
+We keep the notation of \cref{s:tinycore}: the graph $G$ is $2$-connected and has six
+vertices, $x$ is an eligible vertex of $G$, $H=G-x$ and $X=N(x)$. The graphs $H$ with
+a cut vertex were treated in \cref{fin:cut}, so from now on $H$ is a $2$-connected
+graph with five vertices. In this subsection we show that $G$ has a flexible order
+with smallest vertex $x$ unless
+\begin{equation}\label{fin:condition}
+  N_H(y)\subseteq X\quad\text{for every } y\in X \text{ with } d_H(y)=2 .
+\end{equation}
+Consequently we may assume \eqref{fin:condition} in the remaining subsections. The
+following proposition states this reduction.
+
+\begin{proposition}[A neighbour of degree two]\label{degree:main}
+Let $G$ be a $2$-connected graph with six vertices and let $x$ be an eligible vertex
+of $G$ such that $H=G-x$ is $2$-connected. Suppose that some $y\in X$ has exactly two
+neighbours $z$ and $t$ in $H$, and that $z\notin X$. Then $G$ has a flexible order
+with smallest vertex $x$.
+\end{proposition}
+
+The proof uses the graph $Q=H-y$ on the remaining four vertices. In most cases we
+place $x$ and $y$ before an order of $Q$ that begins with $z,t$. The arm at $t^-$ may
+then be chosen with more freedom than the sign condition allows. We first make this
+precise, then we give the orders of $Q$, and finally we treat the case in which $z$
+and $t$ are the two vertices of degree three of a diamond $Q$.
+
+\subhead{A free start at the second vertex}
+
+The next definition names the families of \cref{fin:cut} that are relaxed at the second
+smallest vertex.
+
+\begin{definition}[Free start]\label{degree:def-free}
+Let $Q$ be an ordered graph with at least two vertices, and let $t$ be its second
+smallest vertex. A \emph{system with a free start} on $Q$ is a system on $Q$ relaxed at
+$t^-$. Thus it is a family $\Theta=(\Theta_s)_{s\in\signset(Q)}$ of paths of $Q$ that
+satisfies conditions (i) and (ii) of \cref{def:system}, in which $\Theta_s$ is an arm at
+$s$ for every $s\ne t^-$, and $\Theta_{t^-}$ is an arbitrary path of $Q$ with first
+vertex $t$.
+\end{definition}
+
+The terminal matching of such a family and the flexibility of a set of such families are
+defined as for systems. The next lemma places two vertices before an order with a free
+start.
+
+\begin{lemma}[Two vertices before a free start]\label{degree:free}
+Let $G$ be an ordered graph with at least five vertices, let $x<y<z<t$ be its four
+smallest vertices, and let $Q=G-\{x,y\}$. Suppose that $xyz$ is an induced path of $G$
+and that $z$ has a neighbour in $V(Q)\setminus\{z\}$. Let $F$ be the set of edges between
+$\{x,y\}$ and $V(Q)\setminus\{z\}$, let $(W_s)$ and $\pi$ be the $F$-words and the
+$F$-permutation, and let $s_0$ be the start with $\pi(s_0)=t^-$. Let $\mathfrak T$ be a
+flexible set of systems with a free start on $Q$.
+\begin{enumerate}
+\item If $W_{s_0}\Theta_{t^-}$ is a path and an arm at $s_0$ for every
+$\Theta\in\mathfrak T$, then the order of $G$ is flexible.
+\item If $t$ is the only vertex of $V(Q)\setminus\{z\}$ that is adjacent to $y$, then
+$s_0=y^+$ and $W_{s_0}=yt$, the hypothesis of \textup{(i)} holds for every set
+$\mathfrak T$, and the order of $G$ is flexible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $D$ be the path $xyz$ and let $R=G-\{x,y,z\}$, so that $z+R=Q$. The order
+$x<y<z$ of $D$ is flexible by \cref{lem:trees}(i), its greatest vertex $z$ has a
+neighbour in $R$, and $z$ is the smallest vertex of $Q$. The assertion is
+\cref{fincut:concat} with $h=z$ and $r=t$.
+
+(ii) The edge $yt$ is the only edge of $F$ at $y$. In the procedure in the proof of
+\cref{lem:spans} the slot $y^+$ is used only by $yt$. When $yt$ is processed, this slot
+holds the trivial word $y$, which becomes the word $yt$ in the slot $t^-$. The only
+other edge of $F$ that can use the slot $t^-$ is $xt$. It has a greater span and has
+been processed before. Hence $W_{y^+}=yt$ and $\pi(y^+)=t^-$, that is, $s_0=y^+$. If
+$P$ is any path of $Q$ with first vertex $t$, then $ytP$ is a path, because
+$y\notin V(Q)$, and all its vertices other than $y$ are greater than $y$. So the
+hypothesis of (i) holds.
+\end{proof}
+
+\subhead{Orders of four vertices with a free start}
+
+The following lemma provides the sets $\mathfrak T$ that we need. As in
+\cref{s:tinycore} the vertices are digits, and $L_i$ and $R_i$ denote the starts
+$i^-$ and $i^+$ and the paths at these starts. The free start is $L_1$.
+
+\begin{lemma}[Orders with a free start]\label{degree:local}
+Each of the following graphs on $\{0,1,2,3\}$, in the natural order, has a flexible
+set of systems with a free start.
+\begin{enumerate}
+\item The paw with the edges $02,12,13,23$.
+\item The paw with the edges $02,03,12,23$.
+\item The diamond without the edge $03$. The set can be chosen such that the path at
+$L_1$ never contains the vertex $3$.
+\item The square with the edges $01,12,23,03$.
+\item The complete graph $K_4$.
+\item The diamond without the edge $13$.
+\item The diamond without the edge $01$.
+\item The square with the edges $02,03,12,13$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the cases (iii)--(viii) we have $L_0=\txt{0}$ and $R_3=\txt{3}$ in all families.
+In each of these cases every word that we list is a path of the graph in question, and
+it satisfies the sign condition of its start, except that the word at $L_1$ is only
+required to be a path with first vertex $1$. Both properties are read off from the
+words.
+
+\case{Paws, (i) and (ii)}
+By \cref{lem:four} the relaxed systems on the paw with the edges $02,12,13,23$, in
+which the path at $R_1$ is an arbitrary path with first vertex $1$, form a flexible
+set. The vertex $1$ has no smaller neighbour in this order, so in all of them the arm
+at $L_1$ is the trivial path $\txt{1}$. We interchange the paths at $L_1$ and $R_1$.
+The trivial path is an arm at $R_1$, and the path at $L_1$ is arbitrary, so we obtain
+systems with a free start. The terminal matchings are changed by the transposition of
+$L_1$ and $R_1$, which preserves flexibility. This proves (i).
+
+For (ii) we rename the vertices $0$ and $1$ of the paw in (i) as $1$ and $0$. This
+gives the paw with the edges $02,03,12,23$. Take a system $\Theta$ on the first
+paw relaxed at $R_1$ as in \cref{lem:four}, before the interchange in (i).
+Give each renamed path of $\Theta$ to the start with the renamed origin and the
+same sign. For the origins $2$ and $3$ the sets of smaller and
+of greater vertices have not changed, so these paths are arms. The former paths at
+$L_1$ and $R_1$ are now at $L_0$ and $R_0$. The first is trivial, and the second is an
+arm at $R_0$, because $0$ is the smallest vertex. The former paths at $L_0$ and $R_0$
+are now at $L_1$ and $R_1$. The first is trivial, and the second is a path with first
+vertex $1$. We interchange these two paths. Then the path at $R_1$ is trivial and the
+path at $L_1$ is allowed at a free start. The terminal matchings have only been
+changed by a bijection of the starts, and the resulting set is flexible.
+
+\case{Diamond without $03$, (iii)}
+We choose
+\begin{equation}\label{degree:upper}
+  (R_1,R_2)=(\txt{12},\txt{23})\quad\text{or}\quad(\txt{123},\txt{2})
+\end{equation}
+and independently a row of the following table.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$R_0$&$L_1$&$L_2$&$L_3$&Targets\\
+\midrule
+\txt{0231}&\txt{10}&\txt{21}&\txt{3102}&\txt{1012}\\
+\txt{0132}&\txt{120}&\txt{201}&\txt{31}&\txt{2011}\\
+\txt{0132}&\txt{1}&\txt{201}&\txt{3120}&\txt{2110}\\
+\txt{0231}&\txt{12}&\txt{201}&\txt{310}&\txt{1210}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each alternative in \eqref{degree:upper} uses $12+23$, and each row of the table uses
+$2(01+02+13)+12+23$. So every edge is used twice. The targets of $L_0,R_3$ are $0,3$,
+those of $R_1,R_2$ are $2,3$ in some order, and those of a row are $0,1,1,2$ in some
+order. So every vertex is the target of exactly two starts. The passages from row 1 to
+row 2, from row 2 to row 3, from row 3 to row 4 and from row 4 to row 1 exchange the
+targets $12$, $01$, $12$ and $02$, respectively. At every row the passages to the two
+neighbouring rows exchange two different pairs of targets and connect $0,1,2$. The two
+alternatives in \eqref{degree:upper} differ by an exchange between $2$ and $3$. Hence
+the exchanges connect all four vertices at every member of the set. As in
+\cref{cor:exchange}, whose proof uses only the terminal matchings, \cref{lem:exchange}
+shows that the set is flexible. No word at $L_1$ contains the vertex $3$.
+
+\case{Square in cyclic order, (iv)}
+We choose again one of the alternatives \eqref{degree:upper} and independently a row
+of the following table. We write $U$ for the start among $R_1,R_2$ whose target is
+$2$.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+$R_0$&$L_1$&$L_2$&$L_3$&Pairs at $2$, $1$ and $0$\\
+\midrule
+\txt{032}&\txt{1}&\txt{210}&\txt{301}&$UR_0,\ L_1L_3,\ L_0L_2$\\
+\txt{032}&\txt{10}&\txt{21}&\txt{301}&$UR_0,\ L_2L_3,\ L_0L_1$\\
+\txt{01}&\txt{1230}&\txt{2}&\txt{301}&$UL_2,\ R_0L_3,\ L_0L_1$\\
+\txt{01}&\txt{1032}&\txt{21}&\txt{30}&$UL_1,\ R_0L_2,\ L_0L_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses $2(01+03)+12+23$, so every edge is used twice. The targets of $L_0,R_3$
+are $0,3$, those of $R_1,R_2$ are $2,3$ in some order, and the last column shows that
+every vertex is the target of exactly two starts.
+
+Let $M$ be a perfect matching of the eight starts. The pair at $3$ is $\{R_3,R_2\}$
+for the first alternative in \eqref{degree:upper} and $\{R_3,R_1\}$ for the second. At
+least one of these pairs is not in $M$. We fix such an alternative and suppress the
+pair at $3$. The starts $U,R_0,L_0,L_1,L_2,L_3$ remain, with the pairs in the last
+column. Suppose that no row closes the current matching. The first two rows give
+different matchings with the common pair $UR_0$, so $UR_0$ is a pair of the current
+matching by \cref{finite:six}(ii). By \cref{finite:six}(i) the current matching has a
+pair in common with each of the last two rows. The pairs $UL_2,R_0L_3$ and
+$UL_1,R_0L_2$ are excluded, because $U$ and $R_0$ are paired with each other. So
+$L_0L_1$ and $L_0L_3$ both belong to the current matching, which is impossible.
+Hence some row closes it, and by \cref{finite:suppress}(i) the corresponding family
+closes $M$.
+
+\case{Complete graph and two diamonds, (v)--(vii)}
+We choose one of the alternatives \eqref{degree:upper} and independently a row of the
+part of \cref{degree:tab-link} that belongs to the graph.
+
+\tabletitle{degree:tab-link}{Words for \cref{degree:local}(v)--(vii). The last column
+gives the pairs of $L_0,R_0,L_1,L_2,L_3$ and the artificial port $j$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Graph&$R_0$&$L_1$&$L_2$&$L_3$&Pairs\\
+\midrule
+$K_4$&\txt{031}&\txt{1302}&\txt{210}&\txt{3201}&$L_0L_2,\ R_0L_3,\ L_1j$\\
+&\txt{031}&\txt{1320}&\txt{201}&\txt{3012}&$L_0L_1,\ R_0L_2,\ L_3j$\\
+&\txt{0312}&\txt{1320}&\txt{201}&\txt{301}&$L_0L_1,\ L_2L_3,\ R_0j$\\
+&\txt{0321}&\txt{1302}&\txt{201}&\txt{310}&$L_0L_3,\ R_0L_2,\ L_1j$\\
+\addlinespace[2pt]
+Without $13$&\txt{0321}&\txt{102}&\txt{20}&\txt{301}&$L_0L_2,\ R_0L_3,\ L_1j$\\
+&\txt{01}&\txt{1230}&\txt{201}&\txt{302}&$L_0L_1,\ R_0L_2,\ L_3j$\\
+&\txt{02}&\txt{1230}&\txt{201}&\txt{301}&$L_0L_1,\ L_2L_3,\ R_0j$\\
+&\txt{0321}&\txt{102}&\txt{201}&\txt{30}&$L_0L_3,\ R_0L_2,\ L_1j$\\
+\addlinespace[2pt]
+Without $01$&\txt{031}&\txt{1302}&\txt{20}&\txt{321}&$L_0L_2,\ R_0L_3,\ L_1j$\\
+&\txt{031}&\txt{1320}&\txt{21}&\txt{302}&$L_0L_1,\ R_0L_2,\ L_3j$\\
+&\txt{031}&\txt{1320}&\txt{2}&\txt{3021}&$L_0L_1,\ R_0L_3,\ L_2j$\\
+&\txt{031}&\txt{1302}&\txt{21}&\txt{320}&$L_0L_3,\ R_0L_2,\ L_1j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The words of each row use each of the edges $12$ and $23$ once and every other edge of
+the graph twice, and the words in \eqref{degree:upper} use $12+23$. So every edge is
+used twice. The starts $L_0,R_0,L_1,L_2,L_3$ have the targets $0,0,1,1,2$ in some
+order, and the start with target $2$ is the one paired with $j$ in the last column.
+The starts $R_1,R_2,R_3$ have the targets $2,3,3$ in some order. So every vertex is
+the target of exactly two starts.
+
+At the vertex $2$ the start with target $2$ in the first group is paired with the one
+in the second group. We describe this pair by an artificial link. Let $j$ and $j'$ be
+artificial ports, let
+\[
+  S_1=\{L_0,R_0,L_1,L_2,L_3,j\},\qquad S_2=\{R_1,R_2,R_3,j'\},
+\]
+and pair $j$ and $j'$ with the starts of $S_1$ and of $S_2$, respectively, whose
+target is $2$. On $S_1$ this gives the matchings in the last column of the table. In
+each part the first and the fourth row give different matchings with the common pair
+$L_1j$, and the second and the third row give different matchings with the common pair
+$L_0L_1$. These two pairs have exactly the start $L_1$ in common, so the four matchings
+form a flexible set by \cref{finite:six}(iii). On $S_2$ the alternatives
+\eqref{degree:upper} give the matchings $\{R_1j',R_2R_3\}$ and $\{R_2j',R_1R_3\}$. They
+are different, and two different matchings of four ports form a flexible set. For a
+perfect matching $M$ of the eight starts, the matching $M\cup\{\{j,j'\}\}$ joins $S_1$
+to $S_2$. By \cref{lem:choices} there are a row and an alternative whose matchings
+close it together, and by \cref{lem:link} the terminal matching of the corresponding
+family closes $M$.
+
+\case{Square with non-adjacent first vertices, (viii)}
+We set $R_2=\txt{2}$, and we take the other words from a row of
+\cref{degree:tab-square}.
+
+\tabletitle{degree:tab-square}{Words for \cref{degree:local}(viii). The last column gives
+the pairs of the starts other than $L_0$ and $L_2$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$R_0$&$L_1$&$R_1$&$L_2$&$L_3$&Pairs\\
+\midrule
+\txt{0312}&\txt{1}&\txt{13}&\txt{20}&\txt{3021}&$R_0R_2,\ L_1L_3,\ R_1R_3$\\
+\txt{0312}&\txt{13}&\txt{1}&\txt{20}&\txt{3021}&$R_0R_2,\ R_1L_3,\ L_1R_3$\\
+\txt{031}&\txt{12}&\txt{13}&\txt{20}&\txt{3021}&$R_0L_3,\ L_1R_2,\ R_1R_3$\\
+\txt{031}&\txt{13}&\txt{12}&\txt{20}&\txt{3021}&$R_0L_3,\ R_1R_2,\ L_1R_3$\\
+\addlinespace[2pt]
+\txt{0213}&\txt{1302}&\txt{1}&\txt{21}&\txt{30}&$R_1L_3,\ R_0R_3,\ L_1R_2$\\
+\txt{0213}&\txt{130}&\txt{1}&\txt{21}&\txt{302}&$L_1R_1,\ R_0R_3,\ R_2L_3$\\
+\txt{031}&\txt{1203}&\txt{1}&\txt{2}&\txt{3120}&$R_2L_3,\ R_0R_1,\ L_1R_3$\\
+\txt{031}&\txt{120}&\txt{13}&\txt{2}&\txt{3021}&$L_1R_2,\ R_0L_3,\ R_1R_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses every edge of the square twice, and together with $L_0,R_2,R_3$ every
+vertex is the target of exactly two starts. Let $M$ be a perfect matching of the eight
+starts.
+
+Suppose first that $\{L_0,L_2\}\notin M$. We use the first four rows, in which
+$\{L_0,L_2\}$ is the pair at $0$, and suppress this pair. The other six starts have the
+pairs in the last column. The first and the third row give different matchings with the
+common pair $R_1R_3$, and the second and the fourth row give different matchings with
+the common pair $L_1R_3$. These pairs have exactly $R_3$ in common. By
+\cref{finite:six}(iii) one of the four rows closes the current matching.
+
+Suppose now that $\{L_0,L_2\}\in M$. We use the last four rows. There $L_0$ has the
+target $0$, and $L_2$ has the target $1$ in the fifth and the sixth row and $2$ in the
+last two rows. We identify these two targets, so that the other start with target $0$
+is paired with the other start with the target of $L_2$. This is the first pair in the
+last column, and the other two pairs are the pairs at the remaining two vertices.
+Suppose that none of the four rows closes the current matching. The fifth and the sixth
+row have the common pair $R_0R_3$, the sixth and the seventh have the common pair
+$R_2L_3$, and the fifth and the eighth have the common pair $L_1R_2$, and in each case
+the two matchings are different. By \cref{finite:six}(ii) all three pairs belong to the
+current matching. This is impossible, because $R_2L_3$ and $L_1R_2$ have the start
+$R_2$ in common.
+
+In both cases \cref{finite:suppress} shows that the corresponding family closes $M$.
+\end{proof}
+
+\subhead{Two vertices of degree three in a diamond}
+
+It remains to consider the case in which $Q$ is a diamond with the high vertices $z$
+and $t$. Then $H$ consists of the edge $zt$ and three pairwise non-adjacent vertices,
+each of which is adjacent to $z$ and $t$; one of these three vertices is $y$. If $x$ is
+adjacent to neither $z$ nor $t$, then $G$ is the graph of the next lemma, where
+$z=2$ and $t=4$.
+
+\begin{lemma}\label{degree:bipartite}
+Let $G$ be the graph on $\{0,\ldots,5\}$ with the edges
+\[
+  01,\ 03,\ 12,\ 14,\ 23,\ 24,\ 25,\ 34,\ 45
+\]
+and possibly the further edge $05$. The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $05$ is absent. We set $L_0=\txt{0}$ and $R_5=\txt{5}$ and make the
+following three choices.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Starts&First choice&Second choice&Targets&Edges used\\
+\midrule
+$(L_1,L_2)$&$(\txt{10},\txt{21})$&$(\txt{1},\txt{210})$&$0,1$&$01+12$\\
+$(L_3,L_4)$&$(\txt{301},\txt{412})$&$(\txt{3012},\txt{41})$&$1,2$&$01+03+12+14$\\
+$(R_3,R_4)$&$(\txt{345},\txt{4})$&$(\txt{34},\txt{45})$&$4,5$&$34+45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the starts $R_0,R_1,R_2,L_5$ we take a row of the following table.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+$R_0$&$R_1$&$R_2$&$L_5$&Pairs\\
+\midrule
+\txt{032}&\txt{1423}&\txt{2543}&\txt{524}&$R_0i,\ R_1R_2,\ L_5j$\\
+\txt{032}&\txt{1423}&\txt{254}&\txt{5243}&$R_0i,\ R_1L_5,\ R_2j$\\
+\txt{0324}&\txt{142}&\txt{2543}&\txt{523}&$R_0j,\ R_1i,\ R_2L_5$\\
+\txt{0324}&\txt{1423}&\txt{2543}&\txt{52}&$R_0j,\ L_5i,\ R_1R_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four choices are independent; the ports $i$ and $j$ are explained below. All words
+are paths of $G$ that satisfy the sign conditions of their starts. Each row of the last
+table uses $03+14+34+45+2(23+24+25)$. Together with the edges used in the first table
+every edge is used twice. The starts $L_0,\ldots,L_4$ have the targets $0,0,1,1,2$ in
+some order, the starts $R_3,R_4,R_5$ have the targets $4,5,5$ in some order, and
+$R_0,R_1,R_2,L_5$ have the targets $2,3,3,4$ in some order. So every vertex is the
+target of exactly two starts.
+
+At each of the vertices $2$ and $4$ exactly one of the two starts belongs to
+$R_0,R_1,R_2,L_5$. We introduce artificial ports $i,i'$ for the vertex $2$ and $j,j'$
+for the vertex $4$, and we consider the three groups
+\[
+  S_1=\{L_0,L_1,L_2,L_3,L_4,i'\},\quad
+  S_2=\{R_3,R_4,R_5,j'\},\quad
+  S_3=\{R_0,R_1,R_2,L_5,i,j\}.
+\]
+In each group the artificial port at $2$ or $4$ is paired with the start of the group
+whose target is this vertex. By two applications of \cref{lem:link} the terminal
+matching of a system closes a perfect matching $M$ of $\signset(G)$ if and only if the
+union of the three matchings of the groups closes
+\[
+  M\cup\{\{i,i'\},\{j,j'\}\}.
+\]
+This matching joins $S_1$ to $S_3$ and $S_2$ to $S_3$. By \cref{lem:choices} it suffices
+that the set of matchings on each group is flexible.
+
+On $S_1$ the pairs belong to the vertices $0,1,2$. The two choices of $(L_1,L_2)$
+exchange $0$ and $1$, and the two choices of $(L_3,L_4)$ exchange $1$ and $2$. So
+\cref{lem:exchange} applies. On $S_2$ the two choices of $(R_3,R_4)$ give the two
+different matchings $\{R_4j',R_3R_5\}$ and $\{R_3j',R_4R_5\}$ of four ports. On $S_3$
+the matchings are those in the last column of the table. The first two rows give
+different matchings with the common pair $R_0i$, and the last two rows give different
+matchings with the common pair $R_0j$. These pairs have exactly $R_0$ in common, and
+\cref{finite:six}(iii) shows that the four matchings form a flexible set. This settles
+the case without $05$.
+
+Suppose now that $05$ is present, and let $\mathfrak S$ be the flexible set of systems
+that we have constructed on $G-05$. For $\Sigma\in\mathfrak S$ we replace the arms at
+$R_0$ and $L_5$ by
+\[
+  05\,\Sigma_{5^-}\qquad\text{and}\qquad 50\,\Sigma_{0^+},
+\]
+respectively, and keep all other arms. By the last table $\Sigma_{5^-}$ does not
+contain $0$ and $\Sigma_{0^+}$ does not contain $5$. So the new words are paths, and
+they satisfy the sign conditions, because $0$ is the smallest and $5$ is the greatest
+vertex. The edge $05$ lies on exactly these two arms, and all other edges are used as
+in $\Sigma$. The targets of $R_0$ and $L_5$ have been interchanged, and all other
+targets are the same. So we obtain systems on $G$, and their terminal matchings arise
+from those of $\mathfrak S$ by the transposition of $R_0$ and $L_5$. They form a
+flexible set.
+\end{proof}
+
+We also need a direct construction when $x$ is adjacent to all vertices of $H$
+except $z$. In this case $G$ is the graph of the following lemma, again with
+$z=2$ and $t=4$.
+
+\begin{lemma}\label{degree:full}
+Let $G$ be the graph on $\{0,\ldots,5\}$ with the edges
+\[
+  01,\ 03,\ 04,\ 05,\ 12,\ 14,\ 23,\ 24,\ 25,\ 34,\ 45 .
+\]
+The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $\signset(G)$. In all systems below $L_0=\txt{0}$ and
+$R_5=\txt{5}$, and we choose
+\begin{equation}\label{degree:top}
+  (R_3,R_4)=(\txt{345},\txt{4})\quad\text{or}\quad(\txt{34},\txt{45}).
+\end{equation}
+The arms at $L_1,\ldots,L_4$ and one of the three parts $\st{N},\st{S},\st{T}$ of
+\cref{degree:tab-full} are determined by $M$ in the following way.
+\begin{itemize}
+\item Suppose that $\{L_0,L_2\}\notin M$. We set $L_1=\txt{1}$ and $L_2=\txt{210}$ and
+suppress the pair $\{L_0,L_2\}$ at $0$.
+\begin{itemize}
+\item If $\{L_1,L_3\}$ is not a pair of the current matching, we set
+$L_3=\txt{301}$ and $L_4=\txt{4032}$, suppress the pair $\{L_1,L_3\}$ at $1$ and use
+part $\st{N}$.
+\item If $\{L_1,L_3\}$ is a pair of the current matching, we set $L_3=\txt{3012}$ and
+use part $\st{S}$, where $L_4=\txt{403}$ in the first two rows and $L_4=\txt{4032}$ in
+the last two rows. The targets of $L_1$ and $L_3$ are $1$ and $2$, and we identify
+these two vertices.
+\end{itemize}
+In both cases we put $K=L_4$.
+\item Suppose that $\{L_0,L_2\}\in M$. We set $L_1=\txt{10}$, $L_2=\txt{2}$ and
+$L_3=\txt{301}$ and suppress the pair $\{L_0,L_1\}$ at $0$, which is not in $M$.
+\begin{itemize}
+\item If $\{L_3,L_4\}$ is not a pair of the current matching, we set
+$L_4=\txt{40321}$, suppress the pair $\{L_3,L_4\}$ at $1$ and use part $\st{N}$.
+\item If $\{L_3,L_4\}$ is a pair of the current matching, we set $L_4=\txt{4032}$ and
+use part $\st{T}$. The targets of $L_3$ and $L_4$ are $1$ and $2$, and we identify these
+two vertices.
+\end{itemize}
+In both cases we put $K=L_2$.
+\end{itemize}
+After these steps $K$ is the only one of the starts $L_0,\ldots,L_4$ that remains. The
+pair at $5$ is $\{R_3,R_5\}$ for the first choice in \eqref{degree:top} and
+$\{R_4,R_5\}$ for the second. At least one of these pairs does not belong to the
+current matching. We fix such a choice, suppress the pair at $5$ and write $V$ for the
+other start among $R_3,R_4$, whose target is $4$. The six starts
+$K,V,R_0,R_1,R_2,L_5$ remain.
+
+\tabletitle{degree:tab-full}{Words for \cref{degree:full}. The last column gives the
+pairs of the six remaining starts.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+Part&$R_0$&$R_1$&$R_2$&$L_5$&Pairs\\
+\midrule
+$\st{N}$&\txt{052143}&\txt{1452}&\txt{24}&\txt{50423}&$KR_1,\ VR_2,\ R_0L_5$\\
+&\txt{052143}&\txt{14523}&\txt{24}&\txt{5042}&$KL_5,\ VR_2,\ R_0R_1$\\
+&\txt{05214}&\txt{1452}&\txt{243}&\txt{50423}&$KR_1,\ VR_0,\ R_2L_5$\\
+&\txt{05214}&\txt{14523}&\txt{243}&\txt{5042}&$KL_5,\ VR_0,\ R_1R_2$\\
+\addlinespace[2pt]
+$\st{S}$&\txt{052341}&\txt{1452}&\txt{24}&\txt{50423}&$KL_5,\ VR_2,\ R_0R_1$\\
+&\txt{052341}&\txt{14523}&\txt{24}&\txt{5042}&$KR_1,\ VR_2,\ R_0L_5$\\
+&\txt{05241}&\txt{14}&\txt{2543}&\txt{50423}&$KR_0,\ VR_1,\ R_2L_5$\\
+&\txt{0524}&\txt{1423}&\txt{2543}&\txt{5041}&$KL_5,\ VR_0,\ R_1R_2$\\
+\addlinespace[2pt]
+$\st{T}$&\txt{05241}&\txt{124}&\txt{2543}&\txt{504123}&$KR_0,\ VR_1,\ R_2L_5$\\
+&\txt{05241}&\txt{1243}&\txt{254}&\txt{504123}&$KR_0,\ VR_2,\ R_1L_5$\\
+&\txt{05214}&\txt{1423}&\txt{2543}&\txt{50421}&$KL_5,\ VR_0,\ R_1R_2$\\
+&\txt{052143}&\txt{1423}&\txt{254}&\txt{50421}&$KL_5,\ VR_2,\ R_0R_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We verify that every choice described above gives a system. All words are paths of $G$
+that satisfy the sign conditions of their starts. The arms $R_3,R_4$ use $34+45$. The
+following table lists the edges used by $L_1,L_2,L_3,L_4$ and by the four words of a row
+of \cref{degree:tab-full}.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Part&$L_1,L_2,L_3,L_4$&$R_0,R_1,R_2,L_5$\\
+\midrule
+$\st{N}$&$2(01+03)+04+12+23$&$2(05+14+24+25)+04+12+23+34+45$\\
+$\st{S}$, rows 1 and 2&$2(01+03+12)+04$&$2(05+14+23+24+25)+04+34+45$\\
+$\st{S}$, rows 3 and 4&$2(01+03+12)+04+23$&$2(05+14+24+25)+04+23+34+45$\\
+$\st{T}$&$2(01+03)+04+23$&$2(05+12+14+24+25)+04+23+34+45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The line for $\st{N}$ holds for both choices of $L_1,L_2,L_3,L_4$ that lead to this part.
+Hence every edge is used twice. The two starts with target $5$ are $R_5$ and one of
+$R_3,R_4$. In part $\st{N}$ the pairs at $0$ and $1$ are the suppressed pairs, $K$ has
+the target $2$, the start $V$ has the target $4$, and the targets of a row are
+$2,3,3,4$ in some order. In part $\st{S}$ the pair at $0$ is $\{L_0,L_2\}$,
+and $L_1,L_3,V$ have the targets $1,2,4$. The target of $K$ is $3$ in the first two
+rows and $2$ in the last two rows, and the targets of the row are $1,2,3,4$ and
+$1,3,3,4$, respectively, in some order. In part $\st{T}$ the pair at $0$ is
+$\{L_0,L_1\}$, the starts $L_3,L_4,K,V$ have the targets $1,2,2,4$, and those of a row are
+$1,3,3,4$ in some order. So in all cases every vertex is the target of exactly two starts.
+
+The pairs of the six remaining starts are those in the last column. In part $\st{N}$
+they are the pairs at $2,4,3$. In parts $\st{S}$ and $\st{T}$ they are the pairs at $4$
+and at $3$ and the pair formed by the remaining start with target $1$ and the remaining
+start with target $2$. We show that one of the four rows of the part closes the current
+matching.
+\begin{itemize}
+\item In part $\st{N}$ the first two rows give different matchings with the common pair
+$VR_2$, and the last two rows give different matchings with the common pair $VR_0$.
+These pairs have exactly $V$ in common, and \cref{finite:six}(iii) applies.
+\item In part $\st{T}$ the first two rows give different matchings with the common pair
+$KR_0$, and the last two rows give different matchings with the common pair $KL_5$.
+These pairs have exactly $K$ in common, and \cref{finite:six}(iii) applies.
+\item In part $\st{S}$ suppose that no row closes the current matching. The first two
+rows give different matchings with the common pair $VR_2$, which therefore belongs to
+the current matching by \cref{finite:six}(ii). By \cref{finite:six}(i) the current
+matching also has a pair in common with each of the last two rows. The pairs
+$VR_1,R_2L_5$ and $VR_0,R_1R_2$ are excluded, because $V$ and $R_2$ are paired with
+each other. So $KR_0$ and $KL_5$ both belong to the current matching, which is
+impossible.
+\end{itemize}
+By \cref{finite:suppress} the system that corresponds to this row closes $M$.
+\end{proof}
+
+\subhead{Completion of the reduction}
+
+We now combine the lemmas. The names \emph{high} and \emph{low} for the vertices of
+degree three and two of a diamond are those of \cref{s:tinycore}.
+
+\begin{proof}[Proof of \cref{degree:main}]
+The graph $Q=H-y$ has four vertices and is connected, because $H$ is $2$-connected.
+Every vertex of $H$ has degree at least two in $H$, so every leaf of $Q$ is adjacent to
+$y$ and hence is one of $z,t$. Moreover $xyz$ is an induced path of $G$, since
+$y\in X$, $y$ is adjacent to $z$ and $z\notin X$. The connected graphs on four vertices
+are the path, the star, the paw, the square, the diamond and $K_4$. The star has three
+leaves, so $Q$ is not a star.
+
+\case{Path}
+The two leaves of $Q$ are $z$ and $t$. Let $Q$ be the path $zuvt$, and take the order
+$x<y<z<u<v<t$. The orders $x<y<z$ of the path $xyz$ and $z<u<v<t$ of the path $Q$ are
+flexible by \cref{lem:trees}(i). By \cref{lem:greatest}, with $D$ the path $xyz$, with
+$h=z$ and $R=\{u,v,t\}$, the order of $G$ is flexible.
+
+\case{All other graphs in which $z,t$ are not the two high vertices of a diamond}
+We give an order $z<t<u<v$ of $Q$ in which $Q$, with $z,t,u,v$ renamed as $0,1,2,3$, is
+one of the graphs of \cref{degree:local}.
+\begin{itemize}
+\item \emph{$Q$ is a paw.} The leaf $w$ of $Q$ is $z$ or $t$. Let $r$ be the neighbour
+of $w$ in $Q$. If the other vertex of $\{z,t\}$ were $r$, then $r$ would separate
+$\{w,y\}$ from the other two vertices of $Q$ in $H$, which is impossible. So the
+other vertex of $\{z,t\}$ is a vertex of degree two in $Q$. We put $u=r$, and $v$ is the
+fourth vertex. If $z=w$, the missing edges are $zt=01$ and $zv=03$, and $Q$ is the
+graph in (i). If $t=w$, the missing edges are $zt=01$ and $tv=13$, and $Q$ is the
+graph in (ii).
+\item \emph{$Q$ is a square.} If $z$ and $t$ are adjacent, let $u$ be the other
+neighbour of $t$ and $v$ the other neighbour of $z$. This is the graph in (iv). If they
+are not adjacent, let $u,v$ be the other two vertices in any order. This is the graph in
+(viii).
+\item \emph{$Q$ is a diamond.} If $z$ is low and $t$ is high, let $v$ be the other low
+vertex. The missing edge is $zv=03$, as in (iii). If $z$ is high and $t$ is low, let $v$
+be the other low vertex. The missing edge is $tv=13$, as in (vi). If $z$ and $t$ are
+low, let $u,v$ be the two high vertices in any order. The missing edge is $zt=01$, as in
+(vii).
+\item \emph{$Q$ is complete.} Let $u,v$ be the other two vertices in any order. This is
+the graph in (v).
+\end{itemize}
+By \cref{degree:local} there is a flexible set of systems with a free start on $Q$. The
+vertex $t$ is the only neighbour of $y$ in $\{t,u,v\}$, and $z$ has a neighbour in $Q$
+because $Q$ is connected. By \cref{degree:free}(ii) the
+order $x<y<z<t<u<v$ of $G$ is flexible.
+
+\case{$Q$ is a diamond with the high vertices $z,t$}
+Let $I=\{y,u,v\}$, where $u$ and $v$ are the low vertices of $Q$. The vertices of $I$
+are pairwise non-adjacent and are adjacent to both $z$ and $t$. Recall that
+$z\notin X$ and $y\in X$.
+
+Suppose first that $t\in X$ and that some $w\in I$ is not in $X$. Let $w_1,w_2$ be the
+other two vertices of $I$. Then $xtw$ is an induced path. The graph $H-t$ is a star with
+the centre $z$ and the leaves $w,w_1,w_2$, and by \cref{lem:trees}(ii) it has a flexible
+order with smallest vertex $w$. Placing $x<t$ before this order gives a flexible order
+of $G$ by \cref{lem:greatest}, applied with $D$ the path $xtw$, with $h=w$ and with $R$
+the set of the other three vertices.
+
+Suppose next that $t\in X$ and $I\subseteq X$. Then $X=V(H)\setminus\{z\}$. With
+$x=0$, $z=2$, $t=4$ and the vertices of $I$ as $1,3,5$, the graph $G$ is the graph of
+\cref{degree:full}, whose natural order is flexible.
+
+Suppose finally that $t\notin X$. Then $X\subseteq I$ and $|X|\ge2$. We take $x=0$,
+$z=2$, $t=4$ and the vertices of $I$ as $1,3,5$, such that $1,3\in X$. The graph $G$ is
+the graph of \cref{degree:bipartite}, where the edge $05$ is present exactly when
+$X=I$. Its natural order is flexible.
+\end{proof}
+
+\cref{degree:tab-pairs} lists the pairs $(G,x)$ of \cref{degree:main} up to
+isomorphism. A $2$-connected graph $H$ on five vertices that has a vertex of degree two
+is one of the following seven graphs, as we show below the list.
+\begin{itemize}
+\item The cycle $C_5=h_1h_2h_3h_4h_5h_1$.
+\item The house, which consists of a triangle $wuv$ and a square $uvba$ with the common
+edge $uv$.
+\item The graph $K_{2,3}$ with the classes $\{p,q\}$ and $\{1,2,3\}$.
+\item The graph $K_{2,3}+12$, obtained from it by adding the edge $12$, and the graph
+$K_{1,1,3}$, obtained from $K_{2,3}$ by adding the edge $pq$.
+\item The gem, which consists of a path $abcd$ and a vertex $u$ adjacent to all of
+$a,b,c,d$.
+\item The graph $K_5-P_3$, obtained from $K_5$ by deleting two edges $yr$ and $ys$; we
+write $p,q$ for the two neighbours of $y$ in it.
+\end{itemize}
+Indeed, every vertex of $H$ has degree at least two and some vertex has degree exactly
+two, so the maximum degree of the complement of $H$ is two. Hence the complement is,
+up to isolated vertices, one of $C_5$, $P_5$, $C_3+K_2$, $C_3$, $P_4$, $P_3+K_2$,
+$P_3$ and $C_4$, where $P_k$ is the path with $k$ vertices. The first seven belong, in
+this order, to $C_5$, the house, $K_{2,3}$, $K_{1,1,3}$, the gem, $K_{2,3}+12$ and
+$K_5-P_3$. The complement of $C_4$ together with an isolated vertex consists of two
+triangles with a common vertex, which is not $2$-connected.
+
+In each line of the table the first vertex of the triple in the column $(y,z,t)$ belongs
+to $X$ and the second does not. The table contains each set $X$ that satisfies the
+hypothesis of \cref{degree:main} exactly once up to automorphisms of $H$. Every set $X$
+with at least two elements gives a $2$-connected graph $G$, since $H$ is $2$-connected.
+
+\tabletitle{degree:tab-pairs}{The $47$ pairs $(G,x)$ of \cref{degree:main}. Sets are
+written without braces and commas.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$H$&$(y,z,t)$&$Q$&Sets $X$&Order given by\\
+\midrule
+$C_5$&$(h_1,h_5,h_2)$&Path&$h_1h_2,\ h_1h_3,\ h_1h_2h_3,\ h_1h_2h_4,\ h_1h_2h_3h_4$&
+  \cref{lem:greatest}\\
+House&$(a,b,u)$&Paw&$au,\ av,\ aw,\ auv,\ auw,\ avw,\ auvw$&\cref{degree:local}(i)\\
+House&$(a,u,b)$&Paw&$ab,\ abv,\ abw,\ abvw$&\cref{degree:local}(ii)\\
+House&$(w,u,v)$&Square&$vw$&\cref{degree:local}(iv)\\
+$K_{2,3}$&$(1,p,q)$&Square&$q1,\ q12,\ q123,\ 12,\ 123$&\cref{degree:local}(viii)\\
+$K_{2,3}+12$&$(3,p,q)$&Diamond&$q3,\ 13,\ q13,\ 123,\ q123$&\cref{degree:local}(vii)\\
+Gem&$(a,b,u)$&Diamond&$ac,\ ad,\ au,\ acd,\ acu,\ adu,\ acdu$&\cref{degree:local}(iii)\\
+Gem&$(a,u,b)$&Diamond&$ab,\ abc,\ abcd$&\cref{degree:local}(vi)\\
+$K_5-P_3$&$(y,p,q)$&$K_4$&$yq,\ yr,\ yqr,\ yrs,\ yqrs$&\cref{degree:local}(v)\\
+$K_{1,1,3}$&$(1,p,q)$&Diamond&$q1,\ q12$&\cref{lem:greatest}\\
+$K_{1,1,3}$&$(1,p,q)$&Diamond&$q123$&\cref{degree:full}\\
+$K_{1,1,3}$&$(1,p,q)$&Diamond&$12,\ 123$&\cref{degree:bipartite}\\
+\bottomrule
+\end{tabular}
+\end{center}

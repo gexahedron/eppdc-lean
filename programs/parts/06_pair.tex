@@ -1,0 +1,681 @@
+\section{Adding an adjacent pair}\label{s:pair}
+
+In this section we place new vertices after all vertices of a flexibly ordered
+graph $D$. The new vertices are two adjacent vertices in \cref{lem:pair} and a
+clique on four vertices in \cref{lem:kfour}. In both constructions the arms of a
+system on $D$ are reused. The edges outside $D$ are covered by short arms, and
+some of these arms are continued by old arms of $D$. We first isolate the part of
+the construction that is common to both lemmas.
+
+\subsection{Schemes}\label{pair:s-schemes}
+
+Throughout the section $G$ is an ordered graph whose vertex set is the disjoint
+union of two nonempty sets $V(D)$ and $R$, where $D$ is the subgraph induced by
+$V(D)$ and every vertex of $R$ is greater than every vertex of $D$. The vertices
+of $D$ are called \emph{old} and those of $R$ \emph{new}. An edge of $G$ is
+\emph{new} if it is not an edge of $D$. A \emph{contact} is an old vertex with a
+neighbour in $R$. For every contact $c$ the old arm at $c^+$ will be handed over
+to another start, and the start $c^+$ of $G$ will receive a new word. The following
+definition describes the arms that cover the new edges.
+
+\begin{definition}[Schemes]\label{pair:scheme}
+Let $T$ be the set that consists of the starts $c^+$ for all contacts $c$ and of
+the starts $r^-,r^+$ for all $r\in R$. A \emph{scheme} on $G$ is a family
+$\mathcal W=(W_s)_{s\in T}$ with the following properties.
+\begin{enumerate}
+\item The word $W_s$ is an arm of $G$ at $s$, and all its edges are new.
+\item Every new edge lies on exactly two of the words $W_s$.
+\item For every contact $c$ exactly one of the words $W_s$ ends at $c$, and all
+other old vertices on this word are smaller than $c$.
+\item Every new vertex is the terminal vertex of exactly two of the words $W_s$.
+\end{enumerate}
+If $W_s$ ends at the contact $c$, we say that $s$ \emph{feeds} $c^+$ and that
+$W_s$ is the \emph{word feeding} $c^+$. The set of the $2|R|$ starts whose words
+end in $R$ is denoted by $S(\mathcal W)$, and $B(\mathcal W)$ is the perfect
+matching of $S(\mathcal W)$ in which two starts are paired if their words end at
+the same new vertex.
+\end{definition}
+
+Several later sections use orders of $D$ that are not flexible, but become so
+when some arms at contacts are allowed to violate the sign condition. A
+\emph{relaxed system} on $D$ is a family $\Sigma=(\Sigma_s)_{s\in\signset(D)}$ of
+paths of $D$ that satisfies conditions (i) and (ii) of \cref{def:system}, in which
+$\Sigma_s$ is an arm at $s$ for every start $s$ other than the starts $c^+$ of
+contacts $c$, and $\Sigma_{c^+}$ is an arbitrary path of $D$ with first vertex $c$
+for every contact $c$. Its terminal matching $A(\Sigma)$ is defined as for systems,
+and so is the flexibility of a set of relaxed systems. Every system is a relaxed
+system. A scheme $\mathcal W$ \emph{accepts} a path $Q$ of $D$ at $c^+$ if $Q$ has
+first vertex $c$ and $W_sQ$ is a path of $G$ and an arm at $s$, where $s$ is the
+start that feeds $c^+$. It \emph{accepts} a relaxed system $\Sigma$ if it accepts
+$\Sigma_{c^+}$ at $c^+$ for every contact $c$.
+
+For a scheme $\mathcal W$ that accepts the relaxed system $\Sigma$ we define the
+family $\mathcal W*\Sigma=(\Sigma'_s)_{s\in\signset(G)}$ by
+\[
+ \Sigma'_s=
+ \begin{cases}
+  \Sigma_s & \text{if } s\in\signset(D) \text{ and } s\ne c^+
+             \text{ for all contacts } c,\\
+  W_s\,\Sigma_{c^+} & \text{if } s\in T \text{ feeds } c^+,\\
+  W_s & \text{if } s\in S(\mathcal W).
+ \end{cases}
+\]
+The next lemma shows that this is a system on $G$, and it reduces the closing of
+an exterior matching of $\signset(G)$ to the ports of $S(\mathcal W)$.
+
+\begin{lemma}[Combining a scheme with systems on $D$]\label{pair:combine}
+Let $\mathcal W$ be a scheme on $G$ and let $M$ be a perfect matching of
+$\signset(G)$.
+\begin{enumerate}
+\item The scheme $\mathcal W$ accepts every system on $D$. If it accepts the
+relaxed system $\Sigma$, then $\mathcal W*\Sigma$ is a system on $G$.
+\item Let $|R|=2$, let $\mathfrak S$ be a flexible set of relaxed systems on $D$
+that $\mathcal W$ accepts, and suppose that some pair of $M$ has exactly one port
+in $S(\mathcal W)$ and that no pair of $M$ belongs to $B(\mathcal W)$. Then
+$A(\mathcal W*\Sigma)$ closes $M$ for some $\Sigma\in\mathfrak S$.
+\item Let $\mathcal W_1,\ldots,\mathcal W_q$ be schemes on $G$ such that every
+contact start $c^+$ is fed by the same start in all of them. Then they have a
+common set $S=S(\mathcal W_t)$. Suppose that
+$\{B(\mathcal W_1),\ldots,B(\mathcal W_q)\}$ is flexible, that $\mathfrak S$ is a
+flexible set of relaxed systems on $D$ accepted by all these schemes, and that
+some pair of $M$ has exactly one port in $S$. Then $A(\mathcal W_t*\Sigma)$ closes
+$M$ for some $t$ and some $\Sigma\in\mathfrak S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\Sigma$ be a system on $D$, let $c$ be a contact and let $s$ be the start
+that feeds $c^+$. All vertices of $\Sigma_{c^+}$ other than $c$ are old and greater
+than $c$, whereas the old vertices of $W_s$ other than $c$ are smaller than $c$.
+Hence $W_s\Sigma_{c^+}$ is a path. It is an arm at $s$ for the following reasons. If
+$s=r^-$ with $r\in R$, then all old vertices are smaller than $r$. The case
+$s=r^+$ with $r\in R$ does not occur, since an arm at $r^+$ has only new vertices.
+If $s=d^+$ for a contact $d$, then $d\le c$, because $W_s$ is an arm at $d^+$ that
+ends at $c$, and all vertices of $\Sigma_{c^+}$ other than $c$ are greater than
+$c$. Thus $\mathcal W$ accepts $\Sigma$.
+
+Now let $\Sigma$ be a relaxed system accepted by $\mathcal W$. Every
+$\Sigma'_s$ is an arm at $s$, by the definition of a relaxed system, by the
+definition of acceptance and by property (i) of a scheme, respectively. By
+property (iii) of a scheme each path $\Sigma_{c^+}$ is used for exactly one start.
+Hence every edge of $D$ lies on as many arms $\Sigma'_s$ as paths $\Sigma_s$, that
+is, on two, and every new edge lies on two arms by property (ii) of a scheme. An
+arm $W_s\Sigma_{c^+}$ ends where $\Sigma_{c^+}$ ends. Hence every old vertex is the
+terminal vertex of exactly two arms, and every new vertex is so by property (iv).
+
+For the other two parts let $\varphi\colon\signset(D)\to\signset(G)\setminus
+S(\mathcal W)$ be the map with $\varphi(c^+)=s$ if $s$ feeds $c^+$, and
+$\varphi(s)=s$ for all starts $s$ of $D$ other than those of the form $c^+$ with a
+contact $c$. It is a bijection by property (iii) of a scheme. The arm of
+$\varphi(s)$ in $\mathcal W*\Sigma$ ends at the terminal vertex of $\Sigma_s$, so
+\begin{equation}\label{pair:eq-terminal}
+  A(\mathcal W*\Sigma)=\varphi(A(\Sigma))\cup B(\mathcal W).
+\end{equation}
+
+(ii) Put $S=S(\mathcal W)$, so that $|S|=4$, and consider the multigraph
+$(\signset(G),M\sqcup B(\mathcal W))$. A cycle of it lies in $S$ and alternates
+between $M$ and $B(\mathcal W)$. If it has length two, then its pair belongs to $M$
+and to $B(\mathcal W)$. If it has length four, then it contains all ports of $S$,
+and $M$ pairs them among themselves. Both cases are excluded by the hypotheses, so
+there is no cycle. By \cref{lem:contract} the matching
+$\varphi(A(\Sigma))\cup B(\mathcal W)$ closes $M$ if and only if
+$\varphi(A(\Sigma))$ closes the induced matching $M/B(\mathcal W)$ on
+$\signset(G)\setminus S$. Since $\mathfrak S$ is flexible and $\varphi$ is a
+bijection, some $\Sigma\in\mathfrak S$ has this property.
+
+(iii) The set $S(\mathcal W_t)$ consists of the starts in $T$ that feed no contact
+start, so it does not depend on $t$, and neither does the map $\varphi$. Apply
+\cref{lem:choices} to the two groups $S$ and $\signset(G)\setminus S$ with the
+flexible sets $\{B(\mathcal W_1),\ldots,B(\mathcal W_q)\}$ and
+$\{\varphi(A(\Sigma)):\Sigma\in\mathfrak S\}$. The two groups are joined by a pair
+of $M$. The assertion follows from \eqref{pair:eq-terminal}.
+\end{proof}
+
+We shall use part (ii) mostly for two schemes at a time. Suppose that $|R|=2$ and
+that two schemes $\mathcal W_1,\mathcal W_2$ have the same set $S$, that
+$B(\mathcal W_1)$ and $B(\mathcal W_2)$ have no common pair, and that some pair of
+$M$ has exactly one port in $S$. Since $|S|=4$, at least two ports of $S$ are then
+paired by $M$ with ports outside $S$, so at most one pair of $M$ lies in $S$. This
+pair is missing from $B(\mathcal W_1)$ or from $B(\mathcal W_2)$, and part (ii)
+applies to one of the two schemes. We refer to this argument as the
+\emph{choice between two pairings}. We call a set $S$ of ports \emph{open} if some
+pair of $M$ has exactly one port in $S$, and \emph{closed} otherwise.
+
+\subsection{Statement of the lemma on pairs}
+
+We now fix two new vertices that have all the old neighbours, and we name the
+different kinds of contacts.
+
+\begin{definition}[Common and exclusive contacts]\label{pair:contacts}
+Let $a<b$ be two vertices of $R$ and suppose that no other vertex of $R$ has a
+neighbour in $D$. A contact is \emph{common} if it is adjacent to both $a$ and
+$b$. A contact is \emph{exclusive to} $a$ if it is adjacent to $a$ and not to $b$,
+and \emph{exclusive to} $b$ if it is adjacent to $b$ and not to $a$. The
+\emph{last} contact is the greatest contact in the order of $D$, and the
+\emph{penultimate} contact is the greatest contact other than the last one.
+\end{definition}
+
+The next lemma adds two adjacent vertices to a flexible order.
+
+\begin{lemma}[Upper pair]\label{lem:pair}
+Let $G$ be an ordered graph with at least three vertices whose two greatest
+vertices $a<b$ are adjacent, and suppose that the order of $D=G-\{a,b\}$ is
+flexible. The order of $G$ is flexible in each of the following two situations.
+\begin{enumerate}
+\item There is a contact that is exclusive to $a$, and the last contact is
+exclusive to $a$ or to $b$.
+\item There is a contact that is exclusive to $a$, the last contact is common, and
+the penultimate contact is exclusive to $b$.
+\end{enumerate}
+\end{lemma}
+
+The proof occupies the next two subsections. For every exterior matching it chooses
+one of a few explicit schemes with $R=\{a,b\}$ and applies \cref{pair:combine}.
+
+\subsection{The sweep}\label{pair:s-sweep}
+
+Let $a<b$ be vertices of $R$ as in \cref{pair:contacts}. In this subsection it does
+not matter whether $a$ and $b$ are adjacent and whether $R$ has further vertices. Let
+$c_1<c_2<\cdots<c_m$ be the contacts. We construct the words of a scheme by
+processing the contacts in increasing order. The next definition describes the
+situation after the first $r$ contacts.
+
+\begin{definition}[Partial schemes]\label{pair:partial}
+Let $0\le r\le m$. A \emph{partial scheme of level $r$} is a family of arms $W_s$ of
+$G$ at the $r+2$ starts $s\in\{a^-,b^-,c_1^+,\ldots,c_r^+\}$ with the following
+properties.
+\begin{enumerate}
+\item The edges of the words $W_s$ are new edges that join $c_1,\ldots,c_r$ to
+$\{a,b\}$, each of which lies on exactly two words, and possibly the edge $ab$,
+which lies on at most two words.
+\item For $1\le p\le r$ exactly one of the words ends at $c_p$, and all other old
+vertices on it are smaller than $c_p$.
+\item The two remaining words end in $\{a,b\}$, and their old vertices belong to
+$\{c_1,\ldots,c_r\}$.
+\end{enumerate}
+The two words in (iii) are the \emph{waiting words}, and a waiting word is said to
+be \emph{at} its terminal vertex. A waiting word is \emph{clean} if it contains
+only one of the vertices $a,b$, and it is \emph{full} if it contains both.
+\end{definition}
+
+The trivial words $a$ at $a^-$ and $b$ at $b^-$ form the \emph{initial} partial
+scheme, which has level $0$ and two clean waiting words. We name a waiting word by
+its start. Thus ``the waiting word $s$ at $a$'' is the waiting word $W_s$, and it
+ends at $a$. Since an arm at $a^-$ does not contain $b$, a waiting word at $b$ never
+has the start $a^-$.
+
+We pass from level $r-1$ to level $r$ by one of two steps. Put $c=c_r$ and let
+$\{j,k\}=\{a,b\}$.
+
+\subhead{Exclusive step}
+Let $c$ be exclusive to $j$, and let $U$ be a waiting word at $j$. Replace $U$ by
+$U\cdot jc$, and let the word at $c^+$ be $cj$. The other waiting word is kept.
+
+\subhead{Common step toward $j$}
+Let $c$ be common, let $U$ be a waiting word at $j$, and let the other waiting word
+$V$ be clean, be at $k$ and have a start different from $a^-$. Replace $U$ by
+$U\cdot jc$, replace $V$ by $V\cdot kcj$, and let the word at $c^+$ be $ck$.
+
+The following lemma states that the two steps are correct.
+
+\begin{lemma}[Steps]\label{pair:steps}
+An exclusive step and a common step turn a partial scheme of level $r-1$ into a
+partial scheme of level $r$. After an exclusive step the waiting words are the new
+clean word $cj$ at $j$ and the waiting word that was kept. After a common step
+toward $j$ they are the full word $V\cdot kcj$ at $j$ and the new clean word $ck$
+at $k$.
+\end{lemma}
+
+\begin{proof}
+The old vertices of the waiting words at level $r-1$ are smaller than $c$, by
+property (iii). Hence $U\cdot jc$ is a path, and $c$ is greater than all other old
+vertices on it. The word $V\cdot kcj$ is a path, because in addition $V$ is clean
+and does not contain $j$. The new words are arms. Indeed, if the start is $c_p^+$
+with $p<r$, then the added vertices $c$ and $j$ are greater than $c_p$. If the start
+is $b^-$, then the added vertices are smaller than $b$, since $b$ is already on
+the word. If the start is $a^-$, then the word is $U$, and only the old vertex $c$
+is added. The words $cj$ and $ck$ are arms at $c^+$. In the exclusive step the only
+new edge at $c$ that joins $c$ to $\{a,b\}$ is $cj$, and it lies on the words of $U$
+and of $c^+$. In the common step the edge $cj$ lies on the words of $U$ and of $V$,
+and the edge $ck$ lies on the words of $V$ and of $c^+$. The use of $ab$ does not
+change. Exactly one word ends at $c$, and the two waiting words are as described.
+\end{proof}
+
+It remains to fix the order of steps. The \emph{sweep} starts with the
+initial partial scheme and processes $c_1,c_2,\ldots$ as follows. An exclusive
+contact is processed by an exclusive step. A common contact $c$ is processed by a
+common step toward $a$ if no contact smaller than $c$ is exclusive to $a$. If
+some contact smaller than $c$ is exclusive to $a$, let $c'$ be the smallest exclusive
+contact greater than $c$, and process $c$ by a common step toward the vertex $j$
+to which $c'$ is exclusive. The next lemma shows that all these steps can be
+performed as long as the contact $c'$ exists, and it describes the waiting words.
+
+\begin{lemma}[Sweep]\label{pair:sweep}
+Suppose that some contact is exclusive to $a$. Let $e$ be the smallest such contact
+and let $f\ge e$ be an exclusive contact. The sweep can be performed for all
+contacts up to and including $f$. At each level it has one waiting word at $a$ and
+one at $b$. Moreover, the following holds.
+\begin{enumerate}
+\item After $f$ has been processed, both waiting words are clean, and the start of
+the waiting word at $a$ is a start $c^+$ of an old vertex $c$.
+\item Let $f$ be exclusive to $j$ and let $\{j,k\}=\{a,b\}$. Immediately before
+$f$ is processed, the waiting word at $k$ is clean, and its start is not $a^-$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every contact smaller than $e$ is common or exclusive to $b$. We show by induction
+that, as long as only such contacts have been processed, there is one waiting word at
+$a$ and a clean waiting word at $b$. This holds initially. An exclusive step at $b$
+puts a new clean word at $b$ and keeps the word at $a$. A common step toward $a$ can
+be performed, since the waiting word at $b$ is clean and has a start different from
+$a^-$. It leaves a word at $a$ and puts a new clean word at $b$. This proves (ii)
+for $f=e$ and $j=a$. After the exclusive step at $e$ the waiting word at $a$ is the
+clean word $ea$ with start $e^+$, and the word at $b$ is still clean. This is (i) for $f=e$.
+
+Now let $f>e$, let $f'$ be the greatest exclusive contact smaller than $f$, and
+suppose that (i) holds for $f'$. The contacts between $f'$ and $f$ are common, and
+the sweep processes them by common steps toward $j$. Before the first of them both
+waiting words are clean, and neither of them has the start $a^-$ by (i) for $f'$. A
+common step toward $j$ needs a clean waiting word at $k$ with a start different
+from $a^-$, and it puts a new clean word with an old start at $k$ and a word at
+$j$. Hence all these steps can be performed, and before $f$ is processed the waiting
+word at $k$ is clean and does not have the start $a^-$, which is (ii). The exclusive
+step at $f$ puts the clean word $fj$ at $j$ and keeps the clean word at $k$. If $j=a$,
+then the word at $a$ has the start $f^+$. If $j=b$, then the word at $a$ is a word
+$ca$ that was put there by a common step, or the waiting word at $a$ after $f'$ was
+processed. In both cases its start is $c^+$ for an old vertex $c$. This proves (i).
+\end{proof}
+
+After an exclusive contact $f\ge e$ the waiting words are therefore clean, and the
+waiting word at $b$ may still be the trivial word at $b^-$.
+
+\subsection{Proof of the lemma on pairs}\label{pair:s-proof}
+
+Let now $R=\{a,b\}$ and let $ab$ be an edge, as in \cref{lem:pair}. A partial scheme
+is completed to a scheme by words at the starts $a^+$ and $b^+$ and by
+continuations of the waiting words. The word at $b^+$ is always the trivial word
+$b$, and the word at $a^+$ is $a$ or $ab$. We describe the completions by tables. In
+a column headed by a waiting word the entry is the path that is appended to this
+word; it begins at the vertex at which the word is waiting, and a single letter
+means that the word is left unchanged. In a column headed by a start $c^+$ or
+$a^+$ the entry is the word at this start. The last two columns list the pairs
+of $B(\mathcal W)$ at $a$ and at $b$.
+
+\begin{proof}[Proof of \cref{lem:pair}]
+Let $M$ be an exterior matching of $\signset(G)$, and let $\mathfrak S$ be the
+set of all systems on $D$, which is flexible by hypothesis. By
+\cref{pair:combine}(i) all schemes accept the members of $\mathfrak S$. It
+suffices to find a scheme $\mathcal W$ for which $S(\mathcal W)$ is open and no pair
+of $M$ belongs to $B(\mathcal W)$, because \cref{pair:combine}(ii) then gives a
+system on $G$ whose terminal matching closes $M$.
+
+\case{Situation (i)}
+Let $i$ be the last contact, let $i$ be exclusive to $j$ and let $\{j,k\}=\{a,b\}$.
+Perform the sweep for all contacts smaller than $i$. Let $F$ be the start
+of the waiting word at $j$, and let $C$ be the start of the waiting word at $k$. By
+\cref{pair:sweep}(ii), applied with $f=i$, the word $C$ is clean and
+$C\ne a^-$. If $F=a^-$, then $j=a$, because a waiting word at $b$ never has the
+start $a^-$. We write $e$ for the smallest contact that is exclusive to $a$. The
+following table gives the completions that we use.
+
+\tabletitle{pair:tab-one}{Completions in situation (i). In the rows $\mathrm A_1$ to
+$\mathrm A_4$ the contact $i$ is exclusive to $a$, in the rows $\mathrm B_1$ to
+$\mathrm B_4$ it is exclusive to $b$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Row & $F$ & $C$ & $i^+$ & $a^+$ & Pair at $a$ & Pair at $b$\\
+\midrule
+$\mathrm A_1$ & $ai$ & $ba$ & $iab$ & $a$ & $C\,a^+$ & $i^+b^+$\\
+$\mathrm A_2$ & $ai$ & $ba$ & $ia$ & $ab$ & $C\,i^+$ & $a^+b^+$\\
+$\mathrm A_3$ & $a$ & $bai$ & $iab$ & $a$ & $F\,a^+$ & $i^+b^+$\\
+$\mathrm A_4$ & $a$ & $bai$ & $ia$ & $ab$ & $F\,i^+$ & $a^+b^+$\\
+\addlinespace[2pt]
+$\mathrm B_1$ & $bi$ & $ab$ & $iba$ & $a$ & $i^+a^+$ & $C\,b^+$\\
+$\mathrm B_2$ & $bi$ & $a$ & $iba$ & $ab$ & $C\,i^+$ & $a^+b^+$\\
+$\mathrm B_3$ & $b$ & $abi$ & $iba$ & $a$ & $i^+a^+$ & $F\,b^+$\\
+$\mathrm B_4$ & $ba$ & $abi$ & $ib$ & $a$ & $F\,a^+$ & $i^+b^+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Row $\mathrm B_4$ is used only if the word $F$ is clean. We verify that every row
+gives a scheme. The vertex $i$ is greater than all old vertices of the waiting
+words. New vertices are appended only to the word $C$, which is clean, and in
+row $\mathrm B_4$ to $F$, which is clean there. Hence all words are paths, and
+$i$ is the greatest old vertex of the word that ends at $i$. The vertex $b$ is
+appended only to $C$ and only in the rows $\mathrm B_1$, $\mathrm B_3$ and
+$\mathrm B_4$, where $C\ne a^-$. Thus all words are arms. In every row the edge $ij$
+lies on the word at $i^+$ and on the word that ends at $i$, and the edge $ab$ occurs
+in exactly two entries. The new edges at the other contacts are covered twice by
+the partial scheme. Exactly one word ends at $i$, and the last two columns list the
+words that end at $a$ and at $b$, where $b^+$ has the trivial word. In the rows
+$\mathrm A_1,\mathrm A_2,\mathrm B_1,\mathrm B_2$ the set of the starts whose
+words end in $R$ is
+\[
+  S=\{a^+,b^+,C,i^+\},
+\]
+and in the other rows it is $S'=\{a^+,b^+,F,i^+\}$.
+
+Suppose that $S$ is open. The pairings of the rows $\mathrm A_1$ and $\mathrm A_2$
+have no common pair, and the same is true for $\mathrm B_1$ and
+$\mathrm B_2$. The choice between two pairings completes the proof in this case.
+
+Suppose that $S$ is closed. Since $F\notin S$, the partner of $F$ in $M$ does not
+belong to $S$, and therefore it does not belong to $S'$ either. Hence $S'$ is open.
+If $j=a$, the choice between two pairings applies to $\mathrm A_3$ and
+$\mathrm A_4$. If $j=b$ and the word $F$ is clean, it applies to $\mathrm B_3$ and
+$\mathrm B_4$. Let $j=b$ and let the word $F$ be full. The pair $F\,b^+$ is not in
+$M$, because the partner of $F$ lies outside $S'$. Hence row $\mathrm B_3$ has the
+required properties unless $\{a^+,i^+\}\in M$.
+
+It remains to treat the case that $j=b$, that $F$ is full, that $S$ is closed and that
+$\{a^+,i^+\}\in M$. Then also $\{b^+,C\}\in M$. Let $f'$ be the greatest exclusive
+contact smaller than $i$. It exists and satisfies $f'\ge e$, since $i>e$. The two
+waiting words after $f'$ are clean by \cref{pair:sweep}(i). As $F$ is full, there
+are contacts between $f'$ and $i$, all of them common. Let $d$ be the greatest of
+them. The sweep processes them by common steps toward $b$, so $C=d^+$. We now
+change the direction of these steps. Start from the partial scheme of the sweep
+after $f'$ and process the contacts between $f'$ and $i$ by common steps toward $a$.
+This is possible, because before each of these steps the waiting word at $b$ is
+clean: after $f'$ this is \cref{pair:sweep}(i), and after each step toward $a$ the
+word at $b$ is the new clean word. After the last step the word at $b$ is $db$,
+whose start is $d^+=C$, and there is a full word at $a$. Let $F'$ be the start of
+this full word. It was the start of the waiting word at $b$ before the step at $d$.
+Hence $F'$ is $b^-$ or an old start $c^+$ with $c<d$, and $F'\notin S$. We complete
+this partial scheme as follows.
+\begin{center}\smalltable
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Row & $F'$ & $C$ & $i^+$ & $a^+$ & Pair at $a$ & Pair at $b$\\
+\midrule
+$\mathrm B_5$ & $a$ & $bi$ & $iba$ & $ab$ & $F'\,i^+$ & $a^+b^+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The words are arms, since only the vertex $i$ is appended to a waiting word. The
+edge $bi$ lies on the words at $C$ and $i^+$, and $ab$ lies on the words at $i^+$ and
+$a^+$. Exactly one word ends at $i$, and its other old vertex is $d<i$. So this is a
+scheme with $S(\mathcal W)=\{a^+,b^+,F',i^+\}$. The partner of $b^+$ in $M$ is
+$C$, which does not belong to this set, so the set is open. The partner of $a^+$ in
+$M$ is $i^+$. Hence neither $\{F',i^+\}$ nor $\{a^+,b^+\}$ is a pair of $M$. This
+completes the proof in situation (i).
+
+\case{Situation (ii)}
+Let $i$ be the last contact, which is common, and let $h$ be the penultimate contact,
+which is exclusive to $b$. The smallest contact $e$ that is exclusive to $a$
+satisfies $e<h$. Perform the sweep up to and including $h$. By
+\cref{pair:sweep}(i), applied with $f=h$, the waiting words are clean. Let $P$ be
+the start of the waiting word at $a$; it is a start $c^+$ of an old vertex. The
+waiting word at $b$ is $hb$, with the start $h^+$. In particular $P\ne h^+$. We use the
+following completions.
+
+\tabletitle{pair:tab-two}{Completions in situation (ii).}
+\begin{center}\smalltable
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Row & $P$ & $h^+$ & $i^+$ & $a^+$ & Pair at $a$ & Pair at $b$\\
+\midrule
+$\mathrm C_1$ & $ai$ & $hbia$ & $iba$ & $ab$ & $h^+i^+$ & $a^+b^+$\\
+$\mathrm C_2$ & $abi$ & $hbia$ & $iab$ & $a$ & $h^+a^+$ & $i^+b^+$\\
+$\mathrm C_3$ & $aib$ & $hbai$ & $iba$ & $a$ & $i^+a^+$ & $P\,b^+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We verify that every row gives a scheme. The word $P$ is clean, so the vertices
+appended to it do not lie on it, and the start $P$ is an old start smaller than all
+appended vertices. The words at $h^+$ and $i^+$ are paths whose vertices other than
+the first are greater than the first one. Exactly one word ends at $i$, and its other
+old vertices are smaller than $i$. The edges $ai$, $bi$ and $ab$ are covered
+as follows.
+\begin{center}\smalltable
+\begin{tabular}{@{}llll@{}}
+\toprule
+Row & Words with $ai$ & Words with $bi$ & Words with $ab$\\
+\midrule
+$\mathrm C_1$ & $P,\ h^+$ & $h^+,\ i^+$ & $i^+,\ a^+$\\
+$\mathrm C_2$ & $h^+,\ i^+$ & $P,\ h^+$ & $P,\ i^+$\\
+$\mathrm C_3$ & $P,\ h^+$ & $P,\ i^+$ & $h^+,\ i^+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The words that end at $a$ and at $b$ are those listed in \cref{pair:tab-two}. For the
+rows $\mathrm C_1$ and $\mathrm C_2$ the set of starts whose words end in $R$ is
+$S=\{a^+,b^+,h^+,i^+\}$, and for $\mathrm C_3$ it is $S'=\{a^+,b^+,P,i^+\}$.
+
+If $S$ is open, the choice between two pairings applies to $\mathrm C_1$ and
+$\mathrm C_2$, whose pairings have no common pair. Suppose that $S$ is closed. Since
+$P\notin S$, the partner of $P$ in $M$ lies outside $S$ and hence outside $S'$. Thus
+$S'$ is open and $\{P,b^+\}\notin M$. Row $\mathrm C_3$ has the required
+properties unless $\{a^+,i^+\}\in M$, in which case also $\{b^+,h^+\}\in M$.
+
+It remains to treat the case that $S$ is closed with the pairs $\{a^+,i^+\}$ and
+$\{b^+,h^+\}$ in $M$. Let $f'$ be the greatest exclusive contact smaller than $h$. It
+exists and satisfies $f'\ge e$. Let $d_1<\cdots<d_q$ be the contacts between $f'$ and
+$h$, where $q\ge 0$; all of them are common. Consider the partial scheme of the sweep
+after $f'$. By \cref{pair:sweep}(i) its waiting words are clean, and neither of
+them has the start $a^-$. We modify it so that both waiting words are at the same
+vertex. Put $j_0=b$ if $q$ is even and $j_0=a$ if $q$ is odd, let
+$\{j_0,k_0\}=\{a,b\}$, and append the edge $k_0j_0$ to the waiting word at $k_0$. This
+gives a partial scheme of the same level, in which $ab$ lies on one word and in which
+a full and a clean word are waiting at $j_0$. We process $d_1,\ldots,d_q$ by the
+following step. Suppose that a full word $U$ and a clean word $V$ with a
+start different from $a^-$ are waiting at $j$, and let $\{j,k\}=\{a,b\}$. For the
+next contact $c=d_p$ replace $U$ by $U\cdot jc$, replace $V$ by $V\cdot jck$, and let
+the word at $c^+$ be $ck$. The words are arms, because $c$ is greater than all earlier
+old vertices, $V$ does not contain $k$, and the start of $V$ is not $a^-$. The edge
+$jc$ lies on the words of $U$ and $V$, and the edge $ck$ lies on the words of $V$ and
+$c^+$. So the result is a partial scheme of the next level. Its waiting words are
+the full word $V\cdot jck$ and the clean word $ck$, both at $k$, and the start of the
+clean word is $c^+$. Hence the step can be repeated, and after all $q$ steps a full
+word and a clean word are waiting at $b$ by the choice of $j_0$.
+
+Let $E$ be the start of the full word and $F$ the start of the clean word. Then $F$ is
+$d_q^+$ if $q\ge 1$, and it is the start of the waiting word at $b$ after $f'$ if
+$q=0$. In both cases $F$ is $b^-$ or a start $c^+$ of a contact $c<h$. We complete the
+partial scheme by words at $h^+$, $i^+$, $a^+$ and $b^+$ as follows.
+\begin{center}\smalltable
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Row & $E$ & $F$ & $h^+$ & $i^+$ & $a^+$ & Pair at $a$ & Pair at $b$\\
+\midrule
+$\mathrm C_4$ & $bh$ & $bia$ & $hbi$ & $ia$ & $ab$ & $F\,i^+$ & $a^+b^+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The appended old vertices $h$ and $i$ are greater than the earlier ones, and $a$ is
+appended only to the clean word at $b$, so all words are arms. The word of $E$ is the
+only one that ends at $h$, the word at $h^+$ is the only one that ends at $i$, and
+their other old vertices are smaller than $h$ and $i$, respectively. The edge $bh$
+lies on the words of $E$ and $h^+$, the edge $bi$ on those of $h^+$ and $F$, and
+the edge $ai$ on those of $F$ and $i^+$. The edge $ab$ lies on one word of the
+partial scheme and on the word at $a^+$. So this is a scheme with
+$S(\mathcal W)=\{a^+,b^+,F,i^+\}$. The partner of $b^+$ in $M$ is $h^+$, which does
+not belong to this set, so the set is open. The partner of $a^+$ in $M$ is $i^+$, so
+neither $\{F,i^+\}$ nor $\{a^+,b^+\}$ is a pair of $M$. This completes the proof.
+\end{proof}
+
+\subsection{Appending a four-clique}\label{pair:s-kfour}
+
+We now append four mutually adjacent vertices, of which only the smallest and the
+greatest have neighbours in $D$. The next lemma shows that this preserves
+flexibility under a condition on the contacts of these two vertices.
+
+\begin{lemma}[Appending a four-clique]\label{lem:kfour}
+Let $G$ be an ordered graph whose four greatest vertices $y<a<b<x$ are pairwise
+adjacent, and let $D=G-\{y,a,b,x\}$ be nonempty with a flexible order. Suppose that
+$a$ and $b$ have no neighbours in $D$, that some vertex of $D$ is adjacent to $y$ and
+not to $x$, and that the greatest vertex $z$ of $D$ with a neighbour in $\{y,x\}$ is
+adjacent to $x$ and not to $y$. Then the order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $R=\{y,a,b,x\}$. We use the notions of \cref{pair:contacts} and the sweep of
+\cref{pair:s-sweep} for the two vertices $y<x$, so that $y$ and $x$ take the
+places of $a$ and $b$ there. In these terms some contact is exclusive to $y$ and the
+last contact $z$ is exclusive to $x$. Perform the sweep for all contacts smaller than
+$z$. By \cref{pair:sweep}(ii), applied with $f=z$, the waiting word at $y$ is clean,
+and its start $P$ is not $y^-$. Since a clean word at $y$ does not contain $x$, we also
+have $P\ne x^-$. Hence $P$ is a start $c^+$ of an old vertex $c$. Let $Q$ be the start
+of the waiting word at $x$. This word may be full, and $Q\ne y^-$.
+
+We consider two ways to continue. In both of them the word at $z^+$ begins with
+$zx$, and one more waiting word remains, whose start is called $F$.
+\begin{enumerate}
+\item[(I)] Append $xz$ to the word of $Q$, and put $F=P$. The word of $F$ is at $y$.
+\item[(II)] Append $yxz$ to the word of $P$, and put $F=Q$. The word of $F$ is at
+$x$.
+\end{enumerate}
+In both cases each new edge between $D$ and $R$ lies on exactly two words. For $zx$
+these are the word at $z^+$ and the word that ends at $z$. No edge of the clique on
+$R$ has been used in case (I), and only $yx$ has been used, once, in case (II). The
+word that ends at $z$ is an arm. Its other old vertices are smaller than $z$,
+and in case (II) the word $P$ is clean and has an old start. The eight starts
+\[
+  y^+,\ a^-,\ a^+,\ b^-,\ b^+,\ x^+,\ F,\ z^+
+\]
+feed no contact start. In \cref{pair:tab-kfour} they have the names $0,1,\ldots,7$ in
+this order. The letters $0,1,2,3$ in the words of the table stand for the vertices
+$y,a,b,x$. For the starts $0$ to $5$ the table gives the whole word. For the
+starts $6=F$ and $7=z^+$ it gives a path that begins at $x$. The word at $z^+$ is $zx$
+followed by the path in the last column. The word of $F$ is continued as follows: in
+case (II) the path in the column $6$ is appended to the waiting word at $x$, and in
+case (I) the edge $yx$ followed by this path is appended to the waiting word at $y$.
+
+\tabletitle{pair:tab-kfour}{Eight choices for the four-clique.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cccc@{\hspace{1.8em}}cccccccc@{}}
+\toprule
+\multicolumn{4}{c}{Pairs of starts} &\multicolumn{8}{c}{Words of the starts}\\
+\cmidrule(r){1-4}\cmidrule(l){5-12}
+&&&&0&1&2&3&4&5&6&7\\
+\midrule
+\txt{13}&\txt{06}&\txt{25}&\txt{47}&
+\txt{0231}&\txt{10}&\txt{13}&\txt{210}&\txt{2}&\txt{3}&\txt{321}&\txt{302}\\
+\txt{13}&\txt{06}&\txt{27}&\txt{45}&
+\txt{021}&\txt{10}&\txt{132}&\txt{210}&\txt{23}&\txt{3}&\txt{31}&\txt{302}\\
+\txt{13}&\txt{07}&\txt{24}&\txt{56}&
+\txt{0231}&\txt{10}&\txt{132}&\txt{210}&\txt{2}&\txt{3}&\txt{3}&\txt{3021}\\
+\txt{13}&\txt{07}&\txt{25}&\txt{46}&
+\txt{0231}&\txt{10}&\txt{13}&\txt{210}&\txt{2}&\txt{3}&\txt{32}&\txt{3021}\\
+\addlinespace[2pt]
+\txt{17}&\txt{24}&\txt{03}&\txt{56}&
+\txt{0321}&\txt{10}&\txt{132}&\txt{201}&\txt{2}&\txt{3}&\txt{3}&\txt{3120}\\
+\txt{17}&\txt{24}&\txt{05}&\txt{36}&
+\txt{03}&\txt{10}&\txt{132}&\txt{201}&\txt{2}&\txt{3}&\txt{321}&\txt{3120}\\
+\txt{17}&\txt{25}&\txt{03}&\txt{46}&
+\txt{0321}&\txt{10}&\txt{13}&\txt{201}&\txt{2}&\txt{3}&\txt{32}&\txt{3120}\\
+\txt{17}&\txt{25}&\txt{04}&\txt{36}&
+\txt{032}&\txt{10}&\txt{13}&\txt{201}&\txt{2}&\txt{3}&\txt{321}&\txt{3120}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We claim that in each of the cases (I) and (II) every row gives a scheme. The words of
+the starts $0$ to $5$ are arms: the word at $y^+$ begins with $0$, the word at $a^-$ is
+$\txt{10}$, the words at $a^+$ are $\txt{13}$ and $\txt{132}$, those at $b^-$ are
+$\txt{210}$ and $\txt{201}$, those at $b^+$ are $\txt{2}$ and $\txt{23}$, and the
+word at $x^+$ is trivial. The word at $z^+$ is an arm, since all vertices of $R$ are
+greater than $z$. The paths in the column of $F$ avoid the letter $0$. In case (I)
+the word of $P$ contains no new vertex except $y$, so its continuation is a path, and
+it is an arm since the start $P$ is old. In case (II) the word of $Q$ contains no
+new vertices except $x$ and possibly $y$. The continuation avoids $y$, so the
+word is a path, and it is an arm because $Q$ is $x^-$ or an old start. In each row
+the edges $\txt{01},\txt{02},\txt{12},\txt{13},\txt{23}$ occur twice in the eight
+entries and the edge $\txt{03}$ occurs once. The second use of $yx$ is the edge
+appended to $F$ in case (I) and the edge of the word of $P$ that ends at $z$ in case
+(II). Finally, in each row exactly two entries end with each of the letters
+$0,1,2,3$, and the first four columns list the corresponding pairs. This proves the
+claim.
+
+The eight matchings of the table form a flexible set. To see this, let $N$ be a
+perfect matching of $\{0,\ldots,7\}$. Four rows contain the pair $17$ and the other
+four contain $13$. These pairs have the port $1$ in common, so one of them is
+not in $N$, and we restrict ourselves to the four rows with this pair $p_1$. Let
+$N_1=N/\{p_1\}$ be the induced matching on the other six ports. If $p_1=13$, then two
+of the four rows contain $06$ and two contain $07$. If $p_1=17$, then two contain $24$
+and two contain $25$. Again the two pairs share a port, so one of them, $p_2$, is not
+in $N_1$. Let $N_2=N_1/\{p_2\}$ be the induced matching on the remaining four ports. The
+two rows that contain $p_1$ and $p_2$ induce two different perfect matchings on
+these ports, and one of them differs from $N_2$ and therefore closes it. A pair of
+ports that does not belong to a matching forms no cycle with it. Hence two applications
+of \cref{lem:contract} show that this row closes $N_1$ and then that it closes $N$.
+
+Now let $M$ be an exterior matching of $\signset(G)$. In case (I) the eight schemes
+have the same words that end at contacts, and the common set $S(\mathcal W)$ is
+\[
+  S_{\mathrm I}=\{y^+,a^-,a^+,b^-,b^+,x^+,P,z^+\}.
+\]
+In case (II) the same is true with the set
+$S_{\mathrm{II}}=(S_{\mathrm I}\setminus\{P\})\cup\{Q\}$. If $S_{\mathrm I}$ is open,
+we use case (I). If $S_{\mathrm I}$ is closed, then the partner of $Q$ in $M$ does
+not belong to $S_{\mathrm I}$, because $Q\notin S_{\mathrm I}$. So it does not belong
+to $S_{\mathrm{II}}$, the set $S_{\mathrm{II}}$ is open, and we use case (II). In both
+cases \cref{pair:combine}(iii), applied to the eight schemes and to the set of all
+systems on $D$, gives a system on $G$ whose terminal matching closes $M$.
+\end{proof}
+
+\subsection{Relaxed arms at contacts}\label{pair:s-relaxed}
+
+In some applications the order of $D$ becomes flexible only when an arm at $c^+$, for
+some contact $c$, may visit vertices smaller than $c$. This is permitted if the
+words that feed $c^+$ in the proofs above accept the additional paths. The following
+lemma makes this precise and describes these words. In the case of \cref{lem:kfour}
+the letters $a$ and $b$ in part (iii) stand for $y$ and $x$. The \emph{final contacts}
+are the following. In \cref{lem:pair}(i) with the last contact exclusive to $a$, and in
+\cref{lem:kfour}, only the last contact is final. In \cref{lem:pair}(i) with the last
+contact $i$ exclusive to $b$, the final contacts are $i$ and the common contacts
+between $i$ and the greatest exclusive contact smaller than $i$. In
+\cref{lem:pair}(ii) they are the last contact, the penultimate contact $h$, and the
+common contacts between $h$ and the greatest exclusive contact smaller than $h$.
+
+\begin{lemma}[Relaxed arms]\label{pair:relaxed}
+Let $G$ and $D$ satisfy the hypotheses of \cref{lem:pair} or of \cref{lem:kfour},
+except that the order of $D$ need not be flexible. If there is a flexible set
+$\mathfrak S$ of relaxed systems on $D$ accepted by all schemes used in the proof
+of the respective lemma, then the order of $G$ is flexible. Independently of
+the existence of $\mathfrak S$, the words feeding $c^+$ in these schemes have the
+following properties for each contact $c$.
+\begin{enumerate}
+\item The old vertices of such a word other than $c$ are contacts smaller than $c$,
+and its start is $a^-$, $b^-$, or $d^+$ for a contact $d<c$, where $y^-,x^-$ take
+the places of $a^-,b^-$ in the case of \cref{lem:kfour}. If $c$ is the first
+contact, then the word contains no old vertex except $c$, and every path of $D$ with
+first vertex $c$ is accepted at $c^+$ by all the schemes.
+\item If $c$ is not a final contact, then $c^+$ is fed in all the schemes by the word
+that the sweep produces.
+\item If $c$ is not a final contact, is exclusive to $b$, and all smaller contacts
+are exclusive to $a$, then $c^+$ is fed by $b^-$ with the word $bc$. If $c$ is not a
+final contact, is exclusive to $a$, and all smaller contacts are exclusive to $b$, then
+$c^+$ is fed by $a^-$ with the word $ac$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The hypothesis on the order of $D$ is used in the two proofs only through
+\cref{pair:combine}(ii) and (iii), and these are stated for flexible sets of
+relaxed systems accepted by the schemes. This proves the first assertion.
+
+(i) All old vertices of a word of a scheme are contacts, because its edges are new
+and join old vertices to $R$ or two vertices of $R$. By property (iii) of
+\cref{pair:scheme} those of a word that ends at $c$ are at most $c$. The start of the
+word is $d^+$ for a contact $d$, or $r^{\pm}$ for a new vertex $r$. The first case
+requires $d<c$, since the words at the starts $d^+$ in our schemes are not trivial. An
+arm at $r^+$ contains no old vertex, and in the schemes for \cref{lem:kfour} the
+words at the starts of the two middle vertices of the clique end in $R$. If $c$ is
+the first contact, then no contact is smaller than $c$, so the start is one of the
+two negative starts and $c$ is the only old vertex of the word. The word may then be
+followed by any path of $D$ with first vertex $c$, because all old vertices are
+smaller than the new ones.
+
+(ii) In all schemes the contacts that are not final are processed by the steps of
+the sweep, and later steps and completions only change words that are waiting at
+that moment. A word that ends at a contact is never changed again.
+
+(iii) In both cases all contacts smaller than $c$ are exclusive to the
+vertex of $\{a,b\}$ that is not adjacent to $c$. The exclusive steps at these
+contacts keep the trivial initial word at the other vertex. By (ii) this word feeds
+$c^+$.
+\end{proof}

@@ -1,0 +1,706 @@
+\section{Choosing and joining local matchings}\label{s:joining}
+
+The systems in this paper are assembled from systems on smaller ordered graphs.
+For each smaller graph the exterior matching records how its starts are already
+connected through the rest of the construction. Suppose that a system has been
+chosen everywhere outside one of the pieces. The exterior matching and the
+chosen terminal matchings form chains ending at the ports of the remaining piece,
+possibly together with cycles. Provided there is no such cycle, pairing the ends
+of each chain gives the exterior matching that the remaining piece has to close.
+In this section we prove the
+statements about matchings on which this procedure rests, and we apply them to
+two operations on flexible orders.
+
+\subsection{Perfect matchings of ports}\label{joining:s-matchings}
+
+The first lemma describes what remains of an exterior matching when a perfect matching
+has been fixed on a part of the ports.
+
+\begin{lemma}[Contraction]\label{lem:contract}
+Let $S$ be the disjoint union of a nonempty set $S_1$ and a set $S_2$, let $M$
+be a perfect matching of $S$ and let $B$ be a perfect matching of $S_2$. In the
+multigraph on $S$ with edge set $M\sqcup B$ every port of $S_1$ has degree one
+and every port of $S_2$ has degree two, so its components are paths with both
+ends in $S_1$ and all inner vertices in $S_2$, and cycles contained in $S_2$.
+Let $M/B$ be the perfect matching of $S_1$ that pairs the two ends of each path
+component. Then, for every perfect matching $A_1$ of $S_1$, the number of
+components of $\Gamma(A_1\cup B,M)$ is the number of components of
+$\Gamma(A_1,M/B)$ plus the number of cycle components of $(S,M\sqcup B)$. In
+particular $A_1\cup B$ closes $M$ if and only if $(S,M\sqcup B)$ has no cycle
+and $A_1$ closes $M/B$.
+\end{lemma}
+
+\begin{proof}
+The multigraph $\Gamma(A_1\cup B,M)$ is obtained from $(S,M\sqcup B)$ by adding
+the edges of $A_1$, which join ports of $S_1$. The cycle components of
+$(S,M\sqcup B)$ are therefore components of $\Gamma(A_1\cup B,M)$. Replacing
+every path component of $(S,M\sqcup B)$ by a single edge joining its two ends
+does not change the number of the remaining components, and it turns their
+union into $\Gamma(A_1,M/B)$.
+\end{proof}
+
+We call $M/B$ the matching \emph{induced} by $M$ on $S_1$ after contracting $B$.
+A pair of $M$ that lies in $S_1$ is a pair of $M/B$. The next lemma chooses matchings on
+several groups of ports one after another.
+
+\begin{lemma}[Independent choices]\label{lem:choices}
+Let the set $S$ of ports be the disjoint union of nonempty sets
+$S_1,\ldots,S_k$ of even size, called \emph{groups}, and let $\mathcal A_i$ be a
+flexible set of perfect matchings of $S_i$ for $1\le i\le k$. Let $M$ be a
+perfect matching of $S$ such that the graph on $\{1,\ldots,k\}$, in which distinct $i$
+and $j$ are adjacent whenever $M$ has a pair with one port in $S_i$ and the
+other in $S_j$, is connected. Then there are $A_i\in\mathcal A_i$ for
+$1\le i\le k$ such that $A_1\cup\cdots\cup A_k$ closes $M$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $k$. For $k=1$ this is the flexibility of $\mathcal A_1$.
+Let $k\ge 2$, let $T$ be a spanning tree of the graph on $\{1,\ldots,k\}$, and
+renumber the groups so that $k$ is a leaf of $T$. Put $S'=S\setminus S_k$,
+choose any perfect matching $B$ of $S_k$ and let $M'=M/B$ be the induced
+matching on $S'$. Every pair of $M$ inside $S'$ is a pair of $M'$, so the edges
+of $T-k$ are edges of the graph defined by $M'$ on $\{1,\ldots,k-1\}$, which is
+therefore connected. By induction there are $A_i\in\mathcal A_i$ for $i<k$ such
+that $A'=A_1\cup\cdots\cup A_{k-1}$ closes $M'$.
+
+Consider the multigraph $(S,M\sqcup A')$. Suppose that it has a cycle $C$, which
+then lies in $S'$. All pairs of $M$ on $C$ lie in $S'$ and are pairs of $M'$, so
+$C$ is a component of $\Gamma(A',M')$ and hence contains all ports of $S'$. This
+is impossible, because $M$ pairs some port of $S'$ with a port of $S_k$. Thus
+$(S,M\sqcup A')$ has no cycle. Let $M''=M/A'$ be the induced matching on $S_k$
+and choose $A_k\in\mathcal A_k$ that closes $M''$. By \cref{lem:contract},
+applied with $S_1=S_k$ and $B=A'$, the matching $A'\cup A_k$ closes $M$.
+\end{proof}
+
+Two sets of ports can be joined through a pair of additional ports, and the next lemma
+removes such a pair.
+
+\begin{lemma}[Suppressing a link]\label{lem:link}
+Let $S_1$ and $S_2$ be disjoint sets of ports, let $p_1\in S_1$ and
+$p_2\in S_2$, and let $A_i$ be a perfect matching of $S_i$ in which $p_i$ is
+paired with $q_i$, for $i=1,2$. Put
+$S=(S_1\setminus\{p_1\})\cup(S_2\setminus\{p_2\})$ and let $A$ be the perfect
+matching of $S$ that consists of the pairs of $A_1$ and $A_2$ other than
+$\{p_1,q_1\}$ and $\{p_2,q_2\}$, together with the pair $\{q_1,q_2\}$. Let $M$ be
+a perfect matching of $S$. Then $A$ closes $M$ if and only if $A_1\cup A_2$
+closes $M\cup\{\{p_1,p_2\}\}$.
+\end{lemma}
+
+\begin{proof}
+In $\Gamma(A_1\cup A_2,M\cup\{\{p_1,p_2\}\})$ the ports $p_1$ and $p_2$ are the
+inner vertices of the path $q_1p_1p_2q_2$. Replacing this path by the edge
+$q_1q_2$ gives $\Gamma(A,M)$ and preserves the number of components.
+\end{proof}
+
+In the situation of \cref{lem:link} the ports $p_1$ and $p_2$ are
+\emph{artificial ports} and the pair $\{p_1,p_2\}$ is an \emph{artificial link}.
+The matching $M\cup\{\{p_1,p_2\}\}$ always joins the groups $S_1$ and $S_2$, so
+\cref{lem:choices} applies to two flexible sets on $S_1$ and $S_2$ and gives
+$A_1$, $A_2$ for which $A$ closes $M$.
+
+\begin{figure}[t]
+\hypertarget{gp:fig:exchange}{}%
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \xs/\t in {0/0,6.4/1}{
+  \begin{scope}[shift={(\xs,0)}]
+  \node[ov] (a) at (0,1.1) {$a$};
+  \node[ov] (d) at (1.3,1.1) {$d$};
+  \node[ov] (e) at (2.5,1.1) {$e$};
+  \node[ov] (h) at (3.8,1.1) {$h$};
+  \draw[ne] (a) .. controls (0,-.35) and (1.3,-.35) .. (d);
+  \draw[ne] (e) .. controls (2.5,-.35) and (3.8,-.35) .. (h);
+  \ifnum\t=0
+    \draw[pe] (a) -- (d);
+    \draw[pe] (e) -- (h);
+  \else
+    \draw[pe] (d) -- (e);
+    \draw[pe] (a) .. controls (.6,2.15) and (3.2,2.15) .. (h);
+  \fi
+  \end{scope}}
+\draw[-{Stealth[length=5pt]},line width=.5pt] (4.7,.9) -- (5.5,.9);
+\end{tikzpicture}
+\caption{An exchange in the proof of \cref{lem:exchange}. The pairs
+$p=\{a,d\}$ and $q=\{e,h\}$ of $A$ lie on different cycles of
+$\Gamma(A,M)$, whose remaining parts are drawn as dashed lines. The
+matching $A'$ contains the pairs $\{a,h\}$ and $\{d,e\}$, and the two
+cycles become one cycle of $\Gamma(A',M)$.}
+\label{fig:exchange}
+\end{figure}
+\ifnum\value{figure}=2\relax\else
+  \PackageError{graph-puzzles}{Check references to fig:exchange}{}\fi
+
+The last lemma on matchings gives a criterion for flexibility in terms of local changes
+of the members of a set. Its proof is illustrated in
+Figure~\hyperlink{gp:fig:exchange}{2}.
+
+\begin{lemma}[Exchanges]\label{lem:exchange}
+Let $\mathcal A$ be a nonempty set of perfect matchings of a set $S$ of ports.
+For $A\in\mathcal A$ let $X(A)$ be the graph whose vertices are the pairs of
+$A$, two pairs $p\ne q$ being adjacent if some $A'\in\mathcal A$ with $A'\ne A$
+agrees with $A$ outside the four ports of $p\cup q$. If $X(A)$ is connected for
+every $A\in\mathcal A$, then $\mathcal A$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a perfect matching of $S$ and choose $A\in\mathcal A$ such that the
+number of components of $\Gamma(A,M)$ is as small as possible. Suppose that
+there are at least two components. Every component contains a pair of $A$, so
+by the connectedness of $X(A)$ there are adjacent pairs $p,q$ of $A$ on
+different cycles $C_p,C_q$ of $\Gamma(A,M)$. Let $A'\in\mathcal A$ be as in the
+definition of adjacency. Deleting the edge $p$ from $C_p$ and the edge $q$ from
+$C_q$ leaves two paths whose ends are the ports of $p$ and the ports of $q$,
+respectively. The two pairs of $A'$ on these four ports are different from $p$
+and $q$, so each of them joins a port of $p$ to a port of $q$, and the two
+paths close up to a single cycle. Thus $\Gamma(A',M)$ has fewer components than
+$\Gamma(A,M)$, a contradiction.
+\end{proof}
+
+For systems, \cref{lem:exchange} takes the following form. Let $\Sigma$ and
+$\Sigma'$ be systems on an ordered graph $D$, and let $a,b$ be starts whose arms
+in $\Sigma$ end at different vertices $u$ and $w$. We say that $\Sigma'$ arises
+from $\Sigma$ by \emph{exchanging the terminal vertices} of $a$ and $b$, or by an
+\emph{exchange between} $u$ and $w$, if the arm of $a$ in $\Sigma'$ ends at $w$,
+the arm of $b$ in $\Sigma'$ ends at $u$, and every other start has the same
+terminal vertex in $\Sigma$ and in $\Sigma'$. The arms themselves may differ.
+Then $A(\Sigma')$ agrees with $A(\Sigma)$ outside the two pairs that belong to
+$u$ and $w$, and $A(\Sigma')\ne A(\Sigma)$. Hence \cref{lem:exchange} gives the
+following criterion.
+
+\begin{corollary}[Exchanges in a set of systems]\label{cor:exchange}
+Let $\mathfrak S$ be a nonempty set of systems on an ordered graph $D$. Suppose
+that for every $\Sigma\in\mathfrak S$ the graph on $V(D)$, in which $u$ and $w$
+are adjacent whenever some member of $\mathfrak S$ arises from $\Sigma$ by an
+exchange between $u$ and $w$, is connected. Then $\mathfrak S$ is flexible.
+\end{corollary}
+
+\subsection{Continued paths and reopened pairs}\label{joining:continued}
+
+\Cref{lem:link} concerns matchings only. In its applications the ports are the
+indices of paths, and an artificial link is suppressed by continuing one path
+along another. We fix the notation for this step. A family $P=(P_s)_{s\in S}$ of
+paths of a graph, indexed by a finite set $S$ of ports, is \emph{paired} if every
+vertex of the graph is the terminal vertex of either none or exactly two of the
+paths $P_s$; here every path is written as a word and its last vertex is its
+terminal vertex. The \emph{terminal matching} $A(P)$ of a paired family is the
+perfect matching of $S$ in which two ports are paired if their paths have the
+same terminal vertex. A system on an ordered graph $D$ is a paired family indexed
+by $\signset(D)$, and the two definitions of the terminal matching agree.
+
+The next lemma describes the family that results when the two artificial ports of a
+link are suppressed.
+
+\begin{lemma}[Continuing a path through a link]\label{joining:continue}
+Let $P=(P_s)_{s\in S_1}$ and $Q=(Q_s)_{s\in S_2}$ be paired families of paths of a
+graph with $S_1\cap S_2=\varnothing$. Let $p_1\in S_1$ and $p_2\in S_2$, let $q_1$
+be the port paired with $p_1$ in $A(P)$, and let $u$ be the common terminal vertex
+of $P_{p_1}$ and $P_{q_1}$. Suppose that no vertex other than $u$ is the terminal
+vertex both of a member of $P$ and of a member of $Q$. Put
+$S=(S_1\setminus\{p_1\})\cup(S_2\setminus\{p_2\})$. Let $X$ be a path with the same
+terminal vertex as $Q_{p_2}$, and let $Z=(Z_s)_{s\in S}$ be the family with
+\[
+  Z_{q_1}=X,\qquad
+  Z_s=P_s\ \text{ for } s\in S_1\setminus\{p_1,q_1\},\qquad
+  Z_s=Q_s\ \text{ for } s\in S_2\setminus\{p_2\}.
+\]
+\begin{enumerate}
+\item The family $Z$ is paired. A perfect matching $M$ of $S$ is closed by $A(Z)$ if
+and only if $M\cup\{\{p_1,p_2\}\}$ is closed by $A(P)\cup A(Q)$.
+\item Suppose that $P_{p_1}$ is the trivial path $u$, that $Q_{p_2}$ begins at $u$,
+that $P_{q_1}$ and $Q_{p_2}$ have only the vertex $u$ in common, and that
+$X=P_{q_1}Q_{p_2}$. Then the number of members of $Z$ through an edge $e$ is the sum
+of the numbers of members of $P$ and of $Q$ through $e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In passing from $P$ and $Q$ to $Z$, the two terminal incidences of $P$ at $u$ are
+removed, and the path $Q_{p_2}$ is replaced by the path $X$ with the same terminal
+vertex. Hence the members of $Z$ that end at $u$ are those that correspond to the
+members of $Q$ ending at $u$, and their number is zero or two. Every other vertex is
+the terminal vertex of members of at most one of the two families, and it keeps
+their number. So $Z$ is paired. Let $q_2$ be the port paired with $p_2$ in $A(Q)$.
+The pairs of $A(Z)$ are the pairs of $A(P)$ and $A(Q)$ other than $\{p_1,q_1\}$ and
+$\{p_2,q_2\}$, together with $\{q_1,q_2\}$, because $Z_{q_1}=X$ and $Z_{q_2}=Q_{q_2}$
+end at the same vertex. This is the matching $A$ of \cref{lem:link}, which gives (i).
+In the situation of (ii) the word $P_{q_1}Q_{p_2}$ is a path, its edges are those of
+$P_{q_1}$ and those of $Q_{p_2}$, and the omitted path $P_{p_1}$ has no edge.
+\end{proof}
+
+In several constructions a system on one piece is chosen first, and one pair of its
+terminal matching is then broken up, so that the two arms of this pair can be
+continued into another piece. The next lemma shows that the remaining ports can
+always be dealt with afterwards, whichever pair is broken up.
+
+\begin{lemma}[Reopening a pair]\label{joining:reopen}
+Let the set $S$ of ports be the disjoint union of a nonempty set $S_1$ and a set
+$S_2$, both of even size, where $S_2$ may be empty. Let $\mathcal A$ be a flexible set
+of perfect matchings of $S_1$ and let $M$ be a perfect matching of $S$.
+\begin{enumerate}
+\item There is $A\in\mathcal A$ such that for every pair $p\in A$ the multigraph
+$(S,M\sqcup(A\setminus\{p\}))$ has no cycle.
+\item Let $A$ be as in \textup{(i)}, let $p\in A$, and let $\mathcal B$ be a flexible
+set of perfect matchings of $S_2\cup p$. Then $(A\setminus\{p\})\cup B$ closes $M$ for
+some $B\in\mathcal B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose any perfect matching $B_0$ of $S_2$, and choose $A\in\mathcal A$ that closes
+the matching $M/B_0$ of $S_1$ induced by $M$. Let $p\in A$ and suppose that
+$(S,M\sqcup(A\setminus\{p\}))$ has a cycle $C$. The ports of $S_2\cup p$ have degree
+one in this multigraph, so all ports of $C$ lie in $S_1\setminus p$. The pairs of $M$
+on $C$ are therefore pairs of $M$ inside $S_1$, and these belong to $M/B_0$. Hence $C$
+is a cycle of the $2$-regular multigraph $\Gamma(A,M/B_0)$ and thus one of its
+components. It does not contain the ports of $p$, which contradicts the choice of $A$.
+This proves (i).
+
+For (ii) we apply \cref{lem:contract} with the nonempty set $S_2\cup p$ in the role
+of $S_1$, the set $S_1\setminus p$ in the role of $S_2$, and the perfect matching
+$A\setminus\{p\}$ of $S_1\setminus p$ in the role of $B$. By (i) the multigraph
+$(S,M\sqcup(A\setminus\{p\}))$ has no cycle. We choose $B\in\mathcal B$ that closes
+the matching $M/(A\setminus\{p\})$ of $S_2\cup p$. By \cref{lem:contract} the matching
+$(A\setminus\{p\})\cup B$ closes $M$.
+\end{proof}
+
+\subsection{Assignment rows}\label{joining:rows}
+
+At many places a construction leaves a choice of the following kind. Several paths
+have arrived at a vertex, and each of them may either end there or be continued along
+one of several given paths. The choice is a bijection from the arriving paths to the
+possible continuations, and it determines a part of the terminal matching. The next
+definition records the combinatorial data of such a choice.
+
+\begin{definition}[Rows and assignments]\label{joining:def-row}
+A \emph{row} of size $s\ge1$ consists of a set $X$ of $s$ \emph{sources} and a set $Y$
+of $s$ \emph{targets}. Consider one or several rows with pairwise disjoint sets of
+sources and pairwise disjoint sets of targets. Every source is a port. Every target is
+either itself a port, different from all sources, or a \emph{copy of a stop}, where
+every stop has exactly two copies among all targets of the rows. The two copies of a
+stop may belong to the same row or to different rows. The \emph{ports of the rows} are
+the sources and the targets that are ports. The \emph{label} of a target is the target
+itself if it is a port, and the stop if it is a copy of a stop. We regard ports, stops and copies of stops as disjoint types of objects.
+
+An \emph{assignment} $f$ maps the sources of every row bijectively to the targets of
+this row. It determines the perfect matching $A(f)$ of the ports of the rows with the
+pairs
+\begin{itemize}
+\item $\{f^{-1}(y),y\}$ for every target $y$ that is a port, and
+\item $\{f^{-1}(y),f^{-1}(y')\}$ for the two copies $y,y'$ of every stop.
+\end{itemize}
+Thus $A(f)$ has exactly one pair for every label.
+\end{definition}
+
+In the applications a source is a start whose path has arrived at a vertex $c$, and a
+stop is a vertex at which paths end; a source that is assigned a copy of the
+stop ends there, and the two sources assigned the two copies end at the same vertex.
+A target $y$ that is a port is of one of two kinds. It may be a start whose arm is a
+trivial path at a vertex $w$, in which case the source assigned to $y$ is continued
+to $w$ and ends there together with the arm at $y$. Or it is an artificial port that is
+linked, in the sense of \cref{lem:link}, to a port of another group whose path supplies
+the continuation.
+
+Let $\mathcal F$ be a set of assignments of the given rows, the \emph{allowed}
+assignments. Two sources $x,x'$ of the same row are \emph{exchangeable} in
+$f\in\mathcal F$ if the assignment that arises from $f$ by interchanging the values at
+$x$ and $x'$ also belongs to $\mathcal F$. The \emph{exchange graph} of $f$ is the
+graph on the set of all labels in which two different labels are adjacent if they are
+the labels of $f(x)$ and $f(x')$ for two exchangeable sources $x,x'$. For one row with
+target set $Y$, the \emph{target graph} of the row at $f$ is the graph on $Y$ in which
+$f(x)$ and $f(x')$ are adjacent for every two exchangeable sources $x,x'$ of this row.
+We say that \emph{exchanges connect the row at} $f$ if this graph is connected. The
+two copies of a stop are different vertices of the target graph, and they give the same
+vertex of the exchange graph.
+
+The following lemma gives the criterion by which rows are used in this paper.
+
+\begin{lemma}[Flexible rows]\label{lem:rows}
+Let $\mathcal F$ be a nonempty set of allowed assignments of one or several rows.
+\begin{enumerate}
+\item If the exchange graph of every $f\in\mathcal F$ is connected, then the set
+$\{A(f):f\in\mathcal F\}$ of perfect matchings of the ports of the rows is flexible.
+\item Suppose that the assignments of the different rows are chosen independently from
+nonempty sets $\mathcal F_1,\ldots,\mathcal F_m$, that for every $i$ exchanges connect
+the $i$-th row at every member of $\mathcal F_i$, and that the graph on
+$\{1,\ldots,m\}$, in which $i\ne j$ are adjacent if some stop has one copy in the
+$i$-th row and one copy in the $j$-th row, is connected. Then the set
+$\{A(f):f\in\mathcal F\}$ is flexible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We apply \cref{lem:exchange} to $\mathcal A=\{A(f):f\in\mathcal F\}$. Let
+$f\in\mathcal F$, let $\lambda\ne\mu$ be adjacent in the exchange graph of $f$, and let
+$x,x'$ be exchangeable sources such that $f(x)$ has the label $\lambda$ and $f(x')$ has
+the label $\mu$. Let $f'\in\mathcal F$ arise from $f$ by interchanging the two values.
+The pair of $A(f)$ with the label $\lambda$ is $\{x,z\}$, where $z$ is the port $f(x)$
+or the source that is assigned the other copy of the stop $\lambda$. Since
+$\lambda\ne\mu$, we have $z\ne x'$, and the pair of $A(f')$ with the label $\lambda$ is
+$\{x',z\}$. In the same way the pair $\{x',z'\}$ with the label $\mu$ becomes
+$\{x,z'\}$. All other pairs of $A(f)$ and $A(f')$ agree. So $A(f')\ne A(f)$, and
+$A(f')$ agrees with $A(f)$ outside the four ports of the two pairs with the labels
+$\lambda$ and $\mu$. These two pairs are therefore adjacent in the graph $X(A(f))$ of
+\cref{lem:exchange}. Because the labels correspond bijectively to the pairs of $A(f)$
+and the exchange graph of $f$ is connected, $X(A(f))$ is connected.
+
+(ii) Here $\mathcal F$ consists of all assignments whose restriction to the $i$-th row
+belongs to $\mathcal F_i$ for every $i$. Interchanging two values within one row does
+not affect the other rows, so two sources of a row are exchangeable in
+$f\in\mathcal F$ if and only if they are exchangeable in the restriction of $f$ to this
+row. Consider the disjoint union of the target graphs of all rows at $f$ and identify
+the two copies of every stop. Every edge whose two ends receive different labels becomes
+an edge of the exchange graph of $f$. The image of each target graph is connected, and
+the images of two rows that share a stop have a label in common. Since the graph on the
+rows is connected and every label occurs in some row, the exchange graph of $f$ is
+connected, and (i) applies.
+\end{proof}
+
+A row in which all bijections are allowed satisfies the hypothesis in (ii), because its
+target graph is complete at every assignment. In most other rows of this paper
+the allowed assignments are described by lists. The next lemma treats the lists that
+we shall use.
+
+\begin{lemma}[Nested lists]\label{lem:lists}
+Let a row have the sources $x_1,\ldots,x_s$ and the targets $y_1,\ldots,y_s$, and let
+the allowed assignments be the bijections that map $x_i$ to one of
+$y_1,\ldots,y_{\min(i+1,s)}$ for every $i$. Then there is an allowed assignment, and
+exchanges connect the row at every allowed assignment.
+\end{lemma}
+
+\begin{proof}
+The assignment with $x_i\mapsto y_i$ for all $i$ is allowed. Let $f$ be any allowed
+assignment and let $1\le i<s$. The $i$ sources $x_1,\ldots,x_i$ have their values in
+$\{y_1,\ldots,y_{i+1}\}$, so exactly one target $y$ of this set is the value of a
+source $x_j$ with $j>i$. The source $x_i$ may be mapped to $y$. The list of
+$x_j$ contains the list $y_1,\ldots,y_{i+1}$ of $x_i$, because $j>i$, and hence it
+contains $f(x_i)$. So $x_i$ and $x_j$ are exchangeable in $f$, and $f(x_i)$ and
+$f(x_j)$ are adjacent in the target graph.
+
+Thus for every $i<s$ the target $f(x_i)$ is adjacent to a target $f(x_j)$ with $j>i$.
+Repeating this step leads from every target to $f(x_s)$, and the target graph is
+connected.
+\end{proof}
+
+By \cref{lem:rows}(ii), two rows with nested lists, or more generally two rows that are
+connected by exchanges at all their allowed assignments, give one flexible set of
+matchings on the union of their ports if some stop has one copy in each of them.
+
+\subsection{Small trees}\label{joining:small-trees}
+
+The induction that proves \cref{th:root} starts at graphs with five vertices. The
+next lemma supplies the smaller graphs that are needed as pieces.
+
+\begin{lemma}[Small trees]\label{lem:trees}
+\begin{enumerate}
+\item Let $m\ge2$. The path $01\cdots m$ is flexible in the order $0,1,\ldots,m$ of its
+vertices.
+\item Let $T$ be a tree with three or four vertices, and let $l$ and $s$ be two
+different leaves of $T$. Then $T$ has a flexible order with smallest vertex $l$ and
+greatest vertex $s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For every subset $I$ of $\{1,\ldots,m-1\}$ we define arms at the positive starts.
+Write $I=\{i_1<\cdots<i_k\}$ and put $i_0=0$ and $i_{k+1}=m$. The arm at $i_j^+$ is the
+path $i_j(i_j+1)\cdots i_{j+1}$ for $0\le j\le k$, and the arm at $i^+$ is trivial for
+every $i\notin I\cup\{0\}$. These are arms, and together they contain every edge exactly
+once. The nontrivial arms end at the vertices of $I\cup\{m\}$, one at each, and the
+trivial arms end at the vertices of $\{1,\ldots,m\}\setminus I$, one at each. So one
+positive arm ends at each of $1,\ldots,m-1$, two end at $m$, and none ends at $0$.
+
+For a subset $J$ of $\{1,\ldots,m-1\}$ we define the arms at the negative starts by
+reflection. If $J\cup\{0,m\}=\{j_0<j_1<\cdots<j_{k'+1}\}$, then the arm at $j_{a+1}^-$ is
+the path $j_{a+1}(j_{a+1}-1)\cdots j_a$ for $0\le a\le k'$, and all other negative arms
+are trivial. They contain every edge exactly once, one of them ends at each of
+$1,\ldots,m-1$, two end at $0$, and none ends at $m$. Hence the positive arms of $I$ and
+the negative arms of $J$ form a system $\Sigma^{I,J}$, for every choice of $I$ and $J$.
+
+Let $\mathfrak S$ be the set of these systems. We verify the hypothesis of
+\cref{cor:exchange}. Let $1\le i\le m-1$, let $I$ be a set with $i\notin I$, put
+$I'=I\cup\{i\}$, and let $a$ be the greatest element of $I\cup\{0\}$ smaller than $i$ and
+$b$ the smallest element of $I\cup\{m\}$ greater than $i$. For $I$ the arm at $a^+$ ends
+at $b$ and the arm at $i^+$ ends at $i$. For $I'$ the arm at $a^+$ ends at $i$ and the
+arm at $i^+$ ends at $b$. All other arms are the same. So $\Sigma^{I,J}$ and
+$\Sigma^{I',J}$ arise from each other by an exchange between $i$ and $b$, where $b>i$.
+Therefore, at every member of $\mathfrak S$, each of the vertices $1,\ldots,m-1$ is
+adjacent to a greater vertex in the graph of \cref{cor:exchange}, and the vertices
+$1,\ldots,m$ lie in one component. By reflection, each of the vertices
+$1,\ldots,m-1$ is adjacent to a smaller vertex, and $0,\ldots,m-1$ lie in one component.
+Since $m\ge2$, the vertex $1$ belongs to both sets, and the graph is connected.
+Hence $\mathfrak S$ is flexible.
+
+(ii) If $T$ is a path, then $l$ and $s$ are its two ends, and (i) gives the order. The
+only other tree with at most four vertices is the star with three leaves. Let $c$ be its
+centre and $r$ its third leaf, and take the order $l,c,r,s$. The arms at $l^-$, $r^+$ and
+$s^+$ are trivial. The other five starts begin with the paths
+\[
+  c^-:\ c,\qquad r^-:\ rc,\qquad s^-:\ sc,\qquad l^+:\ lc,\qquad c^+:\ c,
+\]
+all of which end at $c$. We consider the two rows
+\[
+  (c^-,r^-)\longrightarrow(c,l),\qquad (s^-,l^+,c^+)\longrightarrow(c,r,s)
+\]
+of sources and targets. The target $c$ denotes in each row one of the two copies of the
+stop $c$, and the targets $l,r,s$ denote the ports $l^-,r^+,s^+$. A
+source that is assigned $c$ keeps its path, and a source that is assigned a leaf is
+continued from $c$ to this leaf. In both rows we allow the assignments of
+\cref{lem:lists}. Thus both bijections are allowed in the first row, and in the second
+row the only restriction is that $s^-$ is not assigned $s$.
+
+We check that every allowed assignment gives a system. The possible words are $c,cl$ at
+$c^-$; $rc,rcl$ at $r^-$; $sc,scr$ at $s^-$; $lc,lcr,lcs$ at $l^+$; and $c,cr,cs$ at
+$c^+$. All of them are arms at their starts in the order $l,c,r,s$. Each of the three
+edges is used once by the arm that begins at its leaf and once by the
+source that is assigned this leaf. At each leaf one trivial arm and one source end, and
+the two sources that are assigned the copies of $c$ end at $c$. The terminal matching of
+the system is the matching $A(f)$ of the assignment $f$, since the source that is
+assigned a leaf ends at the same vertex as the trivial arm at the corresponding port. By
+\cref{lem:lists} exchanges connect both rows at every allowed assignment, and the rows
+share the stop $c$. By \cref{lem:rows}(ii) the set of these systems is flexible.
+\end{proof}
+
+\subsection{Operations on the order}\label{joining:operations}
+
+We now turn to operations that produce a flexible order of a graph from flexible orders
+of smaller graphs. If $v$ is a vertex of a graph $G$ and $R$ is a set of vertices or an
+induced subgraph of $G$ not containing $v$, then $v+R$ denotes the subgraph of $G$ that
+is induced by $v$ and the vertices of $R$.
+
+In the first operation the edges between the two pieces are covered by the $F$-words of
+\cref{lem:spans}, and every $F$-word is continued by an arm of one of the pieces. The
+next lemma describes the effect of this step on the matchings.
+
+\begin{lemma}[Transport along $F$-words]\label{joining:transport}
+Let $D$ be a nonempty ordered graph, let $F\subseteq E(D)$, and let $(W_s)$ and $\pi$ be the
+$F$-words and the $F$-permutation. Let $\Lambda=(\Lambda_s)_{s\in\signset(D)}$ be a
+family of paths such that $\Lambda_s$ begins at the origin of $s$, every edge of
+$E(D)\setminus F$ lies on exactly two of the paths, no edge of $F$ lies on any of them,
+and every vertex of $D$ is the terminal vertex of exactly two of them. Suppose that for
+every start $s$ the paths $W_s$ and $\Lambda_{\pi(s)}$ have only one vertex in common and
+that
+\[
+  \Pi_s=W_s\,\Lambda_{\pi(s)}
+\]
+is an arm at $s$. Then $\Pi=(\Pi_s)_{s\in\signset(D)}$ is a system on $D$. For a perfect
+matching $M$ of $\signset(D)$ put
+$\pi(M)=\{\{\pi(a),\pi(b)\}:\{a,b\}\in M\}$. Then $A(\Pi)$ closes $M$ if and only if
+$A(\Lambda)$ closes $\pi(M)$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:spans}(i) the terminal vertex of $W_s$ is the origin of $\pi(s)$, where
+$\Lambda_{\pi(s)}$ begins, so the concatenation is defined. Since $\pi$ is a permutation,
+every path $\Lambda_a$ is used exactly once. The edges of $F$ lie on exactly two of the
+words $W_s$ by \cref{lem:spans}(iii) and on none of the paths $\Lambda_a$, and the other
+edges lie on exactly two of the paths $\Lambda_a$ and on none of the words $W_s$. The
+terminal vertex of $\Pi_s$ is that of $\Lambda_{\pi(s)}$, so every vertex is the terminal
+vertex of exactly two of the arms $\Pi_s$. Hence $\Pi$ is a system, and $\{a,b\}$ is a
+pair of $A(\Pi)$ if and only if $\{\pi(a),\pi(b)\}$ is a pair of $A(\Lambda)$. Therefore
+$\pi$ is an isomorphism from $\Gamma(A(\Pi),M)$ to $\Gamma(A(\Lambda),\pi(M))$.
+\end{proof}
+
+The paths $\Lambda_a$ in this lemma need not be arms at $a$. It is sufficient that they
+continue the $F$-words that arrive at $a$ to arms at the origins of these words. We shall
+use this freedom in some small graphs.
+
+The following lemma appends a set $R$ of vertices to a flexible order of $D$. We state it
+for sets of systems, because in some applications additional conditions are imposed on the
+systems of the two pieces.
+
+\begin{lemma}[Greatest neighbour]\label{lem:greatest}
+Let $G$ be a graph whose vertex set is the disjoint union of two nonempty sets, and let
+$D$ and $R$ be the subgraphs induced by them. Let an order of $D$ be given such
+that some vertex of $D$ has a neighbour in $R$, and let $h$ be the greatest such vertex.
+Let an order of $h+R$ with smallest vertex $h$ be given. Order $G$ by placing the
+vertices of $R$, in their order in $h+R$, after all vertices of $D$. Let $F$ be the set
+of edges between $V(D)\setminus\{h\}$ and $V(R)$, and let $\pi$ be the $F$-permutation of
+$\signset(G)$. Regard $\signset(D)$ and $\signset(h+R)$ as disjoint sets, and denote by
+$p_D$ the start $h^+$ in $\signset(D)$ and by $p_R$ the start $h^-$ in $\signset(h+R)$.
+\begin{enumerate}
+\item Every system $\Sigma$ on $D$ and every system $\Theta$ on $h+R$ determine a system
+$\Sigma*\Theta$ on $G$ with the following property. Identify
+$(\signset(D)\setminus\{p_D\})\cup(\signset(h+R)\setminus\{p_R\})$ with $\signset(G)$. A
+perfect matching $M$ of $\signset(G)$ is closed by $A(\Sigma*\Theta)$ if and only if
+$\pi(M)\cup\{\{p_D,p_R\}\}$ is closed by $A(\Sigma)\cup A(\Theta)$.
+\item If $\mathfrak S$ is a flexible set of systems on $D$ and $\mathfrak T$ is a flexible
+set of systems on $h+R$, then the set
+$\{\Sigma*\Theta:\Sigma\in\mathfrak S,\ \Theta\in\mathfrak T\}$ is flexible. In
+particular, if the orders of $D$ and of $h+R$ are flexible, then the order of $G$ is
+flexible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Under the identification in (i) the starts $d^-,d^+$ with $d\in V(D)\setminus\{h\}$ and
+the start $h^-$ of $G$ come from $\signset(D)$, and the start $h^+$ and the starts
+$r^-,r^+$ with $r\in V(R)$ come from $\signset(h+R)$.
+
+\subhead{The local paths}
+Since $h$ is the smallest vertex of $h+R$, the arm $\Theta_{p_R}$ is the trivial path $h$.
+Let $q$ be the start paired with $p_R$ in $A(\Theta)$. The arm $\Theta_q$ ends at $h$. Its
+vertices lie in $\{h\}\cup V(R)$ and those of $\Sigma_{p_D}$ lie in $D$, so the two paths
+have only $h$ in common. We define
+\begin{align*}
+  \Lambda_q&=\Theta_q\,\Sigma_{p_D},\\
+  \Lambda_s&=\Sigma_s &&\text{for } s\in\signset(D)\setminus\{p_D\},\\
+  \Lambda_s&=\Theta_s &&\text{for } s\in\signset(h+R)\setminus\{p_R,q\}.
+\end{align*}
+This is the family of \cref{joining:continue} with $P=\Theta$, $Q=\Sigma$, $p_1=p_R$,
+$p_2=p_D$, $q_1=q$ and $u=h$. The hypotheses of that lemma hold, including those of
+part (ii), because $h$ is the only common vertex of $D$ and $h+R$. Hence every
+edge of $D$ and every edge of $h+R$ lies on exactly two of the paths $\Lambda_s$. These
+are the edges of $E(G)\setminus F$. Exactly two of the paths $\Lambda_s$ end at every
+vertex of $G$; for $h$ these are the two that correspond to the arms of $\Sigma$ ending
+at $h$. Finally, for every perfect matching $M'$ of $\signset(G)$,
+\begin{equation}\label{joining:eq-link}
+  A(\Lambda)\text{ closes }M'\iff
+  A(\Sigma)\cup A(\Theta)\text{ closes }M'\cup\{\{p_D,p_R\}\}.
+\end{equation}
+
+\subhead{Paths and signs}
+Let $(W_s)$ be the $F$-words. We show that $\Pi_s=W_s\Lambda_{\pi(s)}$ is an arm at $s$
+for every $s\in\signset(G)$.
+
+Suppose first that $W_s$ is trivial. Then $\pi(s)=s$ and $\Pi_s=\Lambda_s$. For $s\ne q$
+the path $\Lambda_s$ is an arm of $\Sigma$ or of $\Theta$ at the start $s$, and it is an
+arm in $G$ because the order of $G$ extends the orders of $D$ and of $h+R$. Let $s=q$.
+The arm $\Theta_q$ ends at the smallest vertex $h$ of $h+R$, so either $q=h^+$ and
+$\Theta_q$ is trivial, or $q=r^-$ for some $r\in V(R)$. In the first case
+$\Lambda_q=\Sigma_{p_D}$ is an arm at $h^+$. In the second case all vertices of
+$\Theta_q$ other than $r$ are smaller than $r$, and so are all vertices of $D$.
+
+Suppose now that $W_s=v_0\cdots v_k$ with $k\ge1$. Consecutive vertices of $W_s$ are
+joined by edges of $F$, so they lie alternately in $V(D)\setminus\{h\}$ and in $V(R)$. By
+\cref{lem:spans} the path $W_s$ is a zigzag and an arm at $s$. By \cref{lem:zigzag} it
+suffices to show that all vertices of $\Lambda_{\pi(s)}$ other than $v_k$ lie strictly
+between $v_{k-1}$ and $v_k$.
+\begin{itemize}
+\item Let $v_k\in V(D)\setminus\{h\}$. Then $v_{k-1}\in V(R)$ is greater than $v_k$, and
+$\pi(s)=v_k^+$ by \cref{lem:spans}(ii). The path $\Lambda_{\pi(s)}=\Sigma_{v_k^+}$ lies in
+$D$, and its vertices other than $v_k$ are greater than $v_k$. They are smaller than
+$v_{k-1}$, because all vertices of $D$ are smaller than those of $R$.
+\item Let $v_k\in V(R)$. Then $v_{k-1}\in V(D)\setminus\{h\}$ is smaller than $v_k$, and
+$\pi(s)=v_k^-$. The vertex $v_{k-1}$ has the neighbour $v_k$ in $R$, so $v_{k-1}<h$ by
+the choice of $h$. The path $\Theta_{v_k^-}$ consists of $v_k$ and of vertices of
+$\{h\}\cup V(R)$ smaller than $v_k$, all of which are greater than $v_{k-1}$. If
+$v_k^-\ne q$, this path is $\Lambda_{\pi(s)}$. If $v_k^-=q$, then $\Lambda_{\pi(s)}$
+contains in addition the vertices of $\Sigma_{p_D}$ other than $h$. They are vertices of
+$D$ greater than $h$, and hence they lie strictly between $v_{k-1}$ and $v_k$ as well.
+\end{itemize}
+
+\subhead{The exterior matching}
+By the preceding paragraphs the family $\Lambda$ satisfies the hypotheses of
+\cref{joining:transport} for the ordered graph $G$ and the set $F$. We define
+$\Sigma*\Theta=\Pi$. By \cref{joining:transport} it is a system on $G$, and
+$A(\Sigma*\Theta)$ closes $M$ if and only if $A(\Lambda)$ closes $\pi(M)$. Together with
+\eqref{joining:eq-link} for $M'=\pi(M)$ this proves (i).
+
+For (ii) let $M$ be a perfect matching of $\signset(G)$. The perfect matching
+$\pi(M)\cup\{\{p_D,p_R\}\}$ of the disjoint union of $\signset(D)$ and $\signset(h+R)$ has
+a pair that joins these two groups. The sets $\{A(\Sigma):\Sigma\in\mathfrak S\}$ and
+$\{A(\Theta):\Theta\in\mathfrak T\}$ are flexible. By \cref{lem:choices} there are
+$\Sigma\in\mathfrak S$ and $\Theta\in\mathfrak T$ such that $A(\Sigma)\cup A(\Theta)$
+closes $\pi(M)\cup\{\{p_D,p_R\}\}$. By (i) the matching $A(\Sigma*\Theta)$ closes $M$.
+\end{proof}
+
+The second operation adds a leaf next to its neighbour in the order. We first describe the
+arms that visit a leaf in an arbitrary system.
+
+\begin{lemma}[Arms at a leaf]\label{joining:leaf}
+Let $r$ be a leaf of an ordered graph $D$, let $t$ be its neighbour, and suppose that
+$t<r$. In every system on $D$ the arm at $r^+$ is trivial, the arm at $r^-$ is nontrivial
+and begins with $rt$, and there is exactly one start with origin different from $r$ whose
+arm contains $r$; this arm ends with $tr$. If $t>r$, the same holds with $r^+$ and $r^-$
+interchanged.
+\end{lemma}
+
+\begin{proof}
+The arm at $r^+$ is trivial because $r$ has no greater neighbour. An arm with origin
+different from $r$ that contains $r$ reaches $r$ along the edge $tr$ and ends there, since
+$r$ has no other neighbour. Two arms end at $r$, and one of them is the arm at $r^+$. If
+the arm at $r^-$ were trivial, it would be the second one, and no arm would contain the
+edge $rt$. Hence the arm at $r^-$ is nontrivial. It begins with $rt$ and does not end at
+$r$, so exactly one arm with origin different from $r$ ends at $r$. For $t>r$ we reverse
+the order.
+\end{proof}
+
+Let $D$ be an ordered graph and let $t\in V(D)$. Let the ordered graph $G$ arise from
+$D$ by adding a vertex $r$ whose only neighbour is $t$ and placing $r$ immediately after
+$t$. Let $\Sigma$ be a system on $D$ whose arm at $t^-$ is nontrivial, and let
+$\alpha,\beta$ be the two starts whose arms in $\Sigma$ end at $t$. The arm at $t^-$
+does not end at $t$, so neither $\alpha$ nor $\beta$ is $t^-$. For each
+$\gamma\in\{\alpha,\beta\}$ we define a family $\Sigma^\gamma$ of paths of $G$ by
+\[
+  \Sigma^\gamma_{r^-}=rt\,\Sigma_{t^-},\qquad
+  \Sigma^\gamma_{t^-}=t,\qquad
+  \Sigma^\gamma_{r^+}=r,\qquad
+  \Sigma^\gamma_\gamma=\Sigma_\gamma\,tr,
+\]
+and $\Sigma^\gamma_s=\Sigma_s$ for all starts $s$ of $D$ other than $t^-$ and $\gamma$.
+The following lemma inserts the leaf $r$. Its hypothesis requires more than the
+flexibility of the given order, and its conclusion has the same form for the new leaf.
+
+\begin{lemma}[Inserting a leaf]\label{lem:extreme}
+Let $D$, $t$, $r$ and $G$ be as above.
+\begin{enumerate}
+\item If $\Sigma$ is a system on $D$ whose arm at $t^-$ is nontrivial, then
+$\Sigma^\alpha$ and $\Sigma^\beta$ are systems on $G$, and their arms at $r^-$ are
+nontrivial.
+\item If $\mathfrak S$ is a flexible set of systems on $D$ whose arms at $t^-$ are
+nontrivial, then the set of the systems $\Sigma^\alpha$ and $\Sigma^\beta$ with
+$\Sigma\in\mathfrak S$ is flexible. In particular, if the set of all systems on $D$ with a
+nontrivial arm at $t^-$ is flexible, then the order of $G$ is flexible, and so is the set
+of all systems on $G$ with a nontrivial arm at $r^-$.
+\end{enumerate}
+By reversal, the same statements hold when $r$ is placed immediately before $t$, with
+$t^+$ and $r^+$ in place of $t^-$ and $r^-$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be a system on $D$ whose arm at $t^-$ is nontrivial, and let
+$\gamma\in\{\alpha,\beta\}$.
+
+\subhead{Paths and signs}
+The words are paths, because $r$ is not a vertex of $D$. All vertices of $\Sigma_{t^-}$
+other than $t$ are smaller than $t$, and $t<r$, so $\Sigma^\gamma_{r^-}$ is an arm at
+$r^-$. Let $a$ be the origin of $\gamma$. If $a\ne t$, then $a$ compares with $r$ in the
+same way as with $t$, because $r$ immediately follows $t$; since $\Sigma_\gamma$ is an arm
+that contains $t$, the word $\Sigma_\gamma tr$ is an arm at $\gamma$. If $a=t$, then
+$\gamma=t^+$, the arm $\Sigma_\gamma$ is trivial, and $tr$ is an arm at $t^+$. All other
+words are trivial or are arms of $\Sigma$, and the order of $G$ extends the order of $D$.
+
+\subhead{Edges and terminal vertices}
+The edges of $D$ are used as in $\Sigma$, where the arm $\Sigma_{t^-}$ is now a part of
+the arm at $r^-$. The edge $rt$ lies on the arms at $r^-$ and at $\gamma$ and on no other.
+The arms at $r^+$ and $\gamma$ end at $r$. The arm at $t^-$ and the arm at the start of
+$\{\alpha,\beta\}$ different from $\gamma$ end at $t$. The terminal vertex of
+$\Sigma_{t^-}$ is different from $t$, and the arm at $r^-$ ends there. At all
+vertices of $D$ other than $t$ the number of ending arms is therefore unchanged. So
+$\Sigma^\gamma$ is a system on $G$, and its arm at $r^-$ is nontrivial. This proves (i).
+
+\subhead{The exterior matching}
+For (ii) let $M$ be a perfect matching of $\signset(G)$. Put $S_2=\{t^-,r^+\}$ and
+$S_1=\signset(G)\setminus S_2$. Then $S_1$ arises from $\signset(D)$ by renaming $t^-$ as
+$r^-$. For $\Sigma\in\mathfrak S$ let $A'(\Sigma)$ be the perfect matching of $S_1$ that
+arises from $A(\Sigma)$ by this renaming. The matchings $A'(\Sigma)$ form a flexible
+set. We choose $\Sigma\in\mathfrak S$ such that $A'(\Sigma)$ has the property in
+\cref{joining:reopen}(i). The pair $p=\{\alpha,\beta\}$ belongs to $A(\Sigma)$ and to
+$A'(\Sigma)$. By the preceding paragraph
+\[
+  A(\Sigma^\gamma)=(A'(\Sigma)\setminus\{p\})\cup B_\gamma,
+\]
+where
+\[
+  B_\alpha=\{\{\alpha,r^+\},\{\beta,t^-\}\},\qquad
+  B_\beta=\{\{\beta,r^+\},\{\alpha,t^-\}\}.
+\]
+These are two different perfect matchings of the four ports of $S_2\cup p$, so
+$\{B_\alpha,B_\beta\}$ is flexible. By \cref{joining:reopen}(ii) one of
+$A(\Sigma^\alpha)$ and $A(\Sigma^\beta)$ closes $M$.
+\end{proof}
+
+If $t$ itself is a leaf of $D$ whose neighbour is smaller than $t$, then the arm at
+$t^-$ is nontrivial in every system on $D$ by \cref{joining:leaf}, and in
+\cref{lem:extreme} it suffices that the order of $D$ is flexible. The reversed statement
+holds in the same way if the neighbour of $t$ is greater than $t$.

@@ -1,0 +1,1003 @@
+\section{Two positive starts at the attaching vertex}\label{s:doubleclique}
+
+In this section we prove \cref{prop:dense}(iii). Let $K$ be a complete graph with $m-1$
+vertices, where $m\ge4$, and let $v\notin V(K)$ be adjacent to exactly $d$ vertices of
+$K$, one of which is $r$. We have to construct a strong double system on $v,K$ ending at
+$r$ for all $m\ge4$ and all $d$ with $2\le d\le m-1$. For $m\ge4$ and
+$C\subseteq\{2,\ldots,m\}$ let $D_m(C)$ denote the graph on $\{1,\ldots,m\}$ in which
+$2,\ldots,m$ form a complete graph and $1$ has the set $C$ of neighbours. All vertices
+of $K$ are equivalent. Therefore it suffices to consider, for each pair $(m,d)$, the
+graph $D_m(C)$ for \emph{one} set $C$ with $m\in C$ and $|C|=d$. Here $v$ corresponds to
+$1$ and $r$ to $m$, and $\{2,\ldots,m\}$ has its natural order. In some of the
+constructions we use the names $c$ for $v$ and $0,1,\ldots,m-2$ for the vertices of $K$
+in their order.
+
+\Cref{double:coverage} shows where each pair $(m,d)$ is treated. We put
+\[
+  g=\Bigl\lfloor\frac{m-11}4\Bigr\rfloor\qquad\text{for }m\ge12 .
+\]
+
+\tabletitle{double:coverage}{The cases of \cref{prop:dense}(iii), where $m-1$ is the
+number of vertices of the clique and $d$ the number of neighbours of $v$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+$m$ & $d$ & Construction\\
+\midrule
+$4,5$ & $2\le d\le m-2$ & Tables, \cref{double:direct}\\
+ & $m-1$ & Removal of a leaf, \cref{double:full}\\
+$6$ & $2$ & Two contacts, \cref{double:shortlow}\\
+ & $3,4$ & Removal of a leaf, \cref{double:special}\\
+ & $5$ & Removal of a leaf, \cref{double:full}\\
+$7$ & $2$ & Two contacts, \cref{double:shortlow}\\
+ & $3$ & Removal of a leaf, \cref{double:special}\\
+ & $4,5$ & Removal of a leaf, \cref{double:shorthigh}\\
+ & $6$ & Removal of a leaf, \cref{double:full}\\
+$8,\ldots,11$ & $2,3$ & Two contacts and a cut, \cref{double:shortlow}\\
+ & $4\le d\le m-2$ & Removal of a leaf, \cref{double:shorthigh}\\
+ & $m-1$ & Removal of a leaf, \cref{double:full}\\
+$\ge12$ & $2\le d\le m-9-2g$ & Two contacts and cuts, \cref{double:low}\\
+ & $m-8-2g\le d\le m-1$ & Removal of a leaf, \cref{double:high}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We keep the conventions of \cref{s:dense} and use the bundles and sides of
+\cref{A2:s-blocks}. In particular $L_i$ and $R_i$ are the arms at $i^-$ and $i^+$, the
+inventory $[\mathsf w]$ of a word is the formal sum of its pairs of consecutive letters,
+$\mathtt A$ and $\mathtt B$ stand for $10$ and $11$ in short words, and an inventory in
+the notation $\mathsf w_0/\mathsf w_1/\cdots$ lists in $\mathsf w_i$ the greater letters
+of the pairs with smaller letter $i$. The neighbours of $v$ are also called its
+\emph{contacts}.
+
+\subsection{Three operations}\label{double:s-operations}
+
+We first describe how a strong double system arises from flexible systems on slightly
+different graphs. The first operation starts from a graph in which $v$ carries an
+additional leaf. The next lemma removes this leaf and turns its positive start into a
+second positive start at $v$.
+
+\begin{lemma}[Removing a temporary leaf]\label{double:leaf}
+Let $D$ be an ordered graph with at least three vertices whose smallest vertices are
+$l<v$, and suppose that $l$ is a leaf with the neighbour $v$. Let $\mathfrak S$ be a
+flexible set of systems on $D$ such that in every member the arm at $v^+$ is nontrivial
+and the arm at $l^+$ has at least three vertices. Let $\Sigma\in\mathfrak S$ be a system
+whose arm at $v^-$ is trivial. Then there is exactly one vertex $j>v$ whose arm
+$\Sigma_{j^-}$ contains $l$, and this arm ends with $v,l$. Define $U=U(\Sigma)$ as
+follows.
+\begin{itemize}
+\item $U_{F_1}$ arises from $\Sigma_{l^+}$ by deleting the first letter $l$, and
+$U_{F_2}=\Sigma_{v^+}$.
+\item $U_{j^-}$ arises from $\Sigma_{j^-}$ by deleting the last letter $l$.
+\item $U_s=\Sigma_s$ for all other starts $s$ of $D-\{l,v\}$.
+\end{itemize}
+The families $U(\Sigma)$ obtained in this way form a strong double system on
+$v,D-\{l,v\}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma\in\mathfrak S$. The arm at $l^-$ is trivial, since $l$ is the smallest
+vertex. The arm at $l^+$ is nontrivial and begins with $l,v$. So the edge $lv$ lies on
+exactly one further arm, and this is the only arm other than those at $l^-$ and $l^+$
+that contains $l$. It arrives at $l$ along $vl$ and ends there. Its start is negative,
+because $l$ is the smallest vertex. Hence it is either the arm $vl$ at $v^-$ or an arm
+at $j^-$ with $j>v$ that ends with $v,l$.
+
+\subhead{Unit systems}
+Suppose now that $\Sigma_{v^-}$ is trivial, and let $j$ and $U$ be as in the statement.
+The words of $U$ are paths of $D-l$ and satisfy the sign conditions. The paths $U_{F_1}$
+and $U_{F_2}$ start at $v$ and are nontrivial by hypothesis. The edge $lv$ has been
+removed from both arms that contain it, the omitted arms at $l^-$ and $v^-$ are trivial,
+and all other edges are used as in $\Sigma$. So every edge of $D-l$ lies on exactly two
+paths of $U$.
+
+In $\Sigma$ the arms at $l^-$ and $j^-$ end at $l$. The arm at $v^-$ and one further arm
+end at $v$. Let $a$ be the start of this further arm. The arms at $v^+$ and $l^+$ do not
+end at $v$, so $a$ is a start of $D-\{l,v\}$, and $a\ne j^-$. The paths of $U$ that end
+at $v$ are those at $a$ and $j^-$, and for every other vertex of $D-l$ the two arms that
+end there are kept. Hence $U$ is a two-fold unit system. If $l^+$ and $v^+$ are renamed
+as $F_1$ and $F_2$, then
+\begin{equation}\label{double:eq-leaf}
+  A(U)=\bigl(A(\Sigma)\setminus\{\{l^-,j^-\},\{v^-,a\}\}\bigr)\cup\{\{j^-,a\}\} .
+\end{equation}
+
+\subhead{The exterior matching}
+Let $M$ be a perfect matching of $\signset(D-\{l,v\})\cup\{F_1,F_2\}$. With the same
+renaming let $M'$ be the perfect matching $M\cup\{\{l^-,v^-\}\}$ of $\signset(D)$, and
+choose $\Sigma\in\mathfrak S$ that closes $M'$. If $\Sigma_{v^-}$ were the arm $vl$,
+then $\{l^-,v^-\}$ would belong to $A(\Sigma)$ and to $M'$, and it would form a
+component of $\Gamma(A(\Sigma),M')$. This is impossible, because $\signset(D)$ has more
+than two elements. So $\Sigma_{v^-}$ is trivial and $U=U(\Sigma)$ is defined. The cycle
+$\Gamma(A(\Sigma),M')$ contains the path $j^-,l^-,v^-,a$. By \eqref{double:eq-leaf}
+replacing this path by the edge $j^-a$ gives $\Gamma(A(U),M)$, which is therefore a
+single cycle.
+\end{proof}
+
+The second operation does not need an additional leaf. It adds $v$ and one further edge
+to a flexible order in which the smallest and the greatest vertex are not adjacent. The
+following lemma describes it.
+
+\begin{lemma}[Two contacts]\label{double:two}
+Let $D$ be an ordered graph with smallest vertex $y$ and greatest vertex $x\ne y$, and
+suppose that $xy\notin E(D)$. Let $\mathfrak S$ be a nonempty flexible set of systems on
+$D$ such that in every member $\Sigma$ the arm $\Sigma_{y^+}$ contains $x$ and the arm
+$\Sigma_{x^-}$ does not end at $y$. Let $D^+$ be the graph obtained from $D$ by adding
+the edge $xy$, and let $c$ be a new vertex, smaller than all vertices of $D$, with the
+contacts $x$ and $y$. For $\Sigma\in\mathfrak S$ write $\Sigma_{y^+}=y\,P\,x\,Q$, where
+$P$ and $Q$ are possibly empty words, and let $b$ be the start paired with $y^-$ in
+$A(\Sigma)$. We define two families $U$ and $U'$. In both of them the paths at
+$F_1,F_2,y^+,x^-$ are
+\[
+  c\,\Sigma_{x^-},\qquad c\,x\,P^{-1}\,y,\qquad y\,x\,Q,\qquad x\,y\,c .
+\]
+Furthermore
+\[
+  U_{y^-}=y\,c,\quad U_b=\Sigma_b,\qquad\text{and}\qquad
+  U'_{y^-}=y,\quad U'_b=\Sigma_b\,c ,
+\]
+and $U_s=U'_s=\Sigma_s$ for all other starts $s$ of $D$. Then the families $U$ and $U'$,
+for all $\Sigma\in\mathfrak S$, form a strong double system on $c,D^+$. In every member
+$x^-$ is an arrival, and its path is $x\,y\,c$.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma\in\mathfrak S$. The arm at $y^-$ is trivial, so $b$ is the start of the only
+other arm that ends at $y$. The arm at $y^+$ contains $x$ and does not end at $y$, and
+$b\ne x^-$ by hypothesis. An arm that ends at the smallest vertex $y$ and is nontrivial
+belongs to a negative start. Hence $b=z^-$ with $y<z<x$, and the definitions of $U$ and
+$U'$ do not conflict.
+
+\subhead{Unit systems}
+The word $\Sigma_{x^-}$ begins with $x$, and $c$ is not a vertex of $D$, so all words
+are paths. The paths at $F_1$ and $F_2$ start at $c$ and are nontrivial. The path
+$y\,x\,Q$ is an arm at $y^+$, because its letters are letters of $\Sigma_{y^+}$. The
+remaining new words are arms at the starts $x^-,y^-,b$, since $c$ is smaller than all
+other vertices and $y<x$.
+
+The edges of $\Sigma_{x^-}$ now lie on the path at $F_1$. The edges of $y\,P\,x$ lie on
+the path at $F_2$, and those of $x\,Q$ on the path at $y^+$. So every edge of $D$ is
+used twice. The edge $xy$ lies on the paths at $y^+$ and $x^-$, the edge $cx$ on those
+at $F_1$ and $F_2$, and the edge $cy$ on the path at $x^-$ and on the path at $y^-$ in
+$U$ or at $b$ in $U'$.
+
+The paths at $F_1$ and $y^+$ end where $\Sigma_{x^-}$ and $\Sigma_{y^+}$ end. The path
+at $F_2$ and one of the paths at $b$ and $y^-$ end at $y$. The path at $x^-$ and the
+other one of the paths at $b$ and $y^-$ end at $c$. All other terminal vertices are
+unchanged, so $U$ and $U'$ are two-fold unit systems. Let $\varphi$ be the renaming with
+$\varphi(x^-)=F_1$ and $\varphi(y^-)=F_2$ that fixes all other starts, and write
+$\varphi(A)$ for the image of a matching. Then $\{b,F_2\}\in\varphi(A(\Sigma))$ and
+\begin{align*}
+  A(U)&=\varphi(A(\Sigma))\cup\{\{x^-,y^-\}\},\\
+  A(U')&=\bigl(\varphi(A(\Sigma))\setminus\{\{b,F_2\}\}\bigr)
+    \cup\{\{b,x^-\},\{y^-,F_2\}\} .
+\end{align*}
+
+\subhead{The exterior matching}
+Let $M$ be a perfect matching of $\signset(D)\cup\{F_1,F_2\}$. Suppose first that
+$\{x^-,y^-\}\notin M$. Let $M_1$ be the matching induced by $M$ after contracting
+$\{x^-,y^-\}$. Choose $\Sigma\in\mathfrak S$ such that $A(\Sigma)$ closes
+$\varphi^{-1}(M_1)$. By \cref{lem:contract} the matching $A(U)$ closes $M$.
+
+Suppose now that $\{x^-,y^-\}\in M$ and put $M_1=M\setminus\{\{x^-,y^-\}\}$. Choose
+$\Sigma\in\mathfrak S$ such that $A(\Sigma)$ closes $\varphi^{-1}(M_1)$. Then
+$\Gamma(\varphi(A(\Sigma)),M_1)$ is a single cycle. Deleting its edge $bF_2$ that comes
+from $\varphi(A(\Sigma))$ leaves a path from $b$ to $F_2$ through all ports other than
+$x^-$ and $y^-$. Together with the edges $F_2y^-$ and $x^-b$ of $A(U')$ and the edge
+$y^-x^-$ of $M$ it forms the single cycle $\Gamma(A(U'),M)$.
+\end{proof}
+
+In the situation of \cref{double:two} the path of a start $s$ other than $x^-,y^-,y^+$
+is $\Sigma_s$, except possibly for the start $b$ that is paired with $y^-$ in
+$A(\Sigma)$. The third operation adds a contact of $v$ to a strong double system. It
+cuts an arm at the new contact and inserts $v$ there, as described in the next lemma.
+
+\begin{lemma}[Cutting an arm]\label{double:cut}
+Let $\mathfrak S$ be a strong double system on $v,D$, let $a=i^-$ and $b=j^-$ be
+different negative starts of $D$, and let $z$ be a vertex of $D$ that is not adjacent to
+$v$. Suppose that for every $U\in\mathfrak S$ the following holds.
+\begin{enumerate}
+\item The start $a$ is an arrival of $U$. We write $U_a=P\,v$.
+\item The path $U_b$ contains $z$ and does not contain $v$. We write $U_b=P'\,z\,Q$,
+where $P'$ is empty if $z=j$.
+\item The letters of $z\,Q$ are smaller than $i$ and do not occur in $P$.
+\end{enumerate}
+For $U\in\mathfrak S$ let $U^{z}$ arise from $U$ by the replacements
+\[
+  U^{z}_a=P\,v\,z\,Q,\qquad U^{z}_b=P'\,z\,v .
+\]
+Then the families $U^{z}$ form a strong double system on $v,D$ for the graph that arises
+from $v+D$ by adding the edge $vz$. In every member $b$ is an arrival with the path
+$P'\,z\,v$, and the other arrival and its path are the same as in $U$.
+\end{lemma}
+
+\begin{proof}
+By (ii) and (iii) the word $P\,v\,z\,Q$ has distinct letters, and its letters after the
+first one are smaller than $i$. The word $P'\,z\,v$ has distinct letters, and $v$ is the
+smallest vertex. So both words are arms at their starts. The edges of $P\,v$ and of
+$z\,Q$ lie on the new path at $a$, those of $P'\,z$ on the new path at $b$, and $vz$
+lies on both. Hence every edge is used twice. The path at $a$ now ends where $U_b$
+ended, and the path at $b$ ends at $v$. Thus $U^{z}$ is a two-fold unit system, and
+$A(U^{z})$ arises from $A(U)$ by interchanging the names $a$ and $b$. Let $\tau$ be this
+interchange. Then $A(U^{z})$ closes a matching $M$ if and only if $A(U)$ closes
+$\tau(M)$, and since $\tau$ does not depend on $U$, the set of the matchings $A(U^{z})$
+is flexible.
+\end{proof}
+
+\subsection{Deletion of edges at the attaching vertex}\label{double:s-blocks}
+
+The systems with a temporary leaf at $v$ are products of bundles in the sense of
+\cref{A2:block}. We delete edges by exchanging some of the bundles for bundles with a
+smaller inventory. The next lemma states what has to be verified for this operation.
+
+\begin{lemma}[Deleting edges]\label{double:delete}
+Let $D$ be a graph on $\{0,\ldots,m\}$ with the natural order, and let $\mathfrak
+B_1,\ldots,\mathfrak B_k$ be bundles on pairwise disjoint sets $T_1,\ldots,T_k$ of starts
+with the union $\signset(D)$, such that all members of their product are systems on $D$.
+Let $E'\subseteq E(D)$, and let $\mathfrak B_i'$ be a bundle on $T_i$ for $1\le i\le k$.
+Suppose that
+\begin{enumerate}
+\item for every $i$ and every vertex $w$ the number of words that end at $w$ is the same
+in $\mathfrak B_i$ and in $\mathfrak B_i'$,
+\item $\sum_i[\mathfrak B_i']=\sum_i[\mathfrak B_i]-2\sum_{e\in E'}e$, and
+\item there are sets of vertices, each of which is connected by one of the bundles
+$\mathfrak B_i'$, such that the graph on $\{0,\ldots,m\}$, in which two vertices are
+adjacent whenever they belong to a common one of these sets, is connected.
+\end{enumerate}
+Then the product of $\mathfrak B_1',\ldots,\mathfrak B_k'$ is a flexible set of systems
+on $D-E'$.
+\end{lemma}
+
+\begin{proof}
+Since the members of the product of the bundles $\mathfrak B_i$ are systems on $D$, we
+have $\sum_i[\mathfrak B_i]=2\sum_{e\in E(D)}e$, and at every vertex two words of the
+bundles end. By (i) and (ii) the bundles $\mathfrak B_i'$ satisfy the hypotheses (i) and
+(ii) of \cref{A2:blocks} for the graph $D-E'$. By (iii) the last assertion of that lemma
+applies.
+\end{proof}
+
+The set $E'$ may be empty. In this case the lemma allows us to restrict the choices in a
+bundle. For large $m$ we apply it to the families of \cref{A1:assemble}. They are
+products of the following bundles: the left boundary at the starts
+$0^-,\ldots,(2\ell-1)^-$, the reflected right boundary at the starts
+$m^+,\ldots,(m-9)^+$, and for every $k$ with $\ell\le k\le m-5$ the bundle of the two
+arms with centre $k$, whose two options are the two assignments of the tails. The right
+boundary connects $\{m-5,\ldots,m\}$ by \cref{A1:boundary}(iv), and the bundle with
+centre $k$ connects $\{k-1,k+1\}$. Some of our left boundaries do not connect all of
+$\{0,\ldots,\ell\}$. The next lemma shows that this is not necessary.
+
+\begin{lemma}\label{double:link}
+Let $\ell\in\{5,6\}$ and $m\ge\ell+5$. The graph on $\{0,\ldots,m\}$, in which two
+vertices are adjacent whenever they belong to a common one of the sets
+\[
+  \{0,1,\ldots,\ell-2,\ell\},\qquad\{k-1,k+1\}\ \text{ for }\ell\le k\le m-5,\qquad
+  \{m-5,\ldots,m\},
+\]
+is connected.
+\end{lemma}
+
+\begin{proof}
+For $\ell-1\le w\le m-6$ the vertices $w$ and $w+2$ are adjacent, since $\ell\le w+1\le
+m-5$. Hence each of the vertices $\ell-1,\ell,\ldots,m-6$ lies in the component that
+contains $m-5,\ldots,m$. This component contains $\ell$, because $\ell\le m-5$, and
+therefore also $0,\ldots,\ell-2$.
+\end{proof}
+
+\subsection{High degrees for large cliques}\label{double:s-high}
+
+Let $m\ge12$. In this subsection $\Lambda_m$ is the graph of \cref{s:largeclique}, in
+which $1,\ldots,m$ form a complete graph and $0$ is a leaf at $1$. We delete edges $1x$
+with $2\le x\le m-1$ from $\Lambda_m$ and change only negative arms of the systems in
+\cref{A1:Lsystems}. The changes concern the complete groups and the left boundary.
+
+\subhead{Complete groups}
+As in \cref{s:largeclique}, a complete group consists of the starts $T^-,U^-,V^-,W^-$
+for a number $H\in\{12,16,\ldots\}$ with $W=H+3\le m$, where
+\[
+  X=H-5,\qquad(P,Q,R,S,T,U,V,W)=(H-4,H-3,\ldots,H+3) .
+\]
+There are $g$ complete groups. \Cref{double:t-groups} contains the prefixes of the heads
+$\mu_T,\mu_U,\mu_V,\mu_W$ from \cref{lcl:leaf} and the prefixes that replace them.
+
+\tabletitle{double:t-groups}{Prefixes in a complete group without the edges $1T$ and
+$1V$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclllll@{}}
+\toprule
+$H$ & Deleted & $T^-$ & $U^-$ & $V^-$ & $W^-$\\
+\midrule
+$12$ & --- & \txt{T1S2Q4P} & \txt{U2P4R3T1Q} & \txt{V1U3R2S} & \txt{W1V2T4S3Q}\\
+ & $1T,1V$ & \txt{T2S1Q4P} & \txt{U2P4R3Q} & \txt{V2R3S} & \txt{W1U3T4S2Q}\\
+$\ge16$ & --- & \txt{T1Q2S3X4P} & \txt{U1T2R3P} & \txt{V1S5P2U3R4Q} & \txt{W1V2S4T3Q}\\
+ & $1T,1V$ & \txt{T2Q1S3X4P} & \txt{U3R2P} & \txt{V2S5P3R4Q} & \txt{W1U2S4T3Q}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The next lemma states the effect of this replacement.
+
+\begin{lemma}\label{double:groups}
+If the prefixes of $\mu_T,\mu_U,\mu_V,\mu_W$ in a complete group are replaced by those
+in the second row for the respective $H$ in \cref{double:t-groups}, then the resulting
+words are heads at the same starts with the same centres, and the inventory decreases by
+$2(1T+1V)$.
+\end{lemma}
+
+\begin{proof}
+In every column the prefixes for the same $H$ have the same first and the same last
+letter. All letters of a new prefix occur in the old prefix, except for the letter $U$
+at $W^-$. By \cref{lcl:leaf} the letter $U$ does not occur in $\mu_W$. It is smaller
+than $W$, and it differs from the two neighbours $k\pm1$ of the centre $k$ of $\mu_W$,
+because $U$ is a letter of $\lambda_W$ and $k\pm1$ are not, by \cref{A1:headlemma}. All
+further letters of the new prefixes are smaller than the first one. By \cref{A1:prefix}
+the new words are heads with the same centres.
+
+Every pair of consecutive letters in these prefixes consists of one letter in
+$\{1,\ldots,5\}$ and one letter in $\{X,P,\ldots,W\}$. The following table lists the
+neighbours of the former letters in the four prefixes, with multiplicities.
+\begin{center}\smalltable
+\begin{tabular}{@{}cllll@{}}
+\toprule
+ & \multicolumn{2}{c}{$H=12$} & \multicolumn{2}{c}{$H\ge16$}\\
+Letter & Old & New & Old & New\\
+\midrule
+1 & \txt{QSTTUVVW} & \txt{QSUW} & \txt{QSTTUVVW} & \txt{QSUW}\\
+2 & \txt{PQRSSTUV} & \txt{PQRSSTUV} & \txt{PQRSSTUV} & \txt{PQRSSTUV}\\
+3 & \txt{QRRSTU} & \txt{QRRSTU} & \txt{XPQRRSTU} & \txt{XPQRRSTU}\\
+4 & \txt{PPQRST} & \txt{PPQRST} & \txt{XPQRST} & \txt{XPQRST}\\
+5 & --- & --- & \txt{PS} & \txt{PS}\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the assertion about the inventory.
+\end{proof}
+
+\subhead{The left boundary}
+For $0\le\delta\le7$ let $X_\delta$ be the set in the following table, which has
+$\delta$ elements.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\delta$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$X_\delta$ & $\varnothing$ & \txt{3} & \txt{34} & \txt{34A} & \txt{3456} & \txt{3456A} &
+  \txt{34567A} & \txt{345678A}\\
+\bottomrule
+\end{tabular}
+\end{center}
+We define sets $\mathcal B_{12}^{\delta}$ of families $(L_0,\ldots,L_{11})$. In all of
+them $L_0,L_1,L_2$ are chosen as in \eqref{A1:common}. We put $\mathcal
+B_{12}^0=\mathcal B_{12}$. The other arms are described by \cref{double:t-low}, and for
+$\delta\le5$ the arms at the starts that are missing in the table are those of $\mathcal
+B_{12}$ in \cref{lcl:base}.
+\begin{itemize}
+\item For $\delta=1$ and $\delta=2$ we use the parts I and II of \cref{double:t-low},
+respectively. For $\delta=3$ we use the parts II and IV.
+\item For $\delta\ge4$ we use part III, where $\{i,j\}=\{7,8\}$ and $\mathsf p,\mathsf
+q$ are words whose first letters are $i$ and $j$. For $\delta=4$ and $\delta=5$ we take
+$(\mathsf p,\mathsf q)=(\txt{7126},\txt{81})$ or $(\txt{8126},\txt{71})$. For $\delta=5$
+we also use part IV.
+\item For $\delta=6$ we take either $(\mathsf p,\mathsf q)=(\txt{726},\txt{81})$ and
+part V, or $(\mathsf p,\mathsf q)=(\txt{826},\txt{721})$ and part VI.
+\item For $\delta=7$ we take $(\mathsf p,\mathsf q)=(\txt{726},\txt{821})$ or
+$(\txt{826},\txt{721})$, and we use part VII.
+\end{itemize}
+In each case an alternative of every part that is used, the pair $(\mathsf p,\mathsf
+q)$, the alternatives of $\mathcal B_{12}$ at the other starts and the choice in
+\eqref{A1:common} are independent of each other. The alternatives for $\delta=6$ in the
+parts V and VI depend on $(\mathsf p,\mathsf q)$ as described.
+
+\tabletitle{double:t-low}{Parts of the sets $\mathcal B_{12}^{\delta}$. In part III the
+words belong to the starts $3,4,5,6,i,j$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclc@{}}
+\toprule
+Part & Starts & Alternatives & Last letters\\
+\midrule
+I & $3,4,5,6$ & \txt{32 41 5142 6123} & \txt{2123}\\
+ & & \txt{32 41 51423 612} & \txt{2132}\\
+ & & \txt{32 412 51423 61} & \txt{2231}\\
+ & & \txt{32 4123 5142 61} & \txt{2321}\\
+\midrule
+II & $3,4,5,6$ & \txt{32 42 51 6123} & \txt{2213}\\
+ & & \txt{32 423 51 612} & \txt{2312}\\
+ & & \txt{32 423 512 61} & \txt{2321}\\
+ & & \txt{32 42 5123 61} & \txt{2231}\\
+\midrule
+III & $3,\ldots,8$ & \txt{32 42 5243 623} $\mathsf p$\txt{354} $\mathsf q$
+ & \txt{223341}\\
+ & & \txt{32 42 5243 62354} $\mathsf p$\txt{3} $\mathsf q$ & \txt{223431}\\
+ & & \txt{32 423 5342 6254} $\mathsf p$\txt{3} $\mathsf q$ & \txt{232431}\\
+ & & \txt{32 423 52 6243} $\mathsf p$\txt{354} $\mathsf q$ & \txt{232341}\\
+\midrule
+IV & $9,10,11$ & \txt{918273546 A2937465 B1725834} & \txt{654}\\
+ & & \txt{91827354 A2937465 B17258346} & \txt{456}\\
+\midrule
+V & $9,10,11$ & \txt{918273546 A2937465 B125834} & \txt{654}\\
+ & & \txt{91827354 A2937465 B1258346} & \txt{456}\\
+\midrule
+VI & $9,10,11$ & \txt{918527346 A2937465 B18354} & \txt{654}\\
+ & & \txt{91852734 A2937465 B183546} & \txt{456}\\
+\midrule
+VII & $9,10,11$ & \txt{9273546 A258374 B193465} & \txt{645}\\
+ & & \txt{927354 A2583746 B193465} & \txt{465}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following lemma states the properties of these sets that are required in
+\cref{double:delete,double:link}.
+
+\begin{lemma}\label{double:bounds}
+For $0\le\delta\le7$ the set $\mathcal B_{12}^{\delta}$ is a bundle on
+$\{0^-,\ldots,11^-\}$ that connects $\{0,1,2,3,4,6\}$. Its inventory is
+\[
+  [\mathcal B_{12}^{\delta}]=[\mathcal B_{12}]-2\sum_{x\in X_\delta}\langle1,x\rangle ,
+\]
+and at every vertex the same number of words end in $\mathcal B_{12}^{\delta}$ and in
+$\mathcal B_{12}$.
+\end{lemma}
+
+\begin{proof}
+For $\delta=0$ this is part of \cref{A1:bound}. Let $\delta\ge1$. In every word of
+\cref{double:t-low} the letters are distinct and the first one is the greatest one.
+
+\case{Inventories}
+The four alternatives of part III have the same inventory for a fixed pair $(\mathsf
+p,\mathsf q)$, and the alternatives of every other part have the same inventory. The
+values are given in the following table, in which the starts $3,\ldots,8$ of part III
+are listed for each pair $(\mathsf p,\mathsf q)$. The first three rows are the
+inventories of $\mathcal B_{12}$ at the respective starts, by \cref{A1:inv-twelve} and
+by the inventory $13+12+14$ at the starts $3,4$.
+\begin{center}\smalltable
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Arms & Starts & Inventory\\
+\midrule
+$\mathcal B_{12}$ & $3,\ldots,6$ & \txt{-/2334456/334}\\
+$\mathcal B_{12}$ & $7,8$ & \txt{-/5678/4566/456/5}\\
+$\mathcal B_{12}$ & $9,10,11$ & \txt{-/789AAB/57789A/457789/5667/68}\\
+\midrule
+I & $3,\ldots,6$ & \txt{-/24456/334}\\
+II & $3,\ldots,6$ & \txt{-/256/334}\\
+III, $(\txt{7126},\txt{81})$ or $(\txt{8126},\txt{71})$ & $3,\ldots,8$ &
+  \txt{-/278/3344566/456/5}\\
+III, $(\txt{726},\txt{81})$ & $3,\ldots,8$ & \txt{-/8/33445667/456/5}\\
+III, $(\txt{826},\txt{721})$ or $(\txt{726},\txt{821})$ & $3,\ldots,8$ &
+  \txt{-/2/334456678/456/5}\\
+IV & $9,10,11$ & \txt{-/789B/57789A/457789/5667/68}\\
+V & $9,10,11$ & \txt{-/289B/5789A/457789/5667/68}\\
+VI & $9,10,11$ & \txt{-/889B/579A/457789/5667/68}\\
+VII & $9,10,11$ & \txt{-/9B/579A/457789/5667/68}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtracting the inventories of $\mathcal B_{12}$ gives the change $-2(13)$ for part I,
+$-2(13+14)$ for part II and $-2\langle1,10\rangle$ for part IV. For part III with
+$\delta\in\{4,5\}$ the change is $-2(13+14+15+16)$. If we start from the arms for
+$\delta=5$, then the two changes for $\delta=6$ are
+\begin{gather*}
+  (-17-12+27)+(-17-27+12)\qquad\text{and}\\
+  (-17-18+27+28)+(-17+18-27-28),
+\end{gather*}
+where the first bracket belongs to the starts $3,\ldots,8$ and the second one to
+$9,10,11$. Both sums are $-2(17)$. For $\delta=7$ the change is
+\[
+  (-17-18+27+28)+(-17-18-27-28)=-2(17+18) .
+\]
+Hence in each case all members have the asserted inventory.
+
+\case{Last letters}
+The arms $L_0,L_1,L_2$ end at $0,0,1$ in some order. By \cref{double:t-low} the arms at
+the starts $3,\ldots,6$ end at $1,2,2,3$ in some order for the parts I and II, and the
+arms $L_7,L_8$ of $\mathcal B_{12}$ end at $3,4$ in some order. In part III the six arms
+end at $1,2,2,3,3,4$ in some order. The arms at the starts $9,10,11$ end at $4,5,6$ in
+some order. So each of $0,\ldots,4$ is the last letter of two words, and each of $5$ and
+$6$ is the last letter of one word. By \cref{A1:boundary}(iii) the same holds for
+$\mathcal B_{12}$.
+
+\case{Exchanges}
+We have to connect $0,1,2,3,4,6$ at every member. The choice in \eqref{A1:common} is an
+exchange between $0$ and $1$. Consider the four alternatives of part I, II or III in
+their cyclic order. The last letters show that the passage from one alternative to the
+next one, and from the last one to the first one, is an exchange between the following
+pairs.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Part & First, second & Second, third & Third, fourth & Fourth, first\\
+\midrule
+I & $2,3$ & $1,2$ & $2,3$ & $1,3$\\
+II & $2,3$ & $1,2$ & $2,3$ & $1,3$\\
+III & $3,4$ & $2,3$ & $3,4$ & $2,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\delta\le3$ the two exchanges that are available at an alternative of part I or II
+connect $1,2,3$. The arms $L_7,L_8$ of $\mathcal B_{12}$ give an exchange between $3$
+and $4$. For $\delta\ge4$ the two exchanges available at an alternative of part III
+connect $2,3,4$. If the two pairs $(\mathsf p,\mathsf q)$ are interchanged and the
+alternative of part III is kept, then the last letters at $7^-$ and $8^-$ are
+interchanged. One of them is $1$ and the other one is $3$ or $4$. For $\delta=6$ we also
+replace the alternative of part V by the alternative of part VI with the same last
+letters, or conversely. So this is an exchange between $1$ and $3$ or between $1$ and
+$4$. Hence $0,1,2,3,4$ are connected in all cases.
+
+For $\delta\in\{1,2,4\}$ the arms at $9^-,10^-,11^-$ are those of $\mathcal B_{12}$, and
+their exchanges connect $4,5,6$, as shown in the proof of \cref{A1:bound}. In each of
+the parts IV--VII the two alternatives differ by an exchange between $4$ and $6$. So $6$
+is connected with $4$ as well.
+\end{proof}
+
+We combine the boundaries with the changes in the complete groups. The next proposition
+contains the high degrees.
+
+\begin{proposition}\label{double:high}
+Let $m\ge12$ and $m-8-2g\le d\le m-1$. For a suitable set $C$ with $m\in C$ and $|C|=d$
+there is a strong double system on $1,\{2,\ldots,m\}$ for the graph $D_m(C)$. If
+$d=m-1$, then the path at $F_1$ visits $m$ in all members.
+\end{proposition}
+
+\begin{proof}
+Let $q=m-1-d$, so that $0\le q\le2g+7$. We choose $t=\min\{g,\lfloor q/2\rfloor\}$ and
+$\delta=q-2t$. Then $0\le t\le g$ and $0\le\delta\le7$. We choose $t$ complete groups.
+Let $X$ be the union of $X_\delta$ and the sets $\{T,V\}$ of the chosen groups. The
+elements of $X_\delta$ are at most $10$, those of the sets $\{T,V\}$ are at least $12$,
+and $V<W\le m$. So $X\subseteq\{3,\ldots,m-1\}$ and $|X|=q$. Let $D$ be the graph
+obtained from $\Lambda_m$ by deleting the edges $1x$ with $x\in X$.
+
+\case{Systems on $D$}
+We modify the families of \cref{A1:Lsystems}. The boundary $\mathcal B_{12}$ is replaced
+by $\mathcal B_{12}^{\delta}$, and in every chosen group the heads are replaced
+according to \cref{double:groups}. All other parts are kept. In particular the heads
+$\rho_j$ at the positive starts and the right boundary are unchanged. By
+\cref{A1:Lsystems} the original inventory is $2\sum_{e\in E(\Lambda_m)}e$. By
+\cref{double:groups,double:bounds} the new inventory is $2\sum_{e\in E(D)}e$. The new
+heads have the same centres as the old ones, so the bundles of the centres are changed
+only in their first parts, and the same number of words end at every vertex as before.
+By \cref{double:bounds} the left boundary connects $\{0,1,2,3,4,6\}$. By
+\cref{double:link} with $\ell=6$ and by \cref{double:delete} the new families form a
+flexible set of systems on $D$.
+
+\case{Removal of the leaf}
+The heads at $0^+$ and $1^+$ are those of \cref{A1:Lsystems}. Hence in all our systems
+$R_1$ is nontrivial, and $R_0$ begins with $0,1$ and contains $m$. Therefore $R_0$ has
+at least three vertices, and \cref{double:leaf} applies with $l=0$ and $v=1$. It gives a
+strong double system on $1,\{2,\ldots,m\}$ for the graph $D-0$, which is $D_m(C)$ with
+$C=\{2,\ldots,m\}\setminus X$. The path at $F_1$ is $R_0$ without its first letter, so
+it visits $m$.
+\end{proof}
+
+\subsection{Low degrees for large cliques}\label{double:s-low}
+
+Let $m\ge12$ and $n=m-2$. We now denote the vertices of the clique by $0,1,\ldots,n$ and
+the attaching vertex by $c$, where $c$ is smaller than $0$. By \cref{A1:Nsystems} the
+set $\mathfrak N_n$ is a flexible set of systems on the natural order of the complete
+graph on $\{0,\ldots,n\}$ without the edge $0n$. We use the subset $\mathfrak N_n'$ that
+arises if the alternatives at the starts $7^-,8^-,9^-$ are restricted to
+\begin{equation}\label{double:restricted}
+\begin{gathered}
+  \txt{71604325 807162543 9081536274}\quad\text{and}\\
+  \txt{71526043 807162345 9081635274} .
+\end{gathered}
+\end{equation}
+These are the two alternatives of $\mathcal B_{10}$ in \cref{lcl:base} in which $L_9$
+ends at $4$. The right boundary is not restricted. The next lemma collects the
+properties that we need.
+
+\begin{lemma}\label{double:restrict}
+Let $n\ge10$. The set $\mathfrak N_n'$ is a flexible set of systems. In every member
+$R_0$ contains $n$, the terminal matching pairs $0^-$ with $1^-$ or $2^-$, and the
+following assertions hold for $3\le j<n$.
+\begin{enumerate}
+\item If $j\ge12$ and $j\equiv0$ or $1$ modulo $4$, then $L_j$ begins with $j,0,j-1$.
+\item If $j=11$, then $L_j$ begins with \txt{B190A}. If $j=10$, then $L_j$ is
+\txt{A18293705} followed by \txt{46} or \txt{64}.
+\item If $j=9$, then $L_j$ ends at $4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We apply \cref{double:delete} with $E'=\varnothing$ to the bundles of $\mathfrak N_n$,
+where the left boundary $\mathcal B_{10}$ is replaced by its restriction. The inventory
+is unchanged, and by \cref{A1:boundary}(iii) the number of words ending at a vertex is
+the same in all members of $\mathcal B_{10}$. In every member of the restricted set the
+choice in \eqref{A1:common} and the alternatives at the starts $3,4$ and $5,6$ give
+exchanges between $0$ and $1$, between $1$ and $2$ and between $2$ and $3$. The last
+letters of the two alternatives in \eqref{double:restricted} are $5,3,4$ and $3,5,4$,
+which gives an exchange between $3$ and $5$. So the restricted set is a bundle that
+connects $\{0,1,2,3,5\}$. By \cref{double:link}, applied with $\ell=5$ and with $n$ in
+place of $m$, the hypothesis (iii) of \cref{double:delete} holds, and $\mathfrak N_n'$
+is a flexible set of systems. The assertions about $R_0$ and $0^-$ hold in all members
+of $\mathfrak N_n$.
+
+For $10\le j<n$ the head at $j^-$ in \cref{A1:Nsystems} is $\lambda_j$. If $j\ge12$ is
+congruent to $0$ or $1$ modulo $4$, then $j$ is the letter $T$ or $U$ of its group, and
+$\lambda_j$ begins with $T,0,S$ or with $U,0,T$ by \eqref{A1:heads}. This proves (i).
+Assertion (ii) is contained in \eqref{A1:tenlast}, where the head $\lambda_{10}$ has the
+centre $5$ and is followed by one of the two tails $(5,4,6)$ and $(5,6,4)$. Assertion
+(iii) holds by the choice of the alternatives.
+\end{proof}
+
+We cut the arms $L_j$ at the vertices $z_j$ that are defined as follows. Let $J_n$ be
+the sequence of all $j$ with $9\le j<n$ that satisfy $j\le11$, or $j\ge12$ and
+$j\equiv0$ or $1$ modulo $4$, in decreasing order. Put
+\[
+  z_j=j-1\ \text{ for }j\ge12,\qquad z_{11}=10,\qquad z_{10}=5,\qquad z_9=4 .
+\]
+The next proposition contains the low degrees.
+
+\begin{proposition}\label{double:low}
+Let $m\ge12$, $n=m-2$ and $0\le p\le|J_n|$, and let $j_1>\cdots>j_p$ be the first $p$
+elements of $J_n$. There is a strong double system on $c,\{0,\ldots,n\}$ for the graph
+in which $0,\ldots,n$ form a complete graph and $c$ has the $p+2$ contacts
+$0,n,z_{j_1},\ldots,z_{j_p}$. In particular, for every $d$ with $2\le d\le m-9-2g$ there
+is a strong double system on $1,\{2,\ldots,m\}$ for the graph $D_m(C)$ with a suitable
+set $C$ with $m\in C$ and $|C|=d$.
+\end{proposition}
+
+\begin{proof}
+The numbers $z_j$ with $j\ge12$ are different, at least $11$ and at most $n-2$. So the
+vertices $0,n,z_{j_1},\ldots,z_{j_p}$ are different.
+
+\case{Two contacts}
+Let $p=0$. By \cref{double:restrict} the hypotheses of \cref{double:two} hold for
+$\mathfrak N_n'$ with $y=0$ and $x=n$. The arm $L_n$ does not end at $0$, because $0^-$
+is paired with $1^-$ or $2^-$. We obtain a strong double system $\mathfrak D_0$ in which
+$n^-$ is an arrival with the path $n,0,c$. The arms $L_j$ with $3\le j<n$ are arms of
+members of $\mathfrak N_n'$ and do not contain $c$. The second arrival is $0^-$, $1^-$
+or $2^-$.
+
+\case{Further contacts}
+Put $j_0=n$. By induction on $p$ we construct a strong double system $\mathfrak D_p$
+with the required contacts and with the following properties. In every member $j_p^-$ is
+an arrival, and its path is $P_p\,c$ with
+\[
+  P_0=(n,0),\qquad P_p=(j_p,0,j_p-1)\ \text{ if }p\ge1\text{ and }j_p\ge12,
+\]
+and, for $p\ge1$, with
+\[
+  P_p=(11,1,9,0,10)\ \text{ if }j_p=11,\qquad
+  P_p=(10,1,8,2,9,3,7,0,5)\ \text{ if }j_p=10 .
+\]
+If $j_p=9$, the word $P_p$ may depend on the member, since this is the last cut.
+The arms $L_j$ with $3\le j<j_p$ are those of a member of $\mathfrak N_n'$. We have seen
+this for $p=0$. Let $p\ge1$, let $j=j_p$, $z=z_j$ and $i=j_{p-1}$. We apply
+\cref{double:cut} to $\mathfrak D_{p-1}$ with $a=i^-$, $b=j^-$ and the vertex $z$, which
+is not yet a contact. The arm $L_j$ does not contain $c$. By \cref{double:restrict} it
+contains $z$, and we have to check that the part $z\,Q$ of $L_j$ that starts at $z$
+consists of letters that are smaller than $i$ and do not occur in $P_{p-1}$. All letters
+of $L_j$ are at most $j<i$.
+\begin{itemize}
+\item Let $j\ge12$. By \cref{double:restrict}(i) the letters of $z\,Q$ belong to
+$\{1,\ldots,j-1\}$. The letters of $P_{p-1}$ are $n,0$ or $i,0,i-1$, and $i-1\ge j$.
+\item Let $j=11$. Here $z=10$, and the letters of $z\,Q$ belong to $\{1,\ldots,10\}$.
+The letters of $P_{p-1}$ are $n,0$ or $i,0,i-1$ with $i\ge12$.
+\item Let $j=10$. Here $z=5$, and $z\,Q$ is $(5,4,6)$ or $(5,6,4)$. None of the letters
+$4,5,6$ occurs in $P_{p-1}$, which is $(11,0)$ if $n=11$ and $(11,1,9,0,10)$ if
+$n\ge12$.
+\item Let $j=9$. Here $z=4$ is the last letter of $L_9$. It does not occur in $P_{p-1}$,
+which is $(10,0)$ if $n=10$ and $(10,1,8,2,9,3,7,0,5)$ if $n\ge11$.
+\end{itemize}
+Thus \cref{double:cut} gives a strong double system $\mathfrak D_p$ with the additional
+contact $z$. In every member $j^-$ is an arrival, and its path is the part of $L_j$ up
+to $z$ followed by $c$. By \cref{double:restrict} this is the path $P_p\,c$ if $j\ge10$.
+For $j=9$ the sequence $J_n$ ends. The other arms $L_h$ with $3\le h<j$ have not been
+changed.
+
+\case{Degrees}
+Since $m\ge12$ we may write $m=4k+r$ with $k\ge3$ and $0\le r\le3$. For $m=12,13,14$ the
+sequence $J_n$ has $1,2,3$ elements, and $g=0$, so that $m-9-2g$ is $3,4,5$. For
+$m\ge15$ all of $9,10,11$ belong to $J_n$. The elements $j\ge12$ of $J_n$ are at most
+$n-1=4k+r-3$, and their number is $2(k-3)$ if $r\le2$ and $2(k-3)+1$ if $r=3$. Hence
+$p+2$ takes all values from $2$ to $|J_n|+2$, where
+\[
+  |J_n|+2=2k-1\ \text{ for }r\le2,\qquad |J_n|+2=2k\ \text{ for }r=3 .
+\]
+On the other hand $g=k-3$ for $r\le2$ and $g=k-2$ for $r=3$, and $m-9-2g$ is $2k-3$,
+$2k-2$, $2k-1$, $2k-2$ for $r=0,1,2,3$. In each case this number is at most $|J_n|+2$.
+Renaming $c,0,\ldots,n$ as $1,2,\ldots,m$ preserves the order and maps $n$ to $m$.
+\end{proof}
+
+\subsection{Small cliques}\label{double:s-short}
+
+Let $m\le11$. We apply the same operations to the systems of \cref{s:shortclique}. For
+small $d$ we start from the complete graph without one edge on $n+1=m-1$ vertices. The
+next lemma applies \cref{double:two,double:cut} to the systems of \cref{s:nearshort}.
+
+\begin{lemma}\label{double:shortlow}
+Let $d=2$ and $6\le m\le11$, or let $d=3$ and $8\le m\le11$. For a suitable set $C$ with
+$m\in C$ and $|C|=d$ there is a strong double system on $1,\{2,\ldots,m\}$ for the graph
+$D_m(C)$.
+\end{lemma}
+
+\begin{proof}
+Let $n=m-2$, so that $4\le n\le9$, and denote the vertices by $c,0,\ldots,n$ as in
+\cref{double:s-low}. By \cref{A2:nearfour,A2:nearsix} there is a flexible set of systems
+on the natural order of the complete graph on $\{0,\ldots,n\}$ without the edge $0n$
+such that in every member $R_0$ contains $n$ and $0^-$ is paired with $1^-$ or $2^-$.
+Hence $L_n$ does not end at $0$. By \cref{double:two} with $y=0$ and $x=n$ there is a
+strong double system for the contacts $0$ and $n$, in which $n^-$ is an arrival with the
+path $n,0,c$. This settles $d=2$.
+
+Let $m\ge8$, so that $6\le n\le9$. The systems of \cref{A2:nearsix} for $n$ contain the
+group of $\mathcal B_{10}$ at the starts $3^-,4^-$, and therefore $L_4$ is \txt{40312}
+or \txt{40321} in all of them. Since $4^-$ is not paired with $0^-$, this arm is not
+changed in \cref{double:two}. We apply \cref{double:cut} with $a=n^-$, $b=4^-$ and
+$z=3$. The part of $L_4$ that starts at $3$ consists of the letters $1,2,3$. They are
+smaller than $n$ and do not occur in $(n,0)$. So we obtain a strong double system for
+the three contacts $0,3,n$. Renaming $c,0,\ldots,n$ as $1,\ldots,m$ gives the assertion.
+\end{proof}
+
+For the other degrees we use a temporary leaf. Let $\Lambda_m$ be the graph on
+$\{0,\ldots,m\}$ in which $1,\ldots,m$ form a complete graph and $0$ is a leaf at $1$.
+The next lemma treats the case in which $v$ is adjacent to all vertices of the clique.
+
+\begin{lemma}\label{double:full}
+Let $4\le m\le11$. There is a strong double system on $1,\{2,\ldots,m\}$ for the
+complete graph $D_m(\{2,\ldots,m\})$ in which the path at $F_1$ visits $m$ in every
+member. For $m=4$ the paths at $F_1$ and $F_2$ begin with $1,4$ in every member.
+\end{lemma}
+
+\begin{proof}
+For $6\le m\le11$ let $\mathfrak S$ be the product of $\mathcal F_m$ and $\mathcal
+F_m^+$, which is a flexible set of systems on $\Lambda_m$ by \cref{A2:leafshort}. For
+$m\in\{4,5\}$ let $\mathfrak S$ be the flexible set of systems on $\Lambda_m$ of
+\cref{A2:fourfive-leaf}. In all members of these
+sets $R_1$ is nontrivial, and $R_0$ begins with $0,1$ and contains $m$. For $m=4$ the
+arm $R_0$ begins with $0,1,4$ and $R_1$ begins with $1,4$. We apply \cref{double:leaf}
+with $l=0$ and $v=1$. The path at $F_1$ is $R_0$ without its first letter, and the path
+at $F_2$ is $R_1$.
+\end{proof}
+
+For the following values of $d$ the deletion of edges at $1$ has been carried out in
+\cref{s:shortclique}.
+
+\begin{lemma}\label{double:shorthigh}
+Let $m=7$ and $d\in\{4,5\}$, or let $8\le m\le11$ and $4\le d\le m-2$. For a suitable
+set $C$ with $m\in C$ and $|C|=d$ there is a strong double system on $1,\{2,\ldots,m\}$
+for the graph $D_m(C)$.
+\end{lemma}
+
+\begin{proof}
+\Cref{A2:tab-q} contains a set $\mathcal Q_m(Y)$ with $|Y|=m-1-d$ for each of these
+pairs. For $m=7$ the sets $Y$ have $1$ and $2$ elements, and for $m=8,9,10,11$ they have
+$1,2,\ldots,m-5$ elements. In all cases $Y\subseteq\{3,\ldots,8\}$ and $m\notin Y$. By
+\cref{A2:deleteone} the product of $\mathcal Q_m(Y)$ and $\mathcal F_m^+$ is a flexible
+set of systems on $\Lambda_m-\{1y:y\in Y\}$. By \cref{A2:leafshort} the arm $R_1$ is
+nontrivial in all members, and $R_0$ begins with $0,1$ and contains $m$. So
+\cref{double:leaf} gives a strong double system for $D_m(C)$ with
+$C=\{2,\ldots,m\}\setminus Y$.
+\end{proof}
+
+There remain the pairs $(m,d)=(6,4),(6,3),(7,3)$. For them we delete the edges $1y$ with
+$y\in Y$, where $Y$ is $\{5\}$, $\{3,5\}$ and $\{3,5,6\}$, respectively. The left arms
+consist of the outer bundle $\mathfrak O$, that is, $L_0=0$ and $(L_1,L_2)=(1,210)$ or
+$(10,21)$, and of the bundles in \cref{double:t-special}. For $m=7$ there are two such
+bundles, one at the starts $3^-,4^-$ and one at $5^-,6^-,7^-$.
+
+\tabletitle{double:t-special}{Left arms for three further sets $Y$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+$m$ & $Y$ & Options & Last letters & Inventory\\
+\midrule
+6 & \txt{5} & \txt{31 412 5243 6132} & \txt{1232} & \txt{-/23346/345/4}\\
+ & & \txt{312 41 5243 6132} & \txt{2132} & \\
+ & & \txt{312 431 52 61423} & \txt{2123} & \\
+ & & \txt{31 4312 52 61423} & \txt{1223} & \\
+\midrule
+6 & \txt{35} & \txt{32 43 521 6142} & \txt{2312} & \txt{-/246/345/4}\\
+ & & \txt{321 43 52 6142} & \txt{1322} & \\
+ & & \txt{321 42 52 6143} & \txt{1223} & \\
+ & & \txt{32 42 521 6143} & \txt{2213} & \\
+\midrule
+7 & \txt{356} & \txt{321 432} & \txt{12} & \txt{-/2/33/4}\\
+ & & \txt{32 4321} & \txt{21} & \\
+\addlinespace
+ & & \txt{52 6243 714} & \txt{234} & \txt{-/47/456/4}\\
+ & & \txt{5243 62 714} & \txt{324} & \\
+ & & \txt{524 62 7143} & \txt{423} & \\
+ & & \txt{52 624 7143} & \txt{243} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $m=6$ the right arms are those of $\mathcal F_6^+$ in \cref{A2:tab-right}. For $m=7$
+the arms $R_2,\ldots,R_7$ are those of $\mathcal F_7^+$, and the other two arms are
+\begin{equation}\label{double:sevenright}
+  (R_1,R_0)=(\txt{1726354},\txt{0142735})
+  \quad\text{or}\quad(\txt{142735},\txt{01726354}) .
+\end{equation}
+The next lemma contains these three cases.
+
+\begin{lemma}\label{double:special}
+Let $(m,d)$ be $(6,4)$, $(6,3)$ or $(7,3)$. For a suitable set $C$ with $m\in C$ and
+$|C|=d$ there is a strong double system on $1,\{2,\ldots,m\}$ for the graph $D_m(C)$.
+\end{lemma}
+
+\begin{proof}
+Let $D=\Lambda_m-\{1y:y\in Y\}$. We show that the arms that we have described form a
+left side $\mathcal L$ and a right side $\mathcal R$ for $m$ in the sense of
+\cref{A2:side} with $[\mathcal L]+[\mathcal R]=2\sum_{e\in E(D)}e$.
+
+\case{Words and inventories}
+In every word of \cref{double:t-special} the letters are distinct and the first one is
+the greatest one. The options in every part of the table have the stated inventory. The
+inventory of $\mathfrak O$ is $01+12$, so the left arms have the inventories in the
+second column of the following table. The third column contains the inventory of the
+right arms.
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+$Y$ & Left arms & Right arms\\
+\midrule
+\txt{5} & \txt{1/223346/345/4} & \txt{1/46/34566/45566/5566/66}\\
+\txt{35} & \txt{1/2246/345/4} & \txt{1/46/34566/45566/5566/66}\\
+\txt{356} & \txt{1/2247/33456/44} & \txt{1/47/45677/556677/556677/6677/77}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=6$ the right arms are those of $\mathcal F_6^+$, whose inventory is given in
+\cref{A2:tab-invf}. For $m=7$ the two options in \eqref{double:sevenright} have distinct
+letters, the first one of which is the smallest one, and both have the inventory
+\txt{1/47/4677/5567/5}. The options of $\mathcal F_7^+$ at the same starts have the
+inventory \txt{1/77/4567/4567/5}. Hence the inventory of the right arms arises from
+$[\mathcal F_7^+]$ by adding $14+27+35-17-25-34$, which gives the last row. In each row
+the two inventories add up to $2(01)$, twice the sum of the edges $1w$ with
+$w\in\{2,\ldots,m\}\setminus Y$, and twice the sum of the edges between the vertices
+$2,\ldots,m$.
+
+\case{Last letters and exchanges}
+The words of $\mathfrak O$ end at $0,0,1$. For $m=6$ the other left arms end at
+$1,2,2,3$ in some order. In the order in which the options are listed, and cyclically,
+the passages from one option to the next one are exchanges between $1$ and $2$ and
+between $2$ and $3$ alternately. So both exchanges are available at every option. For
+$m=7$ the other left arms end at $1,2$ and at $2,3,4$. The two options at $3^-,4^-$
+differ by an exchange between $1$ and $2$. The passages between the four options at
+$5^-,6^-,7^-$, taken in cyclic order, are exchanges between $2$ and $3$, between $3$ and
+$4$, between $2$ and $4$, and between $3$ and $4$, so at every option the vertices
+$2,3,4$ are connected. Together with the exchange between $0$ and $1$ in $\mathfrak O$
+the left arms connect $\{0,1,2,3\}$ for $m=6$ and $\{0,1,2,3,4\}$ for $m=7$, and the
+numbers of words that end at the vertices are $\tau_m(w)$. Hence they form a left side.
+
+For $m=6$ the right side is $\mathcal F_6^+$. For $m=7$ the two options in
+\eqref{double:sevenright} end at $4,5$ and at $5,4$, as the options of $\mathcal F_7^+$
+at the same starts do. So the right arms form a right side as well.
+
+\case{Conclusion}
+By \cref{A2:sides} the product of $\mathcal L$ and $\mathcal R$ is a flexible set of
+systems on $D$. In every member $R_1$ is nontrivial, and $R_0$ begins with $0,1$ and has
+more than two letters. By \cref{double:leaf} with $l=0$ and $v=1$ there is a strong
+double system for $D_m(C)$ with $C=\{2,\ldots,m\}\setminus Y$, and $m\in C$.
+\end{proof}
+
+\subsection{Cliques with three and four vertices}\label{double:s-four}
+
+For $m\in\{4,5\}$ and $d\le m-2$ we give the strong double systems directly, as in the
+next lemma.
+
+\begin{lemma}\label{double:direct}
+Let $(m,d)$ be $(4,2)$, $(5,2)$ or $(5,3)$, and let $C=\{2,\ldots,d\}\cup\{m\}$. The
+rows of \cref{double:t-42,double:t-52,double:t-53}, respectively, form a strong double
+system on $1,\{2,\ldots,m\}$ for the graph $D_m(C)$. For $m=5$ the path at $F_1$ visits
+$5$ in every member.
+\end{lemma}
+
+\begin{proof}
+Every row describes a family of words at the starts in the heading of the second column,
+in this order. The first column lists the last letters of these words, and the last
+column lists some of the pairs $uw$ of vertices for which another row of the same table
+arises by an exchange between $u$ and $w$. For every row we verify the following from
+the table.
+\begin{itemize}
+\item The letters of every word are distinct, and they are on the side of the first
+letter that is prescribed by the start. The words at $F_1$ and $F_2$ begin with $1$ and
+have further letters.
+\item The pairs of consecutive letters of the words are the edges of $D_m(C)$, each of
+them exactly twice. Hence all words are paths of $D_m(C)$.
+\item Every vertex occurs exactly twice in the first column.
+\item For every pair $uw$ in the last column there is a row whose first column arises by
+interchanging one entry $u$ and one entry $w$. The pairs in the last column connect all
+vertices $1,\ldots,m$.
+\end{itemize}
+So every row is a two-fold unit system. The vertices correspond to the pairs of its
+terminal matching, and by \cref{lem:exchange} the terminal matchings of the rows form a
+flexible set. For $m=5$ the first word of every row contains $5$.
+\end{proof}
+
+\tabletitle{double:t-42}{The arms for $m=4$ and $d=2$, where $1$ has the contacts
+$2,4$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Terminal vertices & $F_1,F_2,L_2,R_2,\ldots,L_4,R_4$ & Exchanges\\
+\midrule
+\txt{23142314} & \txt{142 143 21 24 32 3 4321 4} & $12$, $23$, $34$\\
+\txt{23241314} & \txt{142 143 2 24 321 3 4321 4} & $12$, $23$, $34$\\
+\txt{24132314} & \txt{142 14 21 243 32 3 4321 4} & $12$, $24$, $34$\\
+\txt{24231314} & \txt{142 14 2 243 321 3 4321 4} & $12$, $24$, $34$\\
+\txt{32142314} & \txt{143 142 21 24 32 3 4321 4} & $12$, $23$, $34$\\
+\txt{32241314} & \txt{143 142 2 24 321 3 4321 4} & $12$, $23$, $34$\\
+\txt{42132314} & \txt{14 142 21 243 32 3 4321 4} & $12$, $24$, $34$\\
+\txt{42231314} & \txt{14 142 2 243 321 3 4321 4} & $12$, $24$, $34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{double:t-52}{The arms for $m=5$ and $d=2$, where $1$ has the contacts
+$2,5$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Terminal vertices & $F_1,F_2,L_2,R_2,\ldots,L_5,R_5$ & Exchanges\\
+\midrule
+\txt{3224151435} & \txt{153 1542 2 254 321 35 4321 4 5243 5} & $13$, $23$, $34$, $45$\\
+\txt{3224153415} & \txt{15243 1532 2 254 321 35 43 4 5421 5} & $13$, $23$, $34$, $45$\\
+\txt{3225141435} & \txt{153 1542 2 25 321 354 4321 4 5243 5} & $13$, $23$, $35$, $45$\\
+\txt{3225143415} & \txt{15243 1532 2 25 321 354 43 4 5421 5} & $13$, $23$, $35$, $45$\\
+\txt{3324151425} & \txt{153 15243 2 254 321 35 4321 4 542 5} & $12$, $23$, $34$, $45$\\
+\txt{3324152415} & \txt{153 15243 2 254 321 35 432 4 5421 5} & $12$, $23$, $34$, $45$\\
+\txt{3325141425} & \txt{153 15243 2 25 321 354 4321 4 542 5} & $12$, $23$, $35$, $45$\\
+\txt{3325142415} & \txt{153 15243 2 25 321 354 432 4 5421 5} & $12$, $23$, $35$, $45$\\
+\txt{4223151435} & \txt{1524 1542 2 2543 321 35 4321 4 53 5} & $13$, $23$, $34$, $45$\\
+\txt{4223153415} & \txt{1524 1542 2 253 321 35 43 4 54321 5} & $13$, $23$, $34$, $45$\\
+\txt{4323151425} & \txt{1524 153 2 2543 321 35 4321 4 542 5} & $12$, $23$, $34$, $45$\\
+\txt{4323152415} & \txt{154 15243 2 253 321 35 432 4 5421 5} & $12$, $23$, $34$, $45$\\
+\txt{5223141435} & \txt{15 1542 2 253 321 354 4321 4 5243 5} & $13$, $23$, $35$, $45$\\
+\txt{5223143415} & \txt{15 152 2 2543 321 354 423 4 53421 5} & $13$, $23$, $35$, $45$\\
+\txt{5323141425} & \txt{15 15243 2 253 321 354 4321 4 542 5} & $12$, $23$, $35$, $45$\\
+\txt{5323142415} & \txt{15 15243 2 253 321 354 432 4 5421 5} & $12$, $23$, $35$, $45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tabletitle{double:t-53}{The arms for $m=5$ and $d=3$, where $1$ has the contacts
+$2,3,5$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Terminal vertices & $F_1,F_2,L_2,R_2,\ldots,L_5,R_5$ & Exchanges\\
+\midrule
+\txt{3224151435} & \txt{15243 13542 2 254 321 35 4321 4 513 5} & $13$, $23$, $34$, $45$\\
+\txt{3224153415} & \txt{15243 1532 2 254 321 35 4213 4 5431 5} & $13$, $23$, $34$, $45$\\
+\txt{3225141435} & \txt{15243 13542 2 25 321 354 4321 4 513 5} & $13$, $23$, $35$, $45$\\
+\txt{3225143415} & \txt{15243 1532 2 25 321 354 4213 4 5431 5} & $13$, $23$, $35$, $45$\\
+\txt{3324151425} & \txt{15423 15243 2 254 321 35 431 4 5312 5} & $12$, $23$, $34$, $45$\\
+\txt{3324152415} & \txt{15423 153 2 254 321 35 4312 4 52431 5} & $12$, $23$, $34$, $45$\\
+\txt{3325141425} & \txt{15423 15243 2 25 321 354 431 4 5312 5} & $12$, $23$, $35$, $45$\\
+\txt{3325142415} & \txt{153 15243 2 25 321 354 4312 4 54231 5} & $12$, $23$, $35$, $45$\\
+\txt{4223151435} & \txt{1524 13542 2 2543 321 35 4321 4 513 5} & $13$, $23$, $34$, $45$\\
+\txt{4223153415} & \txt{15324 152 2 2543 321 35 4213 4 5431 5} & $13$, $23$, $34$, $45$\\
+\txt{4323151425} & \txt{1524 15423 2 2543 321 35 431 4 5312 5} & $12$, $23$, $34$, $45$\\
+\txt{4323152415} & \txt{1524 153 2 2543 321 35 4312 4 54231 5} & $12$, $23$, $34$, $45$\\
+\txt{5223141435} & \txt{13425 1542 2 253 321 354 4321 4 513 5} & $13$, $23$, $35$, $45$\\
+\txt{5223143415} & \txt{15 1532 2 2543 321 354 4213 4 52431 5} & $13$, $23$, $35$, $45$\\
+\txt{5323141425} & \txt{125 15423 2 253 321 354 431 4 51342 5} & $12$, $23$, $35$, $45$\\
+\txt{5323142415} & \txt{15 15243 2 253 321 354 4312 4 54231 5} & $12$, $23$, $35$, $45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the first row of \cref{double:t-42} has the words \txt{142}, \txt{143},
+\txt{21}, \txt{24}, \txt{32}, \txt{3}, \txt{4321}, \txt{4}. They contain the pairs
+$14,24,14,34,12,24,23$ and $34,23,12$, which are the five edges $12,14,23,24,34$, each
+twice. The first two words end at $2$ and $3$, and interchanging these two entries of
+the first column gives the first column of the fifth row, as the pair $23$ in the last
+column requires.
+
+All cases of \cref{double:coverage} are now settled, and we can complete the proof of
+\cref{prop:dense}.
+
+\begin{proof}[Proof of \cref{prop:dense}(iii)]
+Let $m=|V(K)|+1$ and let $d$ be the number of neighbours of $v$ in $K$. Then $m\ge4$ and
+$2\le d\le m-1$. By the statements listed in \cref{double:coverage} there is a set $C$
+with $m\in C$ and $|C|=d$ and a strong double system on $1,\{2,\ldots,m\}$ for the graph
+$D_m(C)$. We choose a bijection from $V(K)$ to $\{2,\ldots,m\}$ that maps $r$ to $m$ and
+the set of neighbours of $v$ to $C$, and we give $K$ the corresponding order. This gives
+a strong double system on $v,K$ ending at $r$.
+
+If $v$ is adjacent to all vertices of $K$, then $d=m-1$, and the path at $F_1$ visits
+$r$ by \cref{double:full} for $m\le11$ and by \cref{double:high} for $m\ge12$. If
+$|V(K)|=4$, then $m=5$. In this case the path at $F_1$ visits $r$ by
+\cref{double:direct} for $d\in\{2,3\}$ and by \cref{double:full} for $d=4$. If
+$|V(K)|=3$ and $v$ is adjacent to all vertices of $K$, then $m=4$, and the paths at
+$F_1$ and $F_2$ begin with the edge $vr$ by \cref{double:full}.
+\end{proof}

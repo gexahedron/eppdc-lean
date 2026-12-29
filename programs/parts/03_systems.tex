@@ -1,0 +1,492 @@
+\section{Arms, systems and flexible orders}\label{s:starts}
+
+In this section we construct perfect path double covers by joining pairs of paths
+that start at prescribed vertices of an ordered graph. We show that such systems
+exist for every order. We then formulate the
+stronger property of an order on which the induction rests, and we deduce
+\cref{th:main} from it.
+
+\subsection{Starts, arms and systems}\label{systems:s-arms}
+
+An \emph{ordered graph} is a graph $D$ together with a linear order $<$ on
+$V(D)$; we also speak of an \emph{order of} $D$. The words \emph{smaller},
+\emph{greater}, \emph{between} and \emph{greatest} refer to this order. A vertex
+$w$ lies \emph{strictly between} $u$ and $v$ if $u<w<v$ or $v<w<u$. The
+\emph{span} of an edge $uv$ with $u<v$ is the number of vertices $w$ with
+$u<w\le v$. When $V(D)=\{0,1,\ldots,n-1\}$ the order is the natural one unless
+another order is specified. The \emph{reverse} of an ordered graph has the same
+graph and the opposite order.
+
+Every vertex of an ordered graph is the origin of two paths, one through greater
+vertices and one through smaller vertices, as the following definition specifies.
+
+\begin{definition}[Starts and arms]\label{def:arm}
+Let $D$ be an ordered graph. Its set of \emph{starts} is
+\[
+  \signset(D)=\{v^-,v^+ : v\in V(D)\},
+\]
+and $v$ is the \emph{origin} of the starts $v^-$ and $v^+$. An \emph{arm at}
+$v^+$ is a path $v_0v_1\cdots v_k$ of $D$ with $v_0=v$ and $v_j>v$ for
+$1\le j\le k$. An \emph{arm at} $v^-$ is a path $v_0v_1\cdots v_k$ of $D$ with
+$v_0=v$ and $v_j<v$ for $1\le j\le k$. The trivial path $v$ is an arm at both
+starts. The last vertex $v_k$ of an arm is its \emph{terminal vertex}, and the
+arm \emph{ends at} $v_k$.
+\end{definition}
+
+We refer to the condition on $v_1,\ldots,v_k$ in this definition as the \emph{sign
+condition} of the start. The next definition describes the families of arms that
+correspond to perfect path double covers.
+
+\begin{definition}[Systems]\label{def:system}
+A \emph{system} on an ordered graph $D$ is a family
+$\Sigma=(\Sigma_s)_{s\in\signset(D)}$ in which $\Sigma_s$ is an arm at $s$ and
+\begin{enumerate}
+\item every edge of $D$ lies on exactly two of the arms, and
+\item every vertex of $D$ is the terminal vertex of exactly two of the arms.
+\end{enumerate}
+The \emph{terminal matching} $A(\Sigma)$ is the perfect matching of
+$\signset(D)$ in which two starts are paired if their arms end at the same
+vertex.
+\end{definition}
+
+For a finite set $S$ of even size, whose elements we call \emph{ports}, and two
+perfect matchings $A$ and $M$ of $S$, let $\Gamma(A,M)$ be the multigraph on $S$
+whose edge set is the disjoint union of $A$ and $M$; a pair that belongs to both
+matchings gives two parallel edges. Every port has degree two in $\Gamma(A,M)$,
+so every component is a cycle whose edges alternate between $A$ and $M$, possibly
+of length two.
+
+An arbitrary perfect matching $M$ will describe how the arms of a system are connected
+outside $D$. The next definition requires that an order can respond to every such $M$.
+
+\begin{definition}[Closing a matching; flexibility]\label{def:flexible}
+Let $A$ and $M$ be perfect matchings of a nonempty finite set $S$. We say that
+$A$ \emph{closes} $M$ if $\Gamma(A,M)$ is connected, that is, a single cycle
+through all ports. A set $\mathcal A$ of perfect matchings of $S$ is
+\emph{flexible} if every perfect matching of $S$ is closed by some member of
+$\mathcal A$. A set $\mathfrak S$ of systems on an ordered graph $D$ is
+\emph{flexible} if the set $\{A(\Sigma):\Sigma\in\mathfrak S\}$ of perfect
+matchings of $\signset(D)$ is flexible, and the order of $D$ is \emph{flexible}
+if the set of all systems on $D$ is flexible. In this context a perfect matching
+$M$ of $\signset(D)$ that is to be closed is called an \emph{exterior matching}.
+\end{definition}
+
+The order is thus fixed before the exterior matching is given, and only the system
+may depend on the exterior matching.
+
+On two ports the unique perfect matching closes itself, so every nonempty set of
+perfect matchings is flexible. On four ports there are three perfect matchings,
+and $A$ closes $M$ exactly when $A\ne M$; hence every set of at least two perfect
+matchings of four ports is flexible.
+
+The reverse of a flexible order is flexible. Indeed, let $D'$ be the reverse of $D$ and
+let $\varrho$ interchange $v^-$ and $v^+$ for every vertex $v$; a path is an arm at $s$
+in $D$ if and only if it is an arm at $\varrho(s)$ in $D'$, and the two conditions of
+\cref{def:system} do not involve the order, so $\varrho$ turns the systems on $D$ into
+the systems on $D'$ and their terminal matchings $A$ into $\varrho(A)$. Since $\varrho$
+permutes the perfect matchings of the set of starts, and $\varrho(A)$ closes
+$\varrho(M)$ if and only if $A$ closes $M$, flexibility is preserved.
+
+\subsection{Systems on every ordered graph}\label{systems:s-spans}
+
+We now construct a system on an arbitrary ordered graph. Its arms have the following
+special form. A path $v_0v_1\cdots v_k$ of an ordered graph is a \emph{zigzag} if for
+$2\le j\le k$ the vertex $v_j$ lies strictly between $v_{j-2}$ and $v_{j-1}$.
+Trivial paths and paths of length one are zigzags. The next lemma describes how a
+zigzag can be continued.
+
+\begin{lemma}[Continuing a zigzag]\label{lem:zigzag}
+Let $W=v_0v_1\cdots v_k$ with $k\ge 1$ be a zigzag in an ordered graph $D$, and
+let $Q$ be a path of $D$ that starts at $v_k$ and all of whose other vertices
+lie strictly between $v_{k-1}$ and $v_k$. Then $W$ and $Q$ have only the vertex
+$v_k$ in common, so that $WQ$ is a path. Every vertex of $WQ$ other than $v_0$
+lies on the same side of $v_0$ as $v_1$. In particular, if $W$ is an arm at a
+start $s$, then so is $WQ$.
+\end{lemma}
+
+\begin{proof}
+For $1\le j\le k$ let $I_j$ be the set of vertices strictly between $v_{j-1}$
+and $v_j$. For $j<k$ we have $v_{j+1}\in I_j$, so the set $I_{j+1}$ of vertices strictly
+between $v_j$ and $v_{j+1}$ is contained in $I_j$. Hence
+$I_1\supseteq I_2\supseteq\cdots\supseteq I_k$. Each $v_j$ with $j\ge 1$ is one
+of the two bounds of $I_j$, and $v_0$ is a bound of $I_1$, so no vertex of $W$
+lies in $I_k$. The vertices of $Q$ other than $v_k$ lie in $I_k$, which proves
+the first assertion. All vertices of $I_1$ and the vertex $v_1$ lie on the same
+side of $v_0$, and every vertex of $WQ$ other than $v_0$ and $v_1$ lies in $I_1$. This
+proves the second assertion, and the third follows from it.
+\end{proof}
+
+The following lemma provides a system of zigzags on every ordered graph and records,
+for every arm, the direction from which it reaches its terminal vertex.
+
+\begin{lemma}[Decreasing spans]\label{lem:spans}
+Let $D$ be an ordered graph. There are a permutation $\pi$ of $\signset(D)$ and
+a family $(W_s)_{s\in\signset(D)}$ of zigzags of $D$ with the following
+properties.
+\begin{enumerate}
+\item For every start $s$ the path $W_s$ is an arm at $s$, and its terminal
+vertex is the origin of $\pi(s)$.
+\item If $W_s$ is trivial, then $\pi(s)=s$. If $W_s=v_0\cdots v_k$ with
+$k\ge 1$, then $\pi(s)=v_k^-$ when $v_{k-1}<v_k$ and $\pi(s)=v_k^+$ when
+$v_{k-1}>v_k$.
+\item Every edge of $D$ lies on exactly two of the paths $W_s$.
+\end{enumerate}
+In particular $(W_s)$ is a system on $D$, and its terminal matching pairs
+$\pi^{-1}(v^-)$ with $\pi^{-1}(v^+)$ for every vertex $v$.
+\end{lemma}
+
+\begin{proof}
+We regard every start as a \emph{slot} that holds one word at a time. For every start
+$s$ there is a word $W_s$, which initially is the trivial word formed by the origin of
+$s$ and lies in the slot $s$. We process the edges of $D$ one after another in an order
+of non-increasing span. To process an edge $uv$ with $u<v$, we perform the following
+exchange:
+\begin{itemize}
+\item the word in the slot $u^+$ is extended by the letter $v$ and moved to the slot
+$v^-$;
+\item simultaneously, the word in the slot $v^-$ is extended by the letter $u$ and moved
+to the slot $u^+$.
+\end{itemize}
+The two slots are different and exchange their words, so every slot holds exactly one
+word at any time. An edge $uv$ with $u<v$ uses the slots $u^+$ and $v^-$. If two edges
+have the same span, then a common smaller vertex would force the same greater vertex and
+conversely, so different edges of the same span use disjoint pairs of slots.
+Interchanging two such edges that are processed consecutively therefore changes nothing,
+and the result does not depend on the order chosen among the edges of equal span.
+
+We claim that the following holds at every moment between two exchanges.
+\begin{itemize}
+\item[(a)] For every start $s$ the word $W_s$ is a zigzag of $D$ and an arm at $s$, and
+all its edges have been processed.
+\item[(b)] A trivial word $W_s$ lies in the slot $s$. A word $W_s=v_0\cdots v_k$ with
+$k\ge1$ lies in the slot $v_k^-$ if $v_{k-1}<v_k$ and in the slot $v_k^+$ if
+$v_{k-1}>v_k$.
+\item[(c)] Every processed edge lies on exactly two of the words.
+\end{itemize}
+We use induction on the number of processed edges. Before the first exchange all words
+are trivial and the claim holds. Suppose that it holds before the edge $uv$ with $u<v$
+is processed.
+
+Let $W$ be the word in the slot $u^+$. By (b) its last vertex is $u$. If $W$ is trivial,
+then $W=W_{u^+}$ by (b), and the extended word $uv$ is a zigzag and an arm at $u^+$. Let
+$W=v_0\cdots v_k$ with $k\ge1$ and $v_k=u$. By (b) we have $v_{k-1}>u$, and by (a) the
+edge $uv_{k-1}$ has been processed before $uv$. Thus it is different from $uv$ and its
+span is at least the span of $uv$. Both edges have the smaller vertex $u$, so
+$v_{k-1}>v>u$. Hence $v$ lies strictly between $v_{k-1}$ and $v_k$, and the word
+$v_0\cdots v_kv$ satisfies the condition of a zigzag. By \cref{lem:zigzag}, applied with
+$Q=uv$, it is a path, and it is an arm at the same start as $W$. The extended word
+arrives at $v$ from the smaller vertex $u$, and it is moved to the slot $v^-$, as (b)
+requires.
+
+The word $W'$ in the slot $v^-$ is treated in the same way with the order reversed. If
+it is trivial, then $W'=W_{v^-}$, and $vu$ is a zigzag and an arm at $v^-$. Otherwise it
+arrives at $v$ from a vertex $w<v$, the edge $wv$ has been processed before $uv$ and has
+the same greater vertex $v$, so $w<u<v$. Hence $u$ lies strictly between $w$ and $v$, and
+by \cref{lem:zigzag} the extended word is a zigzag and an arm at the same start as $W'$.
+It arrives at $u$ from the greater vertex $v$ and is moved to the slot $u^+$.
+
+All other words and their slots are unchanged. This proves (a) and (b). By (a) no word
+contained the unprocessed edge $uv$ before the exchange, and afterwards exactly the two
+extended words contain it. No other edge was added to a word, which proves (c).
+
+After all edges have been processed, let $\pi(s)$ be the slot that holds $W_s$. Since
+every slot holds exactly one word, $\pi$ is a permutation of $\signset(D)$. Properties
+(i) and (ii) follow from (a) and (b), and property (iii) is (c). By (i) the words that
+end at a vertex $v$ are those in the slots $v^-$ and $v^+$. There are exactly two of
+them, and they belong to the starts $\pi^{-1}(v^-)$ and $\pi^{-1}(v^+)$. Together with
+(i) and (iii) this shows that $(W_s)$ is a system with the stated terminal matching.
+\end{proof}
+
+The exchanges have a description in terms of the minimally increasing greedy
+trails of Apostolakis~\bothcite{A24}, Section~2A. Form the graph on the slots
+with an edge $u^+v^-$ for each edge $uv$ of $D$ with $u<v$, and label its
+edges in processing order. Each word follows the first incident edge at its
+start and then the next available edge in increasing order at each arrival.
+Thus the words are projections of those trails, with trivial words added for
+isolated slots. The decreasing spans ensure simplicity after projection.
+
+We apply \cref{lem:spans} also to a spanning subgraph $(V(D),F)$ of an ordered
+graph $D$, where $F\subseteq E(D)$, with the order of $D$. The resulting paths
+are the \emph{$F$-words} and $\pi$ is the \emph{$F$-permutation}; both are determined by
+the procedure in the proof. Let $s$ be a start whose $F$-word $W_s$ is nontrivial, let
+$v$ be the terminal vertex of $W_s$ and let $u$ be the vertex that precedes $v$ on
+$W_s$. By \cref{lem:zigzag}, the word $W_s$ may be continued by any path $Q$ of $D$ from
+$v$ whose other vertices lie strictly between $u$ and $v$, and $W_sQ$ is again an arm at
+$s$. By property (ii), such a path $Q$ is an arm at $\pi(s)$. If $W_s$ is trivial, then
+$\pi(s)=s$, and $W_s$ may be continued by any arm at $s$.
+
+Systems yield perfect path double covers by joining the two arms at every vertex. The
+next lemma also translates the Eulerian property.
+
+\begin{lemma}[From systems to covers]\label{lem:cover}
+Let $\Sigma$ be a system on an ordered graph $D$ and put
+$P_v=\Sigma_{v^-}^{-1}\,\Sigma_{v^+}$ for $v\in V(D)$. Then
+$(P_v)_{v\in V(D)}$ is a perfect path double cover of $D$. Its associated graph
+is obtained from $\Gamma(A(\Sigma),M_0)$, where
+$M_0=\{\{v^-,v^+\}:v\in V(D)\}$, by contracting every pair of $A(\Sigma)$ to the
+common terminal vertex of its two arms. If $D$ is nonempty, the cover is
+Eulerian if and only if $A(\Sigma)$ closes $M_0$.
+\end{lemma}
+
+\begin{proof}
+The arm $\Sigma_{v^-}$ has all its vertices other than $v$ smaller than $v$, and
+the arm $\Sigma_{v^+}$ has them greater than $v$, so $P_v$ is a path. The two arms have no
+common edge, hence the number of paths $P_v$ through
+an edge equals the number of arms through it, which is two. The ends of $P_v$
+are the terminal vertices of $\Sigma_{v^-}$ and $\Sigma_{v^+}$, so every vertex
+is an end of exactly two of the paths, a trivial path being counted twice. Thus
+$(P_v)$ is a perfect path double cover.
+
+The edge of the associated graph that belongs to $P_v$ joins the terminal vertices
+of the arms at $v^-$ and $v^+$. Contracting the pairs of $A(\Sigma)$ in
+$\Gamma(A(\Sigma),M_0)$ identifies every start with the terminal vertex of its
+arm and turns the pair $\{v^-,v^+\}$ of $M_0$ into this edge, which is a loop if the two
+starts are paired in $A(\Sigma)$. The result is therefore the associated graph. The
+contraction of edges preserves the number of components, and the associated graph is
+$2$-regular, so it is a single cycle if and only if $\Gamma(A(\Sigma),M_0)$ is connected.
+\end{proof}
+
+In combination with \cref{lem:spans} this gives a second proof of the theorem of Li
+\citep{L90} on the existence of perfect path double covers.
+
+\begin{corollary}\label{systems:existence}
+Every ordered graph has a system, and every graph has a perfect path double cover.
+\end{corollary}
+
+\begin{proof}
+The first assertion is part of \cref{lem:spans}. For the second, choose any order of the
+graph and apply \cref{lem:cover} to a system on it.
+\end{proof}
+
+We next compare this cover with the one of \cref{th:circle}, in the terms of
+\cref{circle:def-transition}. The following proposition says that the procedure of
+decreasing spans produces the end edges and the transitions prescribed by a circular
+order.
+
+\begin{proposition}\label{prop:agree}
+Let $D$ be an ordered graph with $n\ge1$ vertices $v_1<v_2<\cdots<v_n$, and let $(P_v)$ be the
+cover obtained by \cref{lem:cover} from the system $(W_s)$ constructed in the proof of
+\cref{lem:spans}. Then $(P_v)$ has properties \textup{(i)}, \textup{(ii)} and \textup{(iii)} of
+\cref{th:circle} with respect to the circular order in which $v_{i+1}$ follows $v_i$
+clockwise for $1\le i<n$.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be a vertex, let $b_1>b_2>\cdots>b_q$ be the neighbours of $v$ that are greater
+than $v$ and let $a_1<a_2<\cdots<a_p$ be those that are smaller than $v$; the lists may be
+empty. If $v$ is not isolated, its clockwise list is
+\begin{equation}\label{systems:list}
+  b_q,b_{q-1},\ldots,b_1,a_1,a_2,\ldots,a_p .
+\end{equation}
+
+The slot $v^+$ is used exactly by the edges $vb_1,\ldots,vb_q$. Their spans decrease in
+this order, so they are processed in this order. Suppose that $q\ge1$. When $vb_1$ is
+processed, the slot $v^+$ holds the initial word $W_{v^+}=v$, which leaves $v$ along
+$vb_1$, and another word enters the slot along $b_1v$. For $1\le i<q$ the word that
+enters along $b_iv$ stays in the slot until $vb_{i+1}$ is processed, and then it leaves
+along $vb_{i+1}$; it has the transition $\{vb_i,vb_{i+1}\}$ at $v$. The word that enters
+along $b_qv$ stays until the end of the procedure, so it ends at $v$ with the end edge
+$vb_q$. If $q=0$, then $W_{v^+}$ remains the trivial word $v$.
+
+In the same way, the slot $v^-$ is used exactly by the edges $va_1,\ldots,va_p$, which
+are processed in this order. If $p\ge1$, then $W_{v^-}$ leaves $v$ along $va_1$, for
+$1\le i<p$ exactly one word enters along $a_iv$ and leaves along $va_{i+1}$, and one word
+enters along $a_pv$ and ends at $v$. If $p=0$, then $W_{v^-}$ remains trivial. A word
+receives the letter $v$ only as its initial letter or when it enters one of the slots
+$v^+$ and $v^-$, so we have described all occurrences of $v$ on the words.
+
+It remains to join $W_{v^-}^{-1}$ and $W_{v^+}$ to the path $P_v$; the other joins take
+place at other vertices and do not affect $v$. If $p=q=0$, then $P_v$ is the trivial path
+$v$. If $p+q\ge1$, then $P_v$ is nontrivial. This is property (iii), and we now assume
+that $p+q\ge1$. If $p,q\ge1$, then $P_v$ has the
+transition $\{va_1,vb_1\}$ at $v$. Hence the end edges at $v$ are $vb_q$ and $va_p$, and
+the transitions are the pairs of edges to consecutive vertices of \eqref{systems:list},
+each once. If $p=0$, then $P_v=W_{v^+}$ has the end $v$ with the end edge $vb_1$, so the
+end edges at $v$ are $vb_q$ and $vb_1$, which belong to the first and the last vertex of
+\eqref{systems:list}, and the transitions are again those of consecutive vertices. If
+$q=0$, then $P_v=W_{v^-}^{-1}$ has the end $v$ with the end edge $va_1$, and the end edges
+at $v$ are $va_1$ and $va_p$, with the same conclusion.
+\end{proof}
+
+Like the cover of \cref{th:circle}, the system of \cref{lem:spans} can be computed in
+time $O(n+m)$, where $m=|E(D)|$, if the vertices of $D$ are given by their ranks
+$1,\ldots,n$ with $n\ge1$. Then the edges are distributed into $n-1$ buckets according to their spans,
+every slot stores a pointer to a linked list that contains its word, every edge causes a
+constant number of operations, and the words have $2n+2m$ letters in total.
+
+\subsection{The rooted order theorem and the proof of the main
+theorem}\label{systems:s-root}
+
+By \cref{lem:cover}, a graph with a flexible order has an Eulerian perfect path double
+cover. The induction that produces flexible orders needs control over the smallest
+vertex, which is chosen from the vertices described in the next definition.
+
+\begin{definition}[Eligible vertices]\label{def:eligible}
+A vertex $x$ of a connected graph $G$ is \emph{eligible} if $G-x$ is connected
+and some vertex other than $x$ is not adjacent to $x$.
+\end{definition}
+
+The central result of the paper is the following theorem. Its proof extends from
+\cref{s:joining} to \cref{s:finite}.
+
+\begin{theorem}[Rooted order theorem]\label{th:root}
+Let $G$ be a connected graph with at least five vertices and let $x$ be an
+eligible vertex of $G$. Then $G$ has a flexible order whose smallest vertex is
+$x$.
+\end{theorem}
+
+The next lemma shows that this theorem applies to every connected graph with at least five
+vertices that is not complete.
+
+\begin{lemma}\label{lem:eligible}
+Every connected graph that is not complete has an eligible vertex.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be such a graph. Suppose first that $G$ has no cut vertex. Since $G$ is not
+complete, it has two distinct non-adjacent vertices $x$ and $y$. The graph $G-x$ is
+connected and $y$ is not adjacent to $x$, so $x$ is eligible.
+
+Suppose now that $G$ has a cut vertex $c$, and let $T$ be a spanning tree of $G$. A tree
+with at least two vertices has at least two leaves, so $T$ has a leaf $x\ne c$. The tree
+$T-x$ is a spanning tree of $G-x$, hence $G-x$ is connected. The graph $G-c$ has at least
+two components. Let $y$ be a vertex of a component of $G-c$ that does not contain $x$.
+Then $y\ne x$, and $x$ and $y$ are not adjacent. Hence $x$ is eligible.
+\end{proof}
+
+We can now deduce the main theorem.
+
+\begin{proof}[Proof of \cref{th:main} from \cref{th:root}]
+Let $G$ be a connected graph with $n$ vertices. If $n=1$, then the family that consists
+of one trivial path is a perfect path double cover, and its associated graph is a loop,
+that is, a cycle of length one through the only vertex. If $n=2$, then $G=K_2$, and two
+copies of the path of length one form a perfect path double cover whose associated graph
+consists of two parallel edges. We assume from now on that $n\ge3$.
+
+\case{Graphs with at least five vertices that are not complete}
+By \cref{lem:eligible} the graph $G$ has an eligible vertex, and by \cref{th:root} it has
+a flexible order. Hence there is a system $\Sigma$ on $G$ with this order whose terminal
+matching closes $M_0=\{\{v^-,v^+\}:v\in V(G)\}$. By \cref{lem:cover} the graph $G$ has an
+Eulerian perfect path double cover. A trivial path in it would give a loop of the
+associated graph, which is impossible in a cycle through $n\ge2$ vertices; so all its
+paths are nontrivial.
+
+\case{Complete graphs}
+Let $G=K_n$ with $n\ge3$. For odd $n$ we use Bondy's construction
+\citep[Examples~1.1 and~2.2]{B90} with the residue labels negated. Bondy
+credits Seyffarth for the even case \citep[Example~2.2]{B90}. As in
+Lemma~8 of MacGillivray and Seyffarth~\bothcite{MS01}, we combine two
+Hamilton path decompositions in even order, using a different permutation
+for the second. We take the residues modulo $n$ as the vertices. For
+$0\le j\le n-1$ let
+$z_j=(-1)^j\lceil j/2\rceil$, so that the sequence $z_0,z_1,z_2,\ldots$ begins with
+$0,-1,1,-2,2$. The integers $z_0,\ldots,z_{n-1}$ are distinct, and they are the $n$
+consecutive integers from $-\lfloor n/2\rfloor$ to $\lceil n/2\rceil-1$. Hence they
+represent every residue modulo $n$ exactly once, and $Z=z_0z_1\cdots z_{n-1}$ is a
+Hamiltonian path of $K_n$. We call the edge $z_{j-1}z_j$ the \emph{$j$th step} of $Z$, for
+$1\le j\le n-1$. Since $\lceil j/2\rceil+\lceil (j-1)/2\rceil=j$, we have
+\begin{equation}\label{systems:steps}
+  z_j-z_{j-1}=(-1)^jj,\qquad
+  z_j+z_{j-1}=\begin{cases}-1&\text{if $j$ is odd},\\ \hphantom{-}0&\text{if $j$ is
+  even}.\end{cases}
+\end{equation}
+For a residue $i$ let $Z+i$ be the Hamiltonian path obtained from $Z$ by adding $i$ to
+every vertex.
+
+Let $n=2r+1$ be odd. We take the $n$ paths $Z+i$, where $i$ runs over all residues. For
+$1\le\delta\le r$ let $E_\delta$ be the set of edges $\{a,a+\delta\}$ of $K_n$. The sets
+$E_1,\ldots,E_r$ partition $E(K_n)$, and each of them consists of $n$ edges, because
+$\delta\not\equiv-\delta$ modulo $n$. By \eqref{systems:steps} the $j$th step of $Z$ lies
+in $E_\delta$ if and only if $j\equiv\pm\delta$, that is, $j\in\{\delta,n-\delta\}$, and
+these two numbers are different. The $n$ translates of an edge of $E_\delta$ are the $n$
+edges of $E_\delta$, each once. Hence every edge of $E_\delta$ lies on exactly two of the
+paths, once as a translate of the step $\delta$ and once as a translate of the step
+$n-\delta$. The ends of $Z+i$ are $i$ and $i+z_{2r}=i+r$. Every residue $v$ is therefore
+an end of exactly two of the paths, namely of $Z+v$ and $Z+(v-r)$. The associated graph
+has the edges $\{i,i+r\}$. Since $2r+1-2r=1$, the numbers $r$ and $n$ are coprime, so
+$0,r,2r,\ldots,(n-1)r$ represent all residues, and the associated graph is a single cycle.
+
+Let $n=2r$ be even, where $r\ge2$. We first show that the $r$ paths $Z+i$ with
+$0\le i<r$ partition the edges of $K_n$. For a residue $c$ let $F_c$ be the set of edges
+$\{a,b\}$ with $a+b\equiv c$. If $c$ is odd, then $a\ne c-a$ for every residue $a$, so
+$|F_c|=r$. If $c$ is even, then $a\equiv c-a$ for exactly two residues $a$, so
+$|F_c|=r-1$. The path $Z$ has $r$ steps with odd $j$ and $r-1$ steps with even $j$. By
+\eqref{systems:steps} the former are $r$ distinct edges of $F_{-1}$ and the latter are
+$r-1$ distinct edges of $F_0$. Hence $E(Z)=F_{-1}\cup F_0$ and
+$E(Z+i)=F_{2i-1}\cup F_{2i}$. For $0\le i<r$ the residues $2i-1$ and $2i$ run through all
+residues modulo $2r$, each once, and the assertion follows.
+
+The ends of $Z+i$ are $i$ and $i+z_{2r-1}=i-r\equiv i+r$. The pairs of ends of the $r$
+paths therefore form the perfect matching
+\[
+  N=\{\{i,r+i\}:0\le i<r\}
+\]
+of the vertex set. Let $\sigma$ be the permutation of $\{0,1,\ldots,2r-1\}$ with
+$\sigma(i)=i$ and $\sigma(r+i)=r+i+1$ for $0\le i<r-1$, and with $\sigma(r-1)=r-1$ and
+$\sigma(2r-1)=r$. We take the $r$ paths $Z+i$ and their $r$ images under $\sigma$, where
+$0\le i<r$. Since $\sigma$ is an automorphism of $K_n$, the images also partition the
+edges, so every edge lies on exactly two of the $2r$ paths. Every vertex is an end of
+exactly one path $Z+i$ and of exactly one image. The associated graph has the edge set
+$N\sqcup\sigma(N)$, where
+\[
+  \sigma(N)=\{\{i,r+i+1\}:0\le i<r-1\}\cup\{\{r-1,r\}\}.
+\]
+It is the cycle
+\[
+  r,\,0,\,r+1,\,1,\,r+2,\,2,\,\ldots,\,2r-1,\,r-1,\,r
+\]
+through all $2r$ vertices, whose edges belong alternately to $N$ and $\sigma(N)$. For
+$n=4$ it is the cycle $2,0,3,1,2$.
+
+\case{Graphs with three or four vertices that are not complete}
+If $G$ is a tree, then it has a flexible order by \cref{lem:trees}, and
+\cref{lem:cover} gives an Eulerian perfect path double cover as in the first case. Let $G$
+contain a cycle. Since $G\ne K_3$, it has four vertices. If $G$ has a cycle of length
+four, then $G$ arises from this cycle by adding none, one or both of its two chords. In
+the last case $G=K_4$, so $G$ is the $4$-cycle or $K_4$ minus an edge. If $G$ has no
+cycle of length four, then it has a triangle. The fourth vertex has a neighbour on the
+triangle because $G$ is connected, and it has only one, since two neighbours on the
+triangle would give a cycle of length four. So $G$ is a triangle with a pendant edge. For
+these three graphs the following table lists four paths and the cycle formed by their
+pairs of ends.
+\begin{center}\smalltable
+\begin{tabular}{@{}llll@{}}
+\toprule
+Graph & Edges & Paths & Associated graph\\
+\midrule
+$4$-cycle & \txt{12}, \txt{23}, \txt{34}, \txt{14} &
+  \txt{1234}, \txt{412}, \txt{341}, \txt{23} & \txt{14231}\\
+Triangle and a leaf & \txt{12}, \txt{13}, \txt{23}, \txt{14} &
+  \txt{4123}, \txt{4132}, \txt{12}, \txt{13} & \txt{12431}\\
+$K_4$ minus an edge & \txt{12}, \txt{13}, \txt{23}, \txt{24}, \txt{34} &
+  \txt{1342}, \txt{3124}, \txt{4321}, \txt{23} & \txt{12341}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row each listed edge occurs on exactly two of the four paths, the paths use no
+other edge, and the pairs of ends of the four paths are the four edges of the cycle in
+the last column. This cycle passes through all four vertices, so every vertex is an end
+of exactly two paths and the cover is Eulerian.
+\end{proof}
+
+\subsection{Universal vertices}\label{s:universal}
+
+We conclude this section with the reason for the second condition in \cref{def:eligible}.
+Let $\Sigma$ be a system on an ordered graph $D$ with $n\ge2$ vertices. Every vertex $u$
+lies on exactly $d(u)+2$ arms of $\Sigma$. Indeed, an arm through $u$ contains two edges at
+$u$, diminished by one if $u$ is its first vertex and by one if $u$ is its terminal vertex;
+this is also correct for a trivial arm. If $t$ arms contain $u$, then summation over these
+arms gives $2d(u)=2t-2-2$, since every edge at $u$ lies on two arms, two arms have the
+origin $u$ and two arms end at $u$. Suppose now that $u$ is \emph{universal}, that is,
+adjacent to all other vertices. Then $u$ lies on $n+1$ arms. By the sign condition, the
+only arms that can contain $u$ are the two arms at $u$, the arms at $v^+$ for $v<u$ and
+the arms at $v^-$ for $v>u$. These are $n+1$ arms, so all of them contain $u$.
+Suppose the smallest vertex $0$ of $D$ is universal and denote the second smallest
+vertex by $1$. The arm at $1^-$ contains $0$, so it is the path $10$ and ends at
+$0$. The arm at $0^-$ is trivial and ends at $0$ as well. Hence $\{0^-,1^-\}$ is a pair of
+the terminal matching of every system on $D$. An exterior matching that contains this pair
+is closed by no system, because the two ports $0^-$ and $1^-$ then form a component of
+$\Gamma(A(\Sigma),M)$ and there are at least four ports. Therefore the smallest vertex of a
+flexible order on at least two vertices is never universal, and by reversal neither is the
+greatest vertex. In particular, no order of a complete graph with at least two vertices is
+flexible.

@@ -1,0 +1,833 @@
+\section{Induction and a prescribed leaf}\label{s:induction}
+
+This section sets up the induction that proves \cref{th:root}, states the facts about
+complete graphs on which it depends, and treats two situations: a bridge with at least
+two vertices on each side, and a prescribed vertex of degree one.
+
+\subsection{The induction}\label{ind:setup}
+
+We prove \cref{th:root} by strong induction on the number $n\ge5$ of vertices. For the
+rest of the proof we fix $n$, a connected graph $G$ with $n$ vertices and an eligible
+vertex $x$ of $G$, and we assume the following.
+\begin{equation}\label{ind:IH}
+\parbox{.84\linewidth}{If $G'$ is a connected graph with $5\le|V(G')|<n$ and $x'$ is an
+eligible vertex of $G'$, then $G'$ has a flexible order whose smallest vertex is $x'$.}
+\end{equation}
+For $n=5$ this assumption is empty. The reverse of a flexible order is flexible, so
+\eqref{ind:IH} also gives a flexible order of $G'$ whose greatest vertex is $x'$, and it
+suffices to find a flexible order of $G$ in which $x$ is the smallest or the greatest
+vertex. Whenever we appeal to \eqref{ind:IH} we verify that the graph is connected, that
+it has at least five and fewer than $n$ vertices, and that the prescribed vertex is
+eligible in it. Trees with three or four vertices have flexible orders by
+\cref{lem:trees}, in which any two distinct leaves can be prescribed as the smallest and
+the greatest vertex; this does not use the induction.
+
+We write an order as the sequence of its vertices. If $D$ and $R$ are orders of disjoint
+sets, then $D,R$ is the order in which all vertices of $D$ precede those of $R$.
+
+When no vertex is prescribed, \cref{lem:eligible} makes \eqref{ind:IH} applicable to
+every connected noncomplete graph with at least five and fewer than $n$ vertices.
+
+A \emph{side} of a bridge $e$ of $G$ is a component of $G-e$. The next lemma lists the
+cases of the proof. In its part (d), for a cut vertex $v$ of $G$ with $v\ne x$, we
+denote by $Y$ the component of $G-v$ that contains $x$, and we put $J=Y-x$.
+
+\begin{lemma}[Case distinction]\label{ind:cases}
+Exactly one of the following statements holds.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item $G$ has a bridge both of whose sides have at least two vertices.
+\item Every bridge of $G$ has a side with exactly one vertex, and $d(x)=1$.
+\item $G$ is $2$-connected and $n\ge7$.
+\item Every bridge of $G$ has a side with exactly one vertex, $d(x)\ge2$, and $G$ has a
+cut vertex.
+\item $G$ is $2$-connected and $n\in\{5,6\}$.
+\end{enumerate}
+In case (d) let $v$ be any cut vertex of $G$. Then $v\ne x$ and $J\neq\varnothing$, and
+exactly one of the following holds: $J$ is disconnected and $n\ge7$; $J$ is connected
+and $|J|\ge4$; or $2\le|Y|\le4$ and either $J$ is connected or $n\le6$.
+\end{lemma}
+
+\begin{proof}
+A $2$-connected graph with at least five vertices has no bridge and has minimum degree at
+least two. Hence (c) and (e) exclude (a) and (b), and they exclude (d) and each other by
+definition. The statements (a), (b) and (d) exclude each other by their wording. Suppose
+that neither (a) nor (b) holds. Since $G$ is connected, $d(x)\ge1$, and since (a) fails,
+every bridge has a side with exactly one vertex; hence $d(x)\ge2$. If $G$ has a cut
+vertex, then (d) holds. Otherwise $G$ is $2$-connected, and (c) or (e) holds.
+
+In case (d) the vertex $x$ is not a cut vertex, because it is eligible. Hence $v\ne x$.
+At most one of the at least two neighbours of $x$ is $v$, and the others lie in $J$. If
+$J$ is disconnected, then the first alternative holds for $n\ge7$. For $n\le6$ the third
+one holds, since $|Y|\ge2$ and at least two vertices, namely $v$ and a vertex of another
+component of $G-v$, lie outside $Y$, so that $|Y|\le4$. If $J$ is connected, then the
+second alternative holds for $|J|\ge4$, and the third one for $1\le|J|\le3$, where
+$2\le|Y|\le4$. The three alternatives exclude each other: a disconnected $J$ is
+compatible with the first one only for $n\ge7$ and with the third one only for $n\le6$,
+and a connected $J$ is compatible with the second one only for $|J|\ge4$ and with the
+third one only for $|J|\le3$.
+\end{proof}
+
+\cref{ind:plan} shows where each case is treated. \cref{s:finite} also contains the two
+exceptional configurations of triangles that arise in \cref{ind:bridge} and in
+\cref{s:smallcut}.
+
+\tabletitle{ind:plan}{The cases of \cref{ind:cases}.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Method & Section\\
+\midrule
+(a) bridge with two non-trivial sides & joining along the bridge &
+  \cref{ind:bridgesec}\\
+(b) $x$ is a leaf & star at the neighbour of $x$ & \cref{s:leaf}\\
+(c) $2$-connected, $n\ge7$ & non-separating edge, end blocks & \cref{s:twoconnected}\\
+(d) cut vertex, $J$ disconnected, $n\ge7$ & decomposition of $Y$ & \cref{s:cuts}\\
+(d) cut vertex, $J$ connected, $|J|\ge4$ & decomposition of $Y$ &
+  \cref{s:connectedcut}\\
+(d) remaining cut cases, $|Y|\le4$ & small $Y$ & \cref{s:smallcut}\\
+(e) $2$-connected, $n\in\{5,6\}$ & explicit systems & \cref{s:finite}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Clique constructions}\label{ind:cliques}
+
+We use the notions of \cref{s:units}. Let $v$ be a vertex adjacent to at least one vertex of
+an ordered graph $D$ with $v\notin V(D)$, and let $v,D$ be the order of $v+D$ in which $v$
+is the smallest vertex. A two-fold unit system on $v,D$ (\cref{branch:unit-system}) has a
+path for every start in $\signset(D)$ and for each of two departures $F_1,F_2$. The path at
+a departure is non-trivial and starts at $v$, so it is an arm at $v^+$ in the order $v,D$.
+The path at a start $s$ of $D$ is an arm at $s$. Every edge lies on exactly two of the
+paths, and every vertex, including $v$, is the last vertex of exactly two of them. A strong
+double system on $v,D$ (\cref{branch:strong}) is a set of two-fold unit systems on $v,D$
+whose terminal matchings form a flexible set. It \emph{ends at} the greatest vertex of the
+order $v,D$. By \cref{lem:expose} it is a fully linked double unit on $v,D$.
+
+The next proposition collects the facts about complete graphs that are used in the
+induction. Its proof occupies the appendices, \cref{s:dense,s:shortclique,s:doubleclique},
+and does not use \cref{th:root}.
+
+\begin{proposition}[Clique constructions]\label{prop:dense}
+\begin{enumerate}
+\item Let $m\ge4$. The natural order of the graph obtained from the complete graph on
+$\{0,1,\ldots,m\}$ by deleting the edge $0m$ is flexible.
+\item Let $m\ge4$, let $K$ be a complete graph with $m$ vertices, and add to $K$ a new
+vertex $u$ whose set $N$ of neighbours satisfies $\varnothing\ne N\subsetneq V(K)$. The
+resulting graph has a flexible order whose smallest vertex is $u$. If $m\in\{4,5\}$, then
+any vertex of $V(K)\setminus N$ can be prescribed as the greatest vertex of such an order.
+If $m\ge6$ and $E_0$ is a set of pairwise disjoint edges of $K$ with all ends in $N$, then
+the graph obtained by deleting $E_0$ also has a flexible order whose smallest vertex is
+$u$.
+\item Let $K$ be a complete graph with at least three vertices, and let $v\notin V(K)$ be
+adjacent to at least two vertices of $K$, one of which is $r$. Then there is a strong
+double system on $v,K$ ending at $r$, for a suitable order of $K$. If $v$ is adjacent to
+all vertices of $K$ or $|V(K)|=4$, then the order and the strong double system can be
+chosen such that the path at $F_1$ visits $r$ in all its members. If $|V(K)|=3$ and $v$ is
+adjacent to all vertices of $K$, then they can be chosen such that the paths at $F_1$ and
+at $F_2$ begin with the edge $vr$ in all members.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Bridges with two non-trivial sides}\label{ind:bridgesec}
+
+The following lemma settles case (a) of \cref{ind:cases}.
+
+\begin{lemma}\label{ind:bridge}
+If $G$ has a bridge both of whose sides have at least two vertices, then $G$ has a
+flexible order whose smallest vertex is $x$.
+\end{lemma}
+
+\begin{proof}
+Let $uv$ be such a bridge, let $D$ and $B$ be its sides, and choose the names such that
+$u\in D$ and $v,x\in B$. The graph $G-v$ is disconnected, since $u$ and the vertices of
+$B-v$ lie in different components. As $x$ is eligible, $x\ne v$. Let $D^z$ be obtained
+from $D$ by adding a leaf $z$ at $u$, and let $B^w$ be obtained from $B$ by adding a leaf
+$w$ at $v$. Because $|D|,|B|\ge2$, both graphs have at least three and at most $n-1$
+vertices. The graph $B-x$ is connected, since a path of $G-x$ between two vertices of $B$
+cannot use the bridge.
+
+If $D$ and $B$ are both triangles, then $n=6$ and $x$ is one of the two vertices of $B$
+different from $v$. A flexible order of $G$ with smallest vertex $x$ is given in
+\cref{s:barbell}. Assume that this is not the case.
+
+\case{The side of $x$}
+If $|B|\ge4$, then $B^w$ is connected with at least five and fewer than $n$ vertices. The
+graph $B^w-x$ is connected, because $B-x$ is connected and contains $v$, and $x$ is not
+adjacent to $w$. By \eqref{ind:IH} the graph $B^w$ has a flexible order with smallest
+vertex $x$. If $B$ is a tree with two or three vertices, then $x$ is a leaf of $B$,
+because $B-x$ is connected. Since $x\ne v$, it is also a leaf of the tree $B^w$, which
+has a flexible order with smallest vertex $x$ by \cref{lem:trees}. If $B$ is a triangle
+with vertices $v,x,b$, we use the order $x,b,v,w$ of $B^w$. It is the reverse of the
+order $w,v,b,x$ of \cref{branch:triangle-leaf}.
+
+\case{The other side}
+If $|D|\ge4$, then $D^z$ is connected with at least five and fewer than $n$ vertices, and
+its leaf $z$ is eligible in it. By \eqref{ind:IH} it has a flexible order with smallest
+vertex $z$. If $D$ is a tree with two or three vertices, then such an order exists by
+\cref{lem:trees}. If $D$ is a triangle with vertices $u,a,b$, we use the order
+$z,u,a,b$ of \cref{branch:triangle-leaf}.
+
+By assumption at most one side is a triangle, so at least one of the two orders is
+flexible, and \cref{lem:bridge} applies. It replaces
+$w$ in the order of $B^w$ by the order of $D^z$ without $z$ or by its reverse, and the
+result is flexible. Its smallest vertex is $x$, because $x$ is the smallest vertex of
+$B^w$ and $x\ne w$.
+\end{proof}
+
+By \cref{ind:bridge} we may assume from now on that
+\begin{equation}\label{ind:bridges}
+\text{every bridge of $G$ has a side with exactly one vertex.}
+\end{equation}
+The next lemma states the form in which this assumption is used.
+
+\begin{lemma}\label{ind:contacts}
+Assume \eqref{ind:bridges}, and let $v$ be a cut vertex of $G$. Then $v$ has at least two
+neighbours in every component of $G-v$ that has more than one vertex.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be a component of $G-v$. Since $G$ is connected, $v$ has a neighbour in $C$. If
+it has only one neighbour $u$ in $C$, then $uv$ is a bridge with the sides $C$ and $G-C$.
+The side $G-C$ contains $v$ and a further component of $G-v$, so $C$ has exactly one
+vertex by \eqref{ind:bridges}.
+\end{proof}
+
+\subsection{Two small strong double systems}\label{s:lower}
+
+We write $L_i$ and $R_i$ for the arms at $i^-$ and $i^+$. The term \emph{exchange between
+$u$ and $w$} is used for two-fold unit systems as for systems. Their terminal matchings are
+perfect matchings of a finite set of ports, so \cref{lem:exchange} applies to them. Hence a
+non-empty set $\mathfrak S$ of two-fold unit systems is a strong double system if, for each
+of its members, the exchanges within $\mathfrak S$ connect all vertices of $v+D$.
+
+Squares, diamonds and paws were defined in \cref{s:four}. The first explicit double
+system is given on a diamond.
+
+\begin{lemma}\label{ind:diamond}
+Let $D$ be a triangle, and let $v$ be adjacent to exactly two of its vertices, so that
+$v+D$ is a diamond. In the order $0,1,2,3$ with $v=0$, in which $0$ and $3$ are the
+non-adjacent vertices, there is a strong double system on $v,D$ in which the arm at
+$3^-$ is non-trivial in every member.
+\end{lemma}
+
+\begin{proof}
+The edges are $01,02,12,13,23$. Put $R_3=3$ and make the following three choices
+independently of each other.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Starts & First option & Second option\\
+\midrule
+$F_1,\ F_2$ & \txt{0132}, \txt{021} & \txt{021}, \txt{0132}\\
+$L_1,\ L_2,\ L_3$ & \txt{10}, \txt{20}, \txt{31} & \txt{1}, \txt{20}, \txt{310}\\
+$R_1,\ R_2$ & \txt{123}, \txt{2} & \txt{12}, \txt{23}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each word is a path of the diamond and satisfies the sign condition of its start. In both
+options the words of the first row use the edges $01,13,23,02,12$ once each, those of the
+second row use $01,02,13$ once each, and those of the third row use $12,23$ once each.
+Hence every edge lies on exactly two arms. The terminal vertices are $2,1$ in some order
+in the first row, $0,0,1$ in some order in the second, and $3,2$ in some order in the
+third, and $R_3$ ends at $3$. So every vertex is the terminal vertex of exactly two arms.
+The paths at $F_1$, $F_2$ and $3^-$ are non-trivial. So all eight families are two-fold unit
+systems.
+
+Changing the option in the first, second and third row is an exchange between $1$ and
+$2$, between $0$ and $1$, and between $2$ and $3$, respectively. These exchanges are
+available for each of the eight families and connect the four vertices. Hence the set is a
+strong double system.
+\end{proof}
+
+The second construction is used when a component with four vertices is completely joined
+to a cut vertex.
+
+\begin{lemma}\label{ind:fourfull}
+Let $D$ be a square, a diamond or a paw, and let $v$ be adjacent to all vertices of $D$.
+Then there is a strong double system on $v,D$.
+\end{lemma}
+
+\begin{proof}
+Let $v=1$ and $V(D)=\{2,3,4,5\}$, with the edges of $D$ as in \cref{ind:tabfull}. Put
+$L_2=\txt{21}$ and $R_5=\txt{5}$, choose independently
+\[
+ (L_3,L_4)\in\{(\txt{31},\txt{412}),(\txt{312},\txt{41})\},\qquad
+ (R_3,R_4)\in\{(\txt{345},\txt{4}),(\txt{34},\txt{45})\},
+\]
+and choose one of the two columns of \cref{ind:tabfull} for the four remaining arms,
+where the words of $F_1$ and $F_2$ may be interchanged in either column.
+
+\tabletitle{ind:tabfull}{The arms $F_1,F_2,L_5,R_2$ for $v$ adjacent to all of $D$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}llll@{}}
+\toprule
+$D$ & Edges of $D$ & First column & Second column\\
+\midrule
+square & $23,25,34,45$ & \txt{152}, \txt{1543}, \txt{52314}, \txt{23} &
+  \txt{152}, \txt{15234}, \txt{5413}, \txt{23}\\
+diamond & $23,25,34,35,45$ & \txt{1532}, \txt{1543}, \txt{52314}, \txt{253} &
+  \txt{1532}, \txt{15234}, \txt{5413}, \txt{253}\\
+paw & $23,34,35,45$ & \txt{1532}, \txt{1543}, \txt{5314}, \txt{23} &
+  \txt{1532}, \txt{1534}, \txt{5413}, \txt{23}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each word is a path of $v+D$ and satisfies the sign condition of its start. The arms
+outside the table use $12$ twice and each of $13,14,34,45$ once, for each of the four
+choices. The four words of each of the six entries of the table use each of $13,14,34,45$
+once, each of $15$ and $23$ twice, and each of $25$ and $35$ twice if it is an edge of
+$D$. Hence every edge lies on exactly two arms. The terminal vertices of the arms outside
+the table are $1,1,2$ for $L_2,L_3,L_4$ and $4,5,5$ for $R_3,R_4,R_5$, each time in some
+order. Before the optional interchange, those of $F_1,F_2,L_5,R_2$ are $2,3,4,3$ in the first column and $2,4,3,3$ in the
+second. So every vertex is the terminal vertex of exactly two arms. The arms at $F_1$ and
+$F_2$ are non-trivial.
+
+The choice for $(L_3,L_4)$ gives an exchange between $1$ and $2$, and the choice for
+$(R_3,R_4)$ an exchange between $4$ and $5$. Changing the column, with the word of $F_1$ or
+$F_2$ that ends at $2$ kept at its start, is an exchange between $3$ and $4$. Interchanging
+the words of $F_1$ and $F_2$ is an exchange between $2$ and $3$ in the first column and
+between $2$ and $4$ in the second. For each member of the set these exchanges connect the
+five vertices, so the set is a strong double system.
+\end{proof}
+
+\subsection{Components with four vertices}\label{s:4cycle}
+
+A connected graph with four vertices is a tree, a square, a paw, a diamond or complete.
+The next lemma treats the three graphs in this list that are neither trees nor complete,
+when they occur as a component at a cut vertex that does not contain $x$. In part (ii) the
+component is a fully linked single unit at $v$ by \cref{branch:single}.
+
+\begin{lemma}\label{ind:four}
+Assume \eqref{ind:IH}. Let $v$ be a cut vertex of $G$, and let $D$ be a component of
+$G-v$ that does not contain $x$, is a square, a paw or a diamond, and contains at least
+two neighbours of $v$. Then $n\ge6$ and at least one of the following statements holds.
+\begin{enumerate}
+\item The vertex $v$ is adjacent to all vertices of $D$, and there is a strong double
+system on $v,D$.
+\item The graph $v+D$ has a flexible order with smallest vertex $v$, and the arm at $v^+$
+is non-trivial in every system on this order.
+\item The graph $G$ has a flexible order whose smallest vertex is $x$.
+\item $n=6$, the vertex $x$ is a leaf at $v$, and $D$ is a paw with triangle $a,b,c$ and
+leaf $d$ at $a$, where $v$ is adjacent to $b$ and $c$ and not adjacent to $a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As $x$ is eligible, $x\ne v$. The vertices $x$ and $v$ lie outside $D$, so $n\ge6$. If $v$
+is adjacent to all vertices of $D$, then (i) holds by \cref{ind:fourfull}. Assume that
+$v$ is not adjacent to some vertex of $D$.
+
+Suppose that $v+D$ has a vertex $u$ that is adjacent to all others. Then $u\in D$. The
+graph $v+D$ is connected and has five vertices, which is fewer than $n$. The vertex $v$ is
+eligible in it, because $D$ is connected and $v$ has a non-neighbour in $D$. By
+\eqref{ind:IH} there is a flexible order of $v+D$ with smallest vertex $v$. By
+\cref{s:universal} every arm of a system on this order whose sign allows it to visit $u$
+does so. Since $v<u$, the arm at $v^+$ visits $u$ and is non-trivial. Hence (ii) holds.
+
+Suppose now that no vertex of $v+D$ is adjacent to all others. We select an edge $e$ of
+$D$ with an end adjacent to $v$ and denote by $a_1,a_2$ the other two vertices of $D$. We
+consider $G'=G-\{a_1,a_2\}$. Contacts of $\{a_1,a_2\}$ in $G'$ are common or exclusive as in
+\cref{pair:contacts}. All contacts lie in $\{v\}\cup e$.
+\begin{itemize}
+\item Let $D$ be a square. Since $D$ is connected and $v$ is adjacent to some but not all
+of its vertices, $D$ has an edge $e=pq$ with $p$ adjacent to $v$ and $q$ not adjacent to
+$v$. Let $p,q,a_1,a_2$ be the cyclic order of $D$. Then $a_1a_2$ is an edge, $q$ is
+exclusive to $a_1$ and $p$ is exclusive to $a_2$. At most the contact $v$ is common.
+\item Let $D$ be a diamond with non-adjacent vertices $c,d$ and further vertices $a,b$.
+Each of $a$ and $b$ is adjacent to all other vertices of $D$, so by assumption neither is
+adjacent to $v$. Hence the neighbours of $v$ in $D$ are $c$ and $d$. Put $e=ac$, $a_1=b$
+and $a_2=d$. Then $a_1a_2$ is an edge, $a$ is a common contact, $c$ is exclusive to $a_1$
+and $v$ is exclusive to $a_2$.
+\item Let $D$ be a paw with triangle $a,b,c$ and leaf $d$ at $a$. The vertex $a$ is
+adjacent to all other vertices of $D$, so it is not adjacent to $v$. As $v$ has at least
+two neighbours in $D$, it is adjacent to $b$ or $c$. Put $e=bc$, $a_1=a$ and $a_2=d$. Then
+$a_1a_2$ is an edge, $b$ and $c$ are exclusive to $a_1$, and $v$, if it is a contact, is
+exclusive to $a_2$.
+\end{itemize}
+
+We claim that $G$ has a flexible order with smallest vertex $x$ whenever $G'$ has one.
+Take such an order of $G'$ and append $a_1$ and $a_2$ in a suitable order. In each case
+$a_1$ has an exclusive contact. If the greatest contact is exclusive, then
+\cref{lem:pair}(i) applies to the order in which $a_1$ precedes $a_2$. If the greatest
+contact is common, then $D$ is a square or a diamond. In both cases there is only one
+common contact, and both $a_1$ and $a_2$ have exclusive contacts. The second greatest
+contact is therefore exclusive to one of $a_1,a_2$, and \cref{lem:pair}(ii) applies if
+this vertex is put last. The smallest vertex of the new order is $x$. This proves the
+claim.
+
+It remains to order $G'$. The graph $G'$ is connected, because $G-D$ is connected and an
+end of $e$ is adjacent to $v$. The same argument shows that $G'-x$ is connected: the graph
+$G-x$ is connected and $D$ is attached to the rest of it only at $v$, so
+$(G-x)-D$ is connected and contains $v$. The vertex $x$ is not adjacent to the ends of
+$e$. Hence $x$ is eligible in $G'$. If $n\ge7$, then $5\le n-2<n$, and \eqref{ind:IH}
+gives a flexible order of $G'$ with smallest vertex $x$. So (iii) holds.
+
+Let $n=6$. Then $V(G)=V(D)\cup\{v,x\}$ and $x$ is a leaf at $v$. If exactly one end $p$ of
+$e=pq$ is adjacent to $v$, then $G'$ is the path $xvpq$, whose order $x,v,p,q$ is flexible
+by \cref{lem:trees}, and (iii) holds. This is the case for the square by the choice of
+$e$, and for the diamond because $a$ is not adjacent to $v$. For the paw it is the case
+unless $v$ is adjacent to $b$ and to $c$, and then (iv) holds.
+\end{proof}
+
+\subsection{A prescribed leaf}\label{s:leaf}
+
+We now settle case (b) of \cref{ind:cases}. The configuration left open in
+\cref{ind:four}(iv) needs one more explicit double system.
+
+\begin{lemma}\label{ind:paw}
+Let $D$ be a paw with triangle $a,b,c$ and leaf $d$ at $a$, and let $v$ be adjacent to
+$b,c,d$ and not adjacent to $a$. Then there is a strong double system on $v,D$ for the
+order $b,c,a,d$ of $D$.
+\end{lemma}
+
+\begin{proof}
+Write $1,2,3,4,5$ for $v,b,c,a,d$. The edges are $12,13,15,23,24,34,45$. Put
+$L_4=\txt{4213}$, $L_5=\txt{51}$, $R_5=\txt{5}$, and make the following three choices
+independently of each other. In addition the words of $F_1$ and $F_2$ may be interchanged.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Starts & First option & Second option\\
+\midrule
+$L_2,\ L_3$ & \txt{21}, \txt{32} & \txt{2}, \txt{321}\\
+$R_3,\ R_4$ & \txt{345}, \txt{4} & \txt{34}, \txt{45}\\
+$F_1,\ F_2,\ R_2$ & \txt{132}, \txt{154}, \txt{243} & \txt{1543}, \txt{1324}, \txt{2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each word is a path of $v+D$ and satisfies the sign condition of its start. The arms
+$L_4,L_5$ use $24,12,13,15$ once each. In both options the first row uses $12,23$ once
+each, the second row uses $34,45$ once each, and the third row uses $13,23,15,45,24,34$
+once each. Hence every edge lies on exactly two arms. The arms $L_4,L_5,R_5$ end at
+$3,1,5$. The terminal vertices are $1,2$ in some order in the first row, $4,5$ in some
+order in the second, and $2,3,4$ in some order in the third. So every vertex is the
+terminal vertex of exactly two arms, and the arms at $F_1$ and $F_2$ are non-trivial.
+
+The first two rows give an exchange between $1$ and $2$ and one between $4$ and $5$. In
+the third row consider first a member of the set with $R_2=\txt{243}$. Interchanging the
+words of $F_1$ and $F_2$ is an exchange between $2$ and $4$. One of the two assignments of
+\txt{1543} and \txt{1324} to $F_1$ and $F_2$ keeps the terminal vertex $4$ at its start.
+With $R_2=\txt{2}$ it is an exchange between $2$ and $3$. For a member with $R_2=\txt{2}$,
+interchanging the words of $F_1$ and $F_2$ is an exchange between $3$ and $4$, and one of
+the two assignments of \txt{132} and \txt{154} with $R_2=\txt{243}$ is an exchange between
+$2$ and $3$. In both situations the exchanges connect $2,3,4$, and together with the first
+two rows they connect all five vertices. Hence the set is a strong double system.
+\end{proof}
+
+The following proposition completes case (b).
+
+\begin{proposition}\label{ind:leaf}
+Assume \eqref{ind:IH} and \eqref{ind:bridges}. If $d(x)=1$, then $G$ has a flexible order
+whose smallest vertex is $x$.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be the neighbour of $x$ and put $J=G-\{x,v\}$, so that $|J|=n-2\ge3$. The vertex
+$v$ is a cut vertex, and the components of $G-v$ are $\{x\}$ and the components of $J$.
+Since $G$ is connected, every component of $J$ contains a neighbour of $v$. By
+\cref{ind:contacts} it contains at least two neighbours of $v$ if it has more than one
+vertex. We use the units at $v$ defined in \cref{s:units} and the placements of
+\cref{lem:star}. The set $\{x\}$ is a single unit by \cref{branch:flexible-unit}, since
+the only order of a graph with one vertex is flexible.
+
+\case{$J$ is connected}
+Suppose first that $J$ is a tree or that $J$ is not complete and has at least five
+vertices. Then $J$ has a flexible order. This follows from \cref{lem:trees} if $J$ is a
+tree with three or four vertices. Otherwise $J$ is not complete and has $n-2\ge5$ vertices,
+it has an eligible vertex by \cref{lem:eligible}, and \eqref{ind:IH} applies. We append
+$v,x$ to this order. The contacts are the neighbours of $v$ in $J$. There is at least one,
+and all of them are exclusive to $v$. By \cref{lem:pair}(i), with $a=v$ and $b=x$, the
+order $J,v,x$ is flexible. Its reverse has the smallest vertex $x$.
+
+Suppose next that $J$ is complete. Since $|J|\ge3$ and $v$ has at least two neighbours in
+$J$, \cref{prop:dense}(iii) gives a strong double system on $v,J$, and by \cref{lem:expose}
+$J$ is a fully linked double unit. We place $\{x\}$ on the left of $v$ and $J$ on the
+right. The order $x,v,J$ is flexible by \cref{lem:star}(iii).
+
+In the remaining case $J$ is connected with four vertices, has a cycle and is not
+complete. So $J$ is a square, a paw or a diamond, $n=6$, and \cref{ind:four} applies with
+$D=J$. If (i) of that lemma holds, then $J$ is a fully linked double unit by
+\cref{lem:expose}, and $x,v,J$ is flexible by \cref{lem:star}(iii). If (ii) holds, then
+$J$ is a single unit at $v$ by \cref{branch:single}, and $x,v,J$ is flexible by
+\cref{lem:star}(i) with one place on each side. If (iii) holds, there is nothing to prove.
+
+Suppose that (iv) holds, with the notation used there. If $v$ is adjacent to $d$, then $J$
+is a fully linked double unit by \cref{ind:paw,lem:expose}, and the order $x,v,b,c,a,d$ is
+flexible by \cref{lem:star}(iii). If $v$ is not adjacent to $d$, consider first the graph
+$G-d$. The vertex $v$ is adjacent to exactly two vertices of the triangle $a,b,c$, namely
+$b$ and $c$. By \cref{ind:diamond} there is a strong double system for the order $v,b,c,a$
+in which the arm at $a^-$ is always non-trivial. By \cref{lem:star}(iii) the order
+$x,v,b,c,a$ is flexible. In the systems constructed there every arm at a start $s$ of a
+unit begins with the path of the unit system at $s$, as stated after
+\cref{branch:composition}. So the systems on $x,v,b,c,a$ with a non-trivial arm at $a^-$
+form a flexible set. By \cref{lem:extreme}, applied with $t=a$ and the leaf $d$, the order
+$x,v,b,c,a,d$ is flexible.
+
+\case{$J$ is disconnected}
+Every component $C$ of $J$ has at most $n-3$ vertices. We assign to $C$ a unit at $v$ or
+finish the proof directly, as follows.
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+\item If $|C|=1$, or if $C$ is a tree with three or four vertices, or if $C$ is not
+complete and has at least five vertices, then $C$ has a flexible order. In the second case
+this is \cref{lem:trees}, and in the third case it follows from \cref{lem:eligible} and
+\eqref{ind:IH}, since $5\le|C|<n$. So $C$ is a single unit by \cref{branch:flexible-unit}.
+\item If $|C|=2$, then both vertices of $C$ are adjacent to $v$, and $C$ is a bare double
+(\cref{branch:bare}).
+\item If $C$ is complete with at least three vertices, then it contains at least two
+neighbours of $v$. It is a fully linked double unit by \cref{prop:dense}(iii) and
+\cref{lem:expose}.
+\item If $C$ is a square, a paw or a diamond, we apply \cref{ind:four} with $D=C$. Since
+$J$ has a further component, $n\ge7$, and part (iv) does not occur. If (iii) holds, the
+proof is finished. In case (i) the component is a fully linked double unit by
+\cref{lem:expose}, and in case (ii) it is a single unit by \cref{branch:single}.
+\end{enumerate}
+These cases cover all connected graphs $C$. So we may assume that every component of $J$
+is a single or a double unit, where every double unit is bare or fully linked. We count a
+single unit as one place and a double unit as two places. Let $N$ be the total number of
+places, including the place of $\{x\}$. As $J$ has at least two components, $N\ge3$. In
+each of the following placements $\{x\}$ is the first unit on the left of $v$, so that $x$
+is the smallest vertex.
+\begin{itemize}
+\item Let $N\ge6$. On the left we place $\{x\}$, followed by one double unit if there is
+one, and by two single units otherwise. In the latter case there are at least five single
+units besides $\{x\}$. All other units are placed on the right. There are three places on
+the left and $N-3\ge3$ on the right, and \cref{lem:star}(ii) applies.
+\item Let $N=3$. Then $J$ has two components, both of which are single units. We place
+$\{x\}$ on the left and the other two units on the right, and \cref{lem:star}(ii) applies
+with one and two places.
+\item Let $N=4$. The components of $J$ occupy three places and there are at least two of
+them, so there is a single unit among them. We place $\{x\}$ and this unit on the left.
+The remaining two places are on the right, and \cref{lem:star}(i) applies.
+\item Let $N=5$, and suppose that some component of $J$ is a single unit. We place $\{x\}$
+and this unit on the left. The remaining three places belong to three single units or to a
+single and a double unit. We place them on the right, with the double unit last if there
+is one. The first unit on the right is then single, and \cref{lem:star}(ii) applies with
+two and three places.
+\item Let $N=5$, and suppose that no component of $J$ is a single unit. Then $J$ has
+exactly two components, both of which are double units. We place $\{x\}$ and one of them
+on the left and the other one on the right, and \cref{lem:star}(v) applies.
+\end{itemize}
+In all cases the resulting order of $G$ is flexible and has the smallest vertex $x$.
+\end{proof}
+
+\section{The 2-connected case}\label{s:twoconnected}
+
+This section treats case (c) of \cref{ind:cases}. The result is the following proposition.
+
+\begin{proposition}\label{ind:twoconn}
+Assume \eqref{ind:IH}. If $G$ is $2$-connected and $n\ge7$, then $G$ has a flexible order
+whose smallest vertex is $x$.
+\end{proposition}
+
+Throughout the section let $G$ be $2$-connected with $n\ge7$, and put
+\[
+  H=G-x,\qquad Y=N(x),\qquad Z=V(H)\setminus Y .
+\]
+Then $H$ is connected with $n-1\ge6$ vertices, $|Y|\ge2$, and $Z\ne\varnothing$ because
+$x$ is eligible. The proposition follows from \cref{ind:Htwo} if $H$ is $2$-connected and
+from \cref{ind:Hcut} if $H$ has a cut vertex.
+
+Both parts repeatedly append two vertices, the greater of which is $x$. The next lemma
+records this step.
+
+\begin{lemma}\label{ind:append}
+Let $y,z\in Y$ be distinct and non-adjacent. Suppose that $H-y$ and $H-\{y,z\}$ are
+connected, that $z$ has a non-neighbour in $H$ other than $y$ and $z$, and that $y$ has a
+neighbour in $Z$. Then $G$ has a flexible order whose smallest vertex is $x$.
+\end{lemma}
+
+\begin{proof}
+The graph $H-y$ is connected with $n-2\ge5$ vertices, and $z$ is eligible in it. By
+\eqref{ind:IH} it has a flexible order with greatest vertex $z$. We append $y,x$ to this
+order and apply \cref{lem:pair}(i) with $a=y$ and $b=x$. These vertices are adjacent. A
+neighbour of $y$ in $Z$ is a contact exclusive to $y$. The greatest vertex $z$ is adjacent
+to $x$ and not to $y$, so it is the last contact and is exclusive to $x$. Hence the new
+order of $G$ is flexible, and its reverse has the smallest vertex $x$.
+\end{proof}
+
+\subsection{Deletion leaving a 2-connected graph}\label{ind:Htwosec}
+
+We call an edge of $H$ \emph{mixed} if it has one end in $Y$ and the other in $Z$. The
+following lemma provides a mixed edge whose ends can be placed directly after $x$.
+
+\begin{lemma}\label{ind:nonsep}
+Let $H$ be a $2$-connected graph whose vertex set is the disjoint union of non-empty sets
+$Y$ and $Z$. Then $H$ has an edge $yz$ with $y\in Y$ and $z\in Z$ such that $H-\{y,z\}$ is
+connected.
+\end{lemma}
+
+\begin{proof}
+Since $H$ is connected, it has a mixed edge. Suppose that $H-\{y,z\}$ is disconnected for
+every mixed edge $yz$. Among all mixed edges $yz$ and all components of $H-\{y,z\}$ choose
+an edge $yz$ and a component $C$ with $|C|$ minimum. Every component of $H-\{y,z\}$
+contains a neighbour of $y$ and a neighbour of $z$, since otherwise $y$ or $z$ would be a
+cut vertex of $H$.
+
+Suppose that $C$ contains both ends of a mixed edge $y'z'$. The vertices $y$ and $z$ are
+adjacent, and every component of $H-\{y,z\}$ other than $C$ contains a neighbour of $y$.
+So the vertices outside $C$ induce a connected subgraph of $H-\{y',z'\}$. As
+$H-\{y',z'\}$ is disconnected, it has a component that is contained in
+$C\setminus\{y',z'\}$ and is smaller than $C$, a contradiction.
+
+Hence $V(C)$ is contained in $Y$ or in $Z$. One of $y,z$ lies in the other set. Denote it
+by $s$ and the other one by $s'$. The vertex $s$ has a neighbour $c$ in $C$, and $sc$ is a
+mixed edge. Every component of $H-\{y,z\}$ other than $C$ contains a neighbour of $s'$, so
+the vertices outside $V(C)\cup\{s\}$ induce a connected subgraph of $H-\{s,c\}$. As
+$H-\{s,c\}$ is disconnected, it has a component contained in $C-c$, which is again smaller
+than $C$, a contradiction.
+\end{proof}
+
+With this lemma we treat the first half of the $2$-connected case.
+
+\begin{lemma}\label{ind:Htwo}
+If $H$ is $2$-connected, then $G$ has a flexible order whose smallest vertex is $x$.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be the set of vertices of $Z$ that have a neighbour in $Y$, and put
+$W=Z\setminus U$. Since $H$ is connected, $U\ne\varnothing$. We call a vertex
+\emph{universal} if it is adjacent to all other vertices of $H$.
+
+\case{Some vertex of $U$ is not universal}
+We first find a mixed edge $yz$ with $z\in U$ not universal and $H-\{y,z\}$ connected,
+where $y\in Y$. If no vertex of $U$ is universal, we take the edge from \cref{ind:nonsep};
+its end in $Z$ belongs to $U$. If $U$ contains a universal vertex $u_0$, let $z\in U$ be a
+vertex that is not universal, and let $y$ be a neighbour of $z$ in $Y$. Then $u_0$ is a
+vertex of $H-\{y,z\}$ adjacent to all others, so this graph is connected.
+
+Put $R=H-\{y,z\}$. Then $|R|=n-3\ge4$. The vertices $x,y,z$ form an induced path, because
+$x$ is not adjacent to $z$, and the order $x,y,z$ is flexible by \cref{lem:trees}. The
+graph $z+R$ has $n-2\ge5$ vertices. It is connected, since $R$ is connected and $z$ has
+degree at least two in the $2$-connected graph $H$ and thus a neighbour in $R$. A
+non-neighbour of $z$ in $H$ is different from $y$ and lies in $R$. Hence $z$ is eligible
+in $z+R$, and \eqref{ind:IH} gives a flexible order $z,R$ of this graph. The greatest
+vertex of the order $x,y,z$ with a neighbour in $R$ is $z$. By \cref{lem:greatest} the
+order $x,y,z,R$ of $G$ is flexible.
+
+From now on every vertex of $U$ is universal.
+
+\case{A vertex of $Y$ with a non-neighbour in $Y$ and a second non-neighbour}
+Suppose that $z\in Y$ is not adjacent to $a\in Y$ and not adjacent to a further vertex of
+$H$. We apply \cref{ind:append} with $y=a$. A vertex $u\in U$ is universal and belongs to
+$Z$. It lies in $H-a$ and in $H-\{a,z\}$, so both graphs are connected, and it is a
+neighbour of $a$ in $Z$. The other hypotheses hold by assumption.
+
+From now on every vertex of $Y$ that has a non-neighbour in $Y$ has no other
+non-neighbour in $H$.
+
+\case{$W=\varnothing$}
+Then $Z=U$ consists of universal vertices. Hence every pair of non-adjacent vertices of
+$H$ is contained in $Y$, and by the last assumption these pairs are pairwise disjoint. So
+$H$ arises from a complete graph with $n-1\ge6$ vertices by deleting pairwise disjoint
+edges with ends in $Y$. Since $\varnothing\ne Y\subsetneq V(H)$, \cref{prop:dense}(ii)
+with $u=x$, $N=Y$ and $m=n-1$ gives a flexible order of $G$ with smallest vertex $x$.
+
+\case{$W\ne\varnothing$}
+No vertex of $W$ has a neighbour in $Y$. So every vertex of $Y$ has a non-neighbour in
+$W$, and by the last assumption it has none in $Y$. Hence $Y$ induces a complete graph.
+The set $U$ separates $Y$ from $W$ in the $2$-connected graph $H$, so $|U|\ge2$. Choose
+$y\in Y$, $u\in U$ and $w\in W$. The vertices $x,y,u,w$ form an induced path in this order,
+since $x$ has no neighbour in $Z$ and $y$ has none in $W$.
+
+Suppose that $n\ge8$. Put $R=H-\{y,u,w\}$, so that $|R|=n-4\ge4$. The set $R$ contains a
+vertex of $U$, which is adjacent to all other vertices of $R$ and to $w$. Hence $R$ and
+$w+R$ are connected. The set $R$ also contains a vertex of $Y$, which is not adjacent to
+$w$. So $w$ is eligible in $w+R$, a graph with $n-3\ge5$ vertices, and by \eqref{ind:IH}
+there is a flexible order $w,R$. The order $x,y,u,w$ is flexible by \cref{lem:trees}, and
+$w$ is its greatest vertex with a neighbour in $R$. By \cref{lem:greatest} the order
+$x,y,u,w,R$ is flexible.
+
+Suppose that $n=7$. Then $|Y|+|U|+|W|=6$ with $|Y|,|U|\ge2$ and $|W|\ge1$, so
+$(|Y|,|U|,|W|)$ is $(2,3,1)$, $(3,2,1)$ or $(2,2,2)$. Let $y'\in Y\setminus\{y\}$ and
+$u'\in U\setminus\{u\}$. We claim that the graph $G_5=G-\{y',u'\}$ has a flexible order
+with smallest vertex $x$ and greatest vertex $w$. Given this, the greatest vertex $w$ of
+the order is adjacent to $u'$, and $w,u',y'$ is an induced path in this order, because
+$u'$ is universal and $w$ is not adjacent to $y'$. Its order is flexible by
+\cref{lem:trees}. By \cref{lem:greatest} the order $G_5,u',y'$ is flexible, and its
+smallest vertex is $x$. We prove the claim in each case, with $Y=N(x)$ and the
+adjacencies in $H$ described above.
+\begin{itemize}
+\item $(2,3,1)$. Let $u_1$ be the third vertex of $U$. In $G_5$ the vertex $x$ is a leaf
+at $y$, and $y,u,u_1,w$ induce a diamond in which $y$ and $w$ are not adjacent. By
+\cref{ind:diamond} and \cref{lem:expose} the triangle $u,u_1,w$ is a fully linked double
+unit at $y$ in the order $u,u_1,w$. By \cref{lem:star}(iii) the order $x,y,u,u_1,w$ is
+flexible.
+\item $(3,2,1)$. Let $y_1$ be the third vertex of $Y$. In $G_5$ the vertex $w$ is a leaf
+at $u$, and $x,y,y_1,u$ induce a diamond in which $x$ and $u$ are not adjacent. As in the
+preceding case, with $w,u,x$ in the roles of $x,y,w$, the order $w,u,y,y_1,x$ is flexible.
+Its reverse is $x,y_1,y,u,w$.
+\item $(2,2,2)$ with $W=\{w,w'\}$ and $w,w'$ not adjacent. Then $G_5-x$ is a star with
+centre $u$ and leaves $y,w,w'$. It has a flexible order with smallest vertex $y$ and
+greatest vertex $w$ by \cref{lem:trees}. In every system on this order the arm at $y^+$ is
+non-trivial. Indeed, the arm at $y^-$ is trivial, because $y$ is the smallest vertex. If
+the arm at $y^+$ were trivial too, then no other arm would end at the leaf $y$. No arm
+contains $y$ as an inner vertex, so the edge $yu$ would lie on no arm, a contradiction.
+By the reversed form of \cref{lem:extreme}, the leaf $x$ at $y$ can be inserted
+immediately before $y$. This gives a flexible order of $G_5$ with smallest vertex $x$ and
+greatest vertex $w$.
+\item $(2,2,2)$ with $W=\{w,w'\}$ and $ww'$ an edge. Then $G_5$ consists of the edge $xy$
+and the triangle $u,w,w'$, joined by the bridge $yu$. The path $x,y$ with an additional
+leaf $w^*$ at $y$ has the flexible order $x,y,w^*$ by \cref{lem:trees}. For the triangle
+with an additional leaf $z^*$ at $u$ we use the order $z^*,u,w',w$ of
+\cref{branch:triangle-leaf}. By
+\cref{lem:bridge} we may replace $w^*$ by $u,w',w$, and the order $x,y,u,w',w$ is
+flexible.
+\end{itemize}
+This proves the claim and the lemma.
+\end{proof}
+
+\subsection{Deletion creating a cut vertex}\label{ind:Hcutsec}
+
+We now suppose that $H$ has a cut vertex. A \emph{block} of $H$ is a maximal connected
+subgraph without a cut vertex of its own, so a bridge with its ends is a block. An
+\emph{end block} is a block that contains exactly one cut vertex of $H$. A connected graph
+with a cut vertex has at least two end blocks. Its non-cut vertices lie in exactly one
+block each. If $B$ is an end block with cut vertex $c$, then $B-c$ is a component of
+$H-c$; its vertices are called the \emph{inner vertices} of $B$, and they have no
+neighbours in $H$ outside $B$.
+
+Let $c$ be a cut vertex of $H$. Since $G-c$ is connected, every component of $H-c$
+contains a neighbour of $x$. In particular
+\begin{equation}\label{ind:endblocks}
+\text{every end block of $H$ has an inner vertex in $Y$.}
+\end{equation}
+
+One graph with eight vertices is treated separately. The order that is needed for its
+subgraph on four vertices is flexible only in the relaxed sense of \cref{lem:four}.
+
+\begin{lemma}\label{ind:eight}
+Let $G$ have the vertices $w,p,t,q,y,a,b,x$. Suppose that $\{p,t,q\}$ and $\{y,a,b\}$
+induce triangles, that $w$ is adjacent to $t$ and $y$, that $x$ is adjacent to all vertices
+except $w$, and that there are no further edges except possibly $yt$. Then the order
+$w,p,t,q,y,a,b,x$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the subgraph induced by $w,p,t,q$, in this order. We verify the hypotheses of
+\cref{lem:kfour} other than the flexibility of $D$. The vertices $y,a,b,x$ are pairwise
+adjacent, and $a$ and $b$ have no neighbours in $D$. The vertex $w$ is adjacent to $y$ and
+not to $x$. The greatest vertex $q$ of $D$ is adjacent to $x$ and not to $y$, so it is the
+last contact and is exclusive to $x$.
+
+The edges of $D$ are $wt,pt,pq,tq$. So $D$ is the paw of \cref{lem:four}, where the labels
+$0,1,2,3$ correspond to $w,p,t,q$. By the last statement of that lemma there is a flexible
+set $\mathfrak S$ of families that satisfy the conditions on systems on $D$, except that the
+path at $p^+$ may be any path of $D$ with first vertex $p$. We show that $\mathfrak S$ is
+accepted by all schemes in the proof of \cref{lem:kfour}. At the contacts $w$, $t$ and $q$
+the paths of the members of $\mathfrak S$ are arms at $w^+$, $t^+$ and $q^+$, and these are
+accepted by every scheme as in \cref{pair:combine}(i). The contact $p$ is exclusive to $x$
+and is not the last contact, and the only smaller contact $w$ is exclusive to $y$. By
+\cref{pair:relaxed}(iii), with $y,x$ in the roles of $a,b$, the start $p^+$ is fed in all
+these schemes by $x^-$ with the word $xp$. For every path $Q$ of $D$ with first vertex $p$
+the word $(xp)Q$ is a path, all of whose vertices other than $x$ are smaller than $x$. So it
+is an arm at $x^-$, and $Q$ is accepted at $p^+$. By \cref{pair:relaxed} the order
+$w,p,t,q,y,a,b,x$ of $G$ is flexible.
+\end{proof}
+
+We can now complete the proof of \cref{ind:twoconn}.
+
+\begin{lemma}\label{ind:Hcut}
+If $H$ has a cut vertex, then $G$ has a flexible order whose smallest vertex is $x$.
+\end{lemma}
+
+\begin{proof}
+We distinguish whether some vertex of $Y$ with a neighbour in $Z$ is a non-cut vertex
+of~$H$.
+
+\case{A non-cut vertex $y\in Y$ of $H$ has a neighbour in $Z$}
+The vertex $y$ lies in exactly one block of $H$, so there is an end block $B$ that does not
+contain $y$. Let $c$ be the cut vertex of $H$ in $B$, and let $z\in Y$ be an inner vertex
+of $B$, which exists by \eqref{ind:endblocks}. The neighbours of $z$ in $H$ lie in $B$, so
+$z$ is not adjacent to $y$. The graph $H-y$ is connected. We show that $H-\{y,z\}$ is
+connected. As $B$ is a block, $B-z$ is connected, and it contains $c$. A vertex of $H-y$
+outside $B$ is joined to $c$ by a path of $H-y$. The part of this path up to its first
+vertex in $B$ avoids $z$, and this first vertex is $c$, since inner vertices of $B$ have no
+neighbours outside $B$. Hence $H-\{y,z\}$ is connected.
+
+If $z$ has a non-neighbour in $H$ other than $y$ and $z$, then \cref{ind:append} applies.
+Suppose that $z$ is adjacent to all vertices of $H-y$ other than itself. Since the
+neighbours of $z$ lie in $B$, we have $V(H)=V(B)\cup\{y\}$. The inner vertices of $B$ have
+no neighbour outside $B$, so $y$ is a leaf of $H$ at $c$. The vertex $y$ has a neighbour in
+$Z$, hence $c\in Z$. The block $B$ has $n-2\ge5$ vertices and is $2$-connected, so $c$ is
+the only cut vertex of $H$. Since $B$ is connected, $z\in Y$ and $c\in Z$, there is an edge
+$y'z'$ of $B$ with $y'\in Y$ and $z'\in Z$. We apply \cref{ind:append} with $y'$ in place
+of $y$ and $y$ in place of $z$. The vertices $y'$ and $y$ belong to $Y$. They are not
+adjacent, because $y'\ne c$. As $y'\neq c$, the graph $H-y'$ is connected, and it remains
+connected after the deletion of its leaf $y$. The leaf $y$ has a non-neighbour in $H$ other
+than $y$ and $y'$, since $|V(H)|\ge6$. Finally $y'$ has the neighbour $z'$ in $Z$.
+
+From now on every vertex of $Y$ that has a neighbour in $Z$ is a cut vertex of $H$.
+
+\case{The sets $K_y$}
+Let $W$ be a component of the subgraph of $H$ induced by $Z$, and let $C$ be the set of
+vertices of $Y$ with a neighbour in $W$. No vertex of $W$ is adjacent to $x$, so $C$
+separates $W$ from $x$ in $G$. Since $G$ is $2$-connected, $|C|\ge2$. For $y\in C$ let
+$D_y$ be the component of $H-y$ that contains $W$, and put $K_y=H-V(D_y)$. By assumption
+$y$ is a cut vertex of $H$. So $K_y$ consists of $y$ and at least one further component of
+$H-y$, each of which contains a neighbour of $y$. Hence $K_y$ is connected with at least
+two vertices, and all edges of $H$ between $K_y$ and $D_y$ are incident with $y$.
+
+Let $t\in C$ with $t\ne y$. The vertex $y$ has a neighbour in $W$, so $y\in D_t$ and
+$y\notin K_t$. The graph $K_t$ is connected, avoids $y$ and contains the vertex $t$, which
+has a neighbour in $W$. Hence $V(K_t)\subseteq V(D_y)$. In particular the sets $V(K_y)$ for
+$y\in C$ are pairwise disjoint, they are disjoint from $W$, and
+$V(W)\cup(C\setminus\{y\})\subseteq V(D_y)$.
+
+\case{Some $K_y$ is not a triangle and $|D_y|\ge4$}
+The graph $x+D_y$ is connected, because $x$ is adjacent to the vertices of
+$C\setminus\{y\}\ne\varnothing$ in the connected graph $D_y$. It has at least five vertices
+and fewer than $n$. The vertex $x$ is eligible in it, since $D_y$ is connected and $x$ has
+no neighbour in $W$. By \eqref{ind:IH} there is a flexible order $x,D_y$. Let $h$ be its
+greatest vertex with a neighbour in $K_y$. As $y$ has a neighbour in $W$, some vertex of
+$D_y$ has a neighbour in $K_y$, so $h\ne x$. The only neighbour of $h$ in $K_y$ is $y$.
+Thus $h+K_y$ is the graph $K_y$ with an additional leaf $h$ at $y$. If $|K_y|\ge4$, this
+graph is connected with at least five vertices, and with fewer than $n$ because
+$|D_y|\ge4$. Its leaf $h$ is eligible, and \eqref{ind:IH} gives a flexible order with
+smallest vertex $h$. If $|K_y|\le3$, then $K_y$ is a tree with two or three vertices, and
+$h+K_y$ is a tree with three or four vertices with leaf $h$. It has a flexible order with
+smallest vertex $h$ by \cref{lem:trees}. In both cases \cref{lem:greatest} appends $K_y$ to
+$x,D_y$ and gives a flexible order of $G$ with smallest vertex $x$.
+
+\case{Reduction to triangles}
+Choose $y\in C$ with $|K_y|$ minimum. Since $|C|\ge2$ and $W$ is non-empty,
+$2|K_y|\le|V(H)|-1=n-2$. Hence $|D_y|=n-1-|K_y|\ge n/2>3$, so $|D_y|\ge4$. If $K_y$ is not
+a triangle, the preceding case applies. If $K_y$ is a triangle, then for every
+$t\in C\setminus\{y\}$ the graph $D_t$ contains $K_y$ and $W$, so $|D_t|\ge4$, and the
+preceding case applies if $K_t$ is not a triangle. So we may assume that $K_y$ is a
+triangle for every $y\in C$.
+
+Let $y\in C$ and $V(K_y)=\{y,a,b\}$. Then $\{a,b\}$ is the vertex set of a component of
+$H-y$. Since $G-y$ is connected, $a$ or $b$ belongs to $Y$. Neither $a$ nor $b$ is a cut
+vertex of $H$. If exactly one of them belonged to $Y$, then it would be a non-cut vertex of
+$H$ in $Y$ with a neighbour in $Z$, contrary to our assumption. Hence $a,b\in Y$.
+
+\case{All $K_y$ are triangles, $n\ge9$}
+Let $y,t\in C$ be distinct, let $V(K_y)=\{y,a,b\}$, and let $z$ be a vertex of $K_t$ other
+than $t$. The graph $D_y$ is connected with $n-4\ge5$ vertices. It contains $K_t$, and the
+neighbours of $z$ in it are the other two vertices of the triangle $K_t$. As these are
+adjacent, $D_y-z$ is connected, and $z$ has a non-neighbour in $D_y$. So $z$ is eligible in
+$D_y$, and by \eqref{ind:IH} there is a flexible order of $D_y$ with greatest vertex $z$.
+
+We append $y,a,b,x$ by \cref{lem:kfour}. These vertices induce a complete graph, since
+$y,a,b\in Y$. The vertices $a$ and $b$ have no neighbours in $D_y$. A neighbour of $y$ in
+$W$ is not adjacent to $x$, so $y$ has an exclusive contact. The greatest vertex $z$ of
+$D_y$ belongs to $Y$ and is not adjacent to $y$, so it is the last contact and is exclusive
+to $x$. Hence the order $D_y,y,a,b,x$ of $G$ is flexible. Its reverse has the smallest
+vertex $x$.
+
+\case{All $K_y$ are triangles, $n\le8$}
+The graph $H$ contains the disjoint triangles $K_y$ and $K_t$ for distinct $y,t\in C$ and
+the non-empty set $W$, so $|V(H)|\ge7$ and $n=8$. Hence $C=\{y,t\}$ and $W$ has a single
+vertex $w$. Let $V(K_y)=\{y,a,b\}$ and $V(K_t)=\{t,p,q\}$. All edges of $H$ that leave
+$K_y$ are incident with $y$, and those that leave $K_t$ are incident with $t$. So the edges
+of $H$ outside the two triangles are $wy$, $wt$ and possibly $yt$. The vertex $x$ is
+adjacent to $y,a,b,t,p,q$ and not adjacent to $w$. This is the graph of \cref{ind:eight},
+which gives a flexible order with greatest vertex $x$. Its reverse has the smallest vertex
+$x$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{ind:twoconn}]
+The graph $H$ is connected and has at least six vertices. If it has no cut vertex, it is
+$2$-connected, and the assertion is \cref{ind:Htwo}. Otherwise it is \cref{ind:Hcut}.
+\end{proof}

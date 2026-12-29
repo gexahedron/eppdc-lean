@@ -1,0 +1,254 @@
+\section{Perfect path double covers from a circular order}\label{s:circle}
+
+In this section we construct a perfect path double cover of an arbitrary graph from a
+circular order of its vertices. The order determines the edges with which the paths end
+at a vertex and the pairs of edges with which they pass through it. The next definition
+fixes the circular order and the lists of neighbours that it defines.
+
+\begin{definition}[Circular orders and clockwise lists]\label{circle:def-order}
+A \emph{circular order} of a graph $G$ with $n\ge 1$ vertices is a bijection from $V(G)$
+onto $\mathbb Z/n$. We use it to identify $V(G)$ with $\mathbb Z/n$, and we call the
+passage from $x$ to $x+1$ a \emph{clockwise} step. For distinct vertices $x$ and $y$ let
+$\delta(x,y)\in\{1,\ldots,n-1\}$ be the number of clockwise steps from $x$ to $y$, that
+is, the integer in this range with $\delta(x,y)\equiv y-x \pmod n$. The
+\emph{clockwise list} of a non-isolated vertex $v$ of degree $d$ is the sequence
+$u_1,\ldots,u_d$ of all neighbours of $v$ for which
+\[
+  \delta(v,u_1)<\delta(v,u_2)<\cdots<\delta(v,u_d).
+\]
+\end{definition}
+
+The following definition describes how the members of a family of paths meet a vertex.
+
+\begin{definition}[End edges and transitions]\label{circle:def-transition}
+Let $\mathcal P$ be a family of paths of a graph $G$ and let $v\in V(G)$. If $v$ is an
+end of a nontrivial member $P$ of $\mathcal P$, then the edge of $P$ incident with $v$ is
+the \emph{end edge} of $P$ at $v$. If $u,v,w$ are consecutive vertices of a member $P$ of
+$\mathcal P$, in this order or in the opposite one, then the unordered pair $\{vu,vw\}$ is
+a \emph{transition} of $P$ at $v$.
+\end{definition}
+
+A path visits $v$ at most once. Hence a nontrivial path through $v$ has either exactly one
+end edge at $v$ or exactly one transition at $v$. The next theorem prescribes all end
+edges and all transitions of a cover simultaneously.
+
+\begin{theorem}\label{th:circle}
+Let $G$ be a graph with a circular order. Then $G$ has a perfect path double cover
+$\mathcal P$ with the following properties.
+\begin{enumerate}
+\item If $v$ is a non-isolated vertex with clockwise list $u_1,\ldots,u_d$, then $v$ is
+an end of exactly two members of $\mathcal P$. Both are nontrivial, and their end edges
+at $v$ are $vu_1$ for one of them and $vu_d$ for the other. For $d=1$ this means that
+$vu_1$ is the end edge at $v$ of both members.
+\item In the situation of \textup{(i)}, the transitions at $v$ of the members of
+$\mathcal P$ are the pairs $\{vu_i,vu_{i+1}\}$ with $1\le i<d$, and each of these pairs is
+a transition of exactly one member.
+\item The trivial members of $\mathcal P$ are the paths $v$ for the isolated vertices $v$
+of $G$, one for each of them.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We identify $V(G)$ with $\mathbb Z/n$ as in \cref{circle:def-order}.
+
+\subhead{Copies and traces}
+We take two copies $L(e)$ and $R(e)$ of every edge $e$ of $G$; both have the same two
+ends as $e$. At every non-isolated vertex $v$ with clockwise list $u_1,\ldots,u_d$ we pair
+\begin{equation}\label{circle:eq-pairing}
+  R(vu_i)\quad\text{with}\quad L(vu_{i+1})\qquad\text{for } 1\le i<d.
+\end{equation}
+Thus every copy of an edge at $v$ has at most one partner at $v$, and the only copies
+without a partner at $v$ are $L(vu_1)$ and $R(vu_d)$. Every pair consists of an
+$L$-copy and an $R$-copy.
+
+A \emph{trace} is a sequence $T=(x_0,c_1,x_1,c_2,\ldots,c_k,x_k)$ with $k\ge 1$ such that
+$c_j$ is a copy of an edge with ends $x_{j-1}$ and $x_j$ for $1\le j\le k$, and such that
+$c_j$ and $c_{j+1}$ are partners at $x_j$ for $1\le j<k$. Repetitions are allowed in this
+definition. The reverse of a trace is a trace, and the copies in a trace are alternately
+$L$-copies and $R$-copies.
+
+\begin{figure}[t]
+\hypertarget{gp:fig:circle}{}%
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \k/\xs in {1/0,2/3.9,3/7.8}{
+  \begin{scope}[shift={(\xs,0)}]
+  \draw[ge] (0,0) circle (1.15);
+  \node[gv] (z) at (205:1.15) {};
+  \node[gv] (x) at (135:1.15) {};
+  \node[gv] (y) at (40:1.15) {};
+  \node[gv] (w) at (-25:1.15) {};
+  \node at (205:1.45) {$z$};
+  \node at (135:1.45) {$x$};
+  \node at (40:1.45) {$y$};
+  \node at (-25:1.45) {$w$};
+  \draw[pe,-{Stealth[length=5pt]}] (135:0.92) arc (135:44:0.92);
+  \ifnum\k>1
+    \draw[ne,-{Stealth[length=5pt]}] (40:0.72) arc (40:201:0.72);
+  \fi
+  \ifnum\k>2
+    \draw[pe,-{Stealth[length=5pt]}] (205:0.52) arc (205:-21:0.52);
+  \fi
+  \end{scope}}
+\node at (0,-1.85) {$A_1=[x,y]$};
+\node at (3.9,-1.85) {$A_2=[z,y]$};
+\node at (7.8,-1.85) {$A_3=[z,w]$};
+\end{tikzpicture}
+\caption{Three consecutive copies of a trace: an $L$-copy from $x$ to
+$y$, an $R$-copy from $y$ to $z$ and an $L$-copy from $z$ to $w$. The
+arc of an $L$-copy is drawn as a solid line and the arc of an $R$-copy
+as a dashed line. Each arc contains the preceding one, and it ends at a
+vertex outside the preceding one.}
+\label{fig:circle}
+\end{figure}
+\ifnum\value{figure}=1\relax\else
+  \PackageError{graph-puzzles}{Check references to fig:circle}{}\fi
+
+\subhead{The arcs of a trace}
+For distinct vertices $a$ and $b$ let
+\[
+  [a,b]=\{a,a+1,\ldots,b\}
+\]
+be the set of the $\delta(a,b)+1$ vertices met on the way clockwise from $a$ to $b$. If
+$a,b,c$ are vertices with $a\ne b$ and $a\ne c$, then
+\begin{equation}\label{circle:eq-initial}
+  \delta(a,b)<\delta(a,c)\quad\Longrightarrow\quad
+  [a,b]\subseteq[a,c]\ \text{ and }\ c\notin[a,b],
+\end{equation}
+because the vertices of $[a,b]$ are $a$ and the vertices $w$ with
+$\delta(a,w)\le\delta(a,b)$. In the same way, if $b\ne a$ and $b\ne c$, then
+\begin{equation}\label{circle:eq-final}
+  \delta(a,b)<\delta(c,b)\quad\Longrightarrow\quad
+  [a,b]\subseteq[c,b]\ \text{ and }\ c\notin[a,b],
+\end{equation}
+because the vertices of $[a,b]$ are $b$ and the vertices $w$ with
+$\delta(w,b)\le\delta(a,b)$.
+
+Let $T=(x_0,c_1,x_1,\ldots,c_k,x_k)$ be a trace. For $1\le j\le k$ we put
+\[
+  A_j=
+  \begin{cases}
+    [x_{j-1},x_j] & \text{if $c_j$ is an $L$-copy},\\
+    [x_j,x_{j-1}] & \text{if $c_j$ is an $R$-copy}.
+  \end{cases}
+\]
+Thus $A_j$ is the set of vertices met on the way from $x_{j-1}$ to $x_j$, clockwise for an
+$L$-copy and anticlockwise for an $R$-copy; see Figure~\hyperlink{gp:fig:circle}{1}. We
+claim that
+\begin{equation}\label{circle:eq-nested}
+  A_j\subseteq A_{j+1}\quad\text{and}\quad x_{j+1}\notin A_j
+  \qquad\text{for } 1\le j<k.
+\end{equation}
+Write $x=x_{j-1}$, $y=x_j$ and $z=x_{j+1}$, and let $u_1,\ldots,u_d$ be the clockwise list
+of $y$. The copies $c_j$ and $c_{j+1}$ are partners at $y$, and there are two cases.
+
+Suppose first that $c_j=L(xy)$ and $c_{j+1}=R(yz)$. By \eqref{circle:eq-pairing} there is
+an index $i$ with $z=u_i$ and $x=u_{i+1}$, so $\delta(y,z)<\delta(y,x)$. Since
+$\delta(a,b)+\delta(b,a)=n$ for all distinct $a$ and $b$, this gives
+$\delta(x,y)<\delta(z,y)$. Here $A_j=[x,y]$ and $A_{j+1}=[z,y]$, and
+\eqref{circle:eq-nested} follows from \eqref{circle:eq-final} with $a=x$, $b=y$ and $c=z$.
+
+Suppose now that $c_j=R(xy)$ and $c_{j+1}=L(yz)$. By \eqref{circle:eq-pairing} there is
+an index $i$ with $x=u_i$ and $z=u_{i+1}$, so $\delta(y,x)<\delta(y,z)$. Here $A_j=[y,x]$
+and $A_{j+1}=[y,z]$, and \eqref{circle:eq-nested} follows from \eqref{circle:eq-initial}
+with $a=y$, $b=x$ and $c=z$.
+
+We now show by induction on $j$ that $x_0,x_1,\ldots,x_j$ are distinct elements of $A_j$.
+For $j=1$ this holds because $x_0$ and $x_1$ are the two ends of an edge and both belong
+to $A_1$. If it holds for some $j<k$, then $x_0,\ldots,x_j$ are distinct elements of
+$A_j$, and hence of $A_{j+1}$, by \eqref{circle:eq-nested}. Moreover $x_{j+1}$ belongs to
+$A_{j+1}$ by definition and is different from $x_0,\ldots,x_j$, because it does not belong
+to $A_j$. This completes the induction. Consequently
+\begin{equation}\label{circle:eq-path}
+  \text{the vertices } x_0,x_1,\ldots,x_k \text{ of a trace are distinct},
+\end{equation}
+and $x_0x_1\cdots x_k$ is a path of $G$. In particular $k\le n-1$, and a trace contains at
+most one copy of every edge, at most once.
+
+\subhead{Maximal traces}
+Let $c$ be a copy of an edge $xy$. We start with the trace $(x,c,y)$ and extend it at
+both ends as long as possible. If the last copy $c_k$ of the current trace has a partner
+at the last vertex $x_k$, then this partner is unique, and we append it together with its
+other end; otherwise the trace cannot be extended beyond $x_k$. We proceed in the same way
+at the first vertex. By \eqref{circle:eq-path} a trace has at most $n-1$ copies, so the
+extension stops. The result is a maximal trace, and since every step is forced, it is the
+only maximal trace that contains $c$ traversed from $x$ to $y$. Its reverse is the only
+maximal trace that contains $c$ traversed from $y$ to $x$. A maximal trace differs from
+its reverse, because its first and its last vertex are different.
+
+We select one trace from every pair that consists of a maximal trace and its reverse.
+Then every copy lies on exactly one selected trace, and it occurs there exactly once. Let
+$\mathcal P$ be the family of the paths $x_0x_1\cdots x_k$ of the selected traces,
+together with one trivial path $v$ for every isolated vertex $v$ of $G$. This proves
+(iii), since the path of a trace is nontrivial.
+
+\subhead{Verification}
+Let $e$ be an edge of $G$. A nontrivial member of $\mathcal P$ contains $e$ if and only if its trace
+contains $L(e)$ or $R(e)$. Each of these two copies lies on exactly one selected trace,
+and the two traces are different, because a trace that contained both copies would
+traverse $e$ twice, contrary to \eqref{circle:eq-path}. Hence $e$ lies on exactly two
+members of $\mathcal P$.
+
+Let $v$ be a non-isolated vertex with clockwise list $u_1,\ldots,u_d$. If $v$ is an end of
+the path of a selected trace $T$, then we may reverse $T$, if necessary, so that $v=x_0$.
+By maximality the first copy $c_1$ of $T$ has no partner at $v$, so $c_1$ is $L(vu_1)$ or
+$R(vu_d)$. Conversely, let $c$ be one of these two copies. In the maximal trace that
+contains $c$ traversed from $v$ to its other end nothing precedes $c$, so $v$ is an end of
+the corresponding member of $\mathcal P$, and its end edge at $v$ is the edge of which $c$
+is a copy. The two copies $L(vu_1)$ and $R(vu_d)$ give two different members. Indeed, the
+ends of a nontrivial member are different vertices, so its trace has only one direction in which it
+begins at $v$, and in this direction it has only one first copy. Therefore
+$v$ is an end of exactly two members of $\mathcal P$, with the end edges stated in (i). An
+isolated vertex $v$ is an end of the trivial path $v$ only, which counts as two ends at
+$v$. Hence $\mathcal P$ is a perfect path double cover of $G$, and (i) holds.
+
+It remains to prove (ii). Let a member of $\mathcal P$ have a transition at $v$. In its
+trace the two edges of the transition are represented by consecutive copies $c_j$ and
+$c_{j+1}$ with $x_j=v$. These copies are partners at $v$, so by \eqref{circle:eq-pairing}
+the transition is $\{vu_i,vu_{i+1}\}$ for some $i$ with $1\le i<d$, and the two copies are
+$R(vu_i)$ and $L(vu_{i+1})$. Conversely, let $1\le i<d$. The selected trace that contains
+$R(vu_i)$ is maximal, so it contains the partner $L(vu_{i+1})$ of this copy next to it,
+with $v$ between them, and its path has the transition $\{vu_i,vu_{i+1}\}$. By the first
+part of this argument every member with this transition has a trace that contains
+$R(vu_i)$, and there is only one such trace. This proves (ii).
+\end{proof}
+
+We now turn to compatible covers. Let $\mathcal P$ be a perfect path double cover
+with no trivial members. The two ends of a nontrivial path are different vertices,
+so exactly two members of $\mathcal P$ have a given vertex $v$ as an end, and $\mathcal P$
+is compatible if and only if the end edges of these two members at $v$ are different for
+every vertex $v$.
+
+\begin{proof}[Proof of \cref{cor:compatible}]
+Let $G$ be a graph without isolated vertices. Suppose that $G$ has a vertex $v$ of degree
+one. Every end edge at $v$ is the unique edge incident with $v$, so no perfect path double
+cover of $G$ is compatible.
+
+Suppose now that every vertex of $G$ has degree at least two. If $G$ has no vertices,
+the empty family is a compatible cover. Otherwise we choose any circular order
+of $G$ and take the cover of \cref{th:circle}. It has no trivial members, because $G$ has
+no isolated vertices. At a vertex $v$ with clockwise list $u_1,\ldots,u_d$ the two end
+edges are $vu_1$ and $vu_d$, and they are different because $d\ge 2$. Hence the cover is
+compatible.
+
+A $2$-edge-connected graph with at least two vertices is connected and has no bridge, so
+all its vertices have degree at least two, and the last assertion follows.
+\end{proof}
+
+Thus the answer to \cref{prob:fv} is affirmative for every $2$-edge-connected graph with
+at least two vertices. The graph with a single vertex has only one perfect path double
+cover, which consists of a trivial path.
+
+The cover of \cref{th:circle} can be computed in time $O(n+m)$ for a graph with $n$
+vertices and $m$ edges that is given by the list of its edges, each vertex being given by
+its position in $\{0,1,\ldots,n-1\}$ on the circle. We number the edges and form the $2m$
+triples $(v,u,e)$ in which $e$ is the number of an edge $vu$. Two stable bucket sorts with
+$n$ buckets, the first by $u$ and the second by $v$, produce for every vertex $v$ the list
+of its neighbours by increasing position. Moving the neighbours at positions smaller than
+$v$ behind the others turns this list into the clockwise list of $v$. One pass through all
+clockwise lists then records for every copy its partner, if any, at each of its two ends,
+and it records all unpaired ends of copies. Starting at each such end whose copy
+is still unmarked, we follow the partners to the other end of the maximal trace
+and mark every copy visited. This selects exactly one trace from each reversal
+pair. We traverse $2m$ copies in all, taking constant time per copy, and add one
+trivial path for each isolated vertex.

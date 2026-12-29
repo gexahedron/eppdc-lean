@@ -1,0 +1,449 @@
+\section{Triangle-free graphs}\label{s:triangle}
+
+This section gives a short proof for triangle-free graphs. It uses the words of
+\cref{lem:spans} and the passage from systems to covers in \cref{lem:cover}, and it is
+independent of \cref{th:root}. The argument is related to a reduction of Bondy
+\citep[Proposition~2.2 and Remarks~2.5--2.7]{B90}, which extends covers of the two sides
+of an edge cut across the cut when the edges of the cut form a path. Here we reserve
+several disjoint paths, whose edges need not form a cut. We take a perfect path double cover of the graph
+without the reserved edges and then extend its members by the reserved edges. The
+reserved paths are chosen so that they connect the components of the associated graph.
+The result is the following proposition.
+
+\begin{proposition}\label{prop:triangle}
+Every connected triangle-free graph with at least two vertices has an Eulerian perfect
+path double cover.
+\end{proposition}
+
+Throughout the section $G$ is a connected graph with $n\ge 2$ vertices. We assume that
+$G$ is triangle-free only where this is stated.
+
+\subsection{Reserving a linear forest}\label{triangle:reserve}
+
+We construct an order of $G$ together with a partition of $V(G)$ into paths. Let $Z$ be
+a nonempty proper subset of $V(G)$ and let $D$ be a component of $G-Z$. Let $B$ be the
+set of vertices of $D$ that have a neighbour in $Z$; it is nonempty because $G$ is
+connected. The next definition describes the paths that we reserve in $D$.
+
+\begin{definition}[Admissible paths]\label{triangle:admissible}
+A path $P$ of $D$, possibly trivial, with first vertex $v$ is \emph{admissible} for
+$(Z,D)$ if $v\in B$ and no component of $D-V(P)$ contains both a vertex of $B$ and a
+neighbour of $v$.
+\end{definition}
+
+Admissible paths exist by the following lemma.
+
+\begin{lemma}\label{triangle:longest}
+A longest path among the paths of $D$ whose first vertex lies in $B$ is admissible for
+$(Z,D)$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be such a longest path and let $v$ be its first vertex. Suppose that a component
+$K$ of $D-V(P)$ contains a vertex $b\in B$ and a neighbour $u$ of $v$. Let $Q$ be a path
+of $K$ from $b$ to $u$. Then $Q$ followed by the edge $uv$ and the path $P$ is a path of
+$D$ that starts in $B$ and is longer than $P$, a contradiction.
+\end{proof}
+
+The proof also yields an admissible path without a search for a longest one. Start with
+the trivial path at a vertex of $B$, and extend it at its beginning by the path $Q$ and
+the edge $uv$ as long as a component $K$ as in the proof exists. This stops after fewer
+than $|V(D)|$ extensions.
+
+We now define the order. The first segment is a single vertex $r$, chosen arbitrarily and
+placed first. The components of $G-r$ are then arranged one after another, in any
+sequence, by the following recursive procedure. It is applied to a component $D$ of
+$G-Z$, where $Z$ is the set of vertices placed so far.
+\begin{enumerate}
+\item Choose an admissible path $P=p_1p_2\cdots p_k$ for $(Z,D)$, and place its vertices
+next, in the sequence $p_1,p_2,\ldots,p_k$. We call $P$ the \emph{first segment} of $D$.
+\item Let the \emph{first group} consist of the components of $D-V(P)$ that contain a
+neighbour of $p_1$, and the \emph{second group} of the other components of $D-V(P)$.
+Arrange the members of the first group one after another by this procedure, and after
+them the members of the second group in the same way.
+\end{enumerate}
+When the procedure is called for a component $K$ of $D-V(P)$, the set $Z'$ of placed
+vertices consists of $Z$, $V(P)$ and the vertices of some other components of $D-V(P)$.
+Since $D$ is a component of $G-Z$ and different components of $D-V(P)$ are not joined by
+edges, $K$ is a component of $G-Z'$, as the procedure requires. The same holds for the
+components of $G-r$.
+
+An order of $G$ obtained in this way is called a \emph{reserved order}. The sets to
+which the procedure is applied are its \emph{pieces}, and the path $r$ and the first
+segments of the pieces are its \emph{segments}. The segments partition $V(G)$, and the
+vertices of a segment are consecutive in the order. Let $C$ be the subgraph of $G$ with
+vertex set $V(G)$ whose edges are the edges of the segments. It is a spanning linear
+forest, and its components are the segments. The edges of $C$ are the \emph{reserved}
+edges. The two ends of a reserved edge are consecutive in the order. Put
+\[
+  H=G-E(C),
+\]
+where $H$ keeps all vertices of $G$. An edge of $G$ that joins two different segments
+belongs to $H$.
+
+We shall use the following consequence of admissibility.
+
+\begin{lemma}\label{triangle:group}
+Let $P$ be the first segment of a piece $D$ and let $K$ be a member of the first group of
+$D$. Then every neighbour of a vertex of $K$ that is placed before $K$ lies on $P$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the set of vertices placed before $D$. As $P$ is admissible and $K$ contains
+a neighbour of the first vertex of $P$, no vertex of $K$ has a neighbour in $Z$. The
+other vertices placed before $K$ lie on $P$ or in other components of $D-V(P)$, and the
+latter have no neighbour in $K$.
+\end{proof}
+
+\subsection{The cover of the remaining graph}\label{triangle:cover}
+
+We fix a reserved order of $G$ and apply \cref{lem:spans} to the spanning subgraph $H$
+with this order. Let $(W_s)_{s\in\signset(G)}$ be the resulting zigzags of $H$ and let
+$\pi$ be the resulting permutation of $\signset(G)$. By \cref{lem:cover} the paths
+\[
+  P_v=W_{v^-}^{-1}\,W_{v^+}\qquad(v\in V(G))
+\]
+form a perfect path double cover of $H$. Let $F$ be its associated graph.
+
+We regard the starts as names for the ends of the paths $P_v$. The start $\pi(v^-)$
+names the end of $P_v$ that is the terminal vertex of $W_{v^-}$, and $\pi(v^+)$ names
+the end that is the terminal vertex of $W_{v^+}$. By \cref{lem:spans}(i) the named end
+is the origin of its name. Since $\pi$ is a permutation, every start names exactly one
+end of one path, and the two ends at a vertex $x$ have the names $x^-$ and $x^+$. For a
+start $t$ let $P^t$ be the path with the end $t$, read from this end; explicitly,
+\begin{equation}\label{triangle:eq-read}
+  P^{\pi(v^-)}=W_{v^-}^{-1}\,W_{v^+},\qquad
+  P^{\pi(v^+)}=W_{v^+}^{-1}\,W_{v^-}.
+\end{equation}
+
+We also need the way in which $\pi$ is obtained in the proof of \cref{lem:spans}. Every
+start $s$ first carries the trivial path at its origin. The edges of $H$ are processed
+in a sequence of decreasing span. When the edge $ij$ with $i<j$ is processed, the words
+at $i^+$ and $j^-$ change places and each of them is extended by the edge $ij$. The word
+that was at $s$ initially is at $\pi(s)$ in the end, and it is $W_s$. For an edge $e=ij$
+of $H$ with $i<j$ let $\tau_e$ be the transposition of $\signset(G)$ that interchanges
+$i^+$ and $j^-$. If $e_1,\ldots,e_m$ is the sequence in which the edges are processed,
+then
+\begin{equation}\label{triangle:eq-pi}
+  \pi=\tau_{e_m}\circ\cdots\circ\tau_{e_2}\circ\tau_{e_1}.
+\end{equation}
+
+\subsection{Connectivity of the associated graph and the forest}\label{triangle:colours}
+
+The next lemma is the reason for the choice of the order. It does not need the absence
+of triangles.
+
+\begin{lemma}\label{triangle:connected}
+Let $G$ be a connected graph with at least two vertices, and let $C$ and $F$ be obtained
+from a reserved order of $G$ as above. Then the graph $F\cup C$ on $V(G)$ is connected.
+\end{lemma}
+
+\begin{proof}
+Colour the vertices of $G$ by the components of $F\cup C$ that contain them, and let
+$\gamma(v)$ be the colour of $v$. We have to show that only one colour occurs.
+
+\case{Transport of colours} We give every start a colour, which changes during a
+process. Initially the starts $v^-$ and $v^+$ have the colour $\gamma(v)$. We process
+the edges of $H$ in the sequence $e_m,\ldots,e_2,e_1$, which has increasing spans. When
+$e=ij$ with $i<j$ is processed, the colours of $i^+$ and $j^-$ are interchanged; we call
+this the \emph{swap} of $e$. If $\kappa$ is the current colouring, the swap replaces it
+by $\kappa\circ\tau_e$. By \eqref{triangle:eq-pi} the final colour of a start $s$ is the
+initial colour of $\pi(s)$, which is the colour of the terminal vertex of $W_s$. The
+terminal vertices of $W_{v^-}$ and $W_{v^+}$ are joined by an edge of $F$. Hence
+\begin{equation}\label{triangle:eq-agree}
+  \text{for every vertex $v$ the final colours of $v^-$ and $v^+$ are equal.}
+\end{equation}
+
+\case{Rearranging the swaps} Swaps of two edges that involve disjoint pairs of starts
+commute. Therefore the final colouring does not change if the sequence of swaps is
+rearranged in such a way that, for every start, the swaps involving it keep their
+relative order. Indeed, every swap that precedes the first swap of the new sequence in
+the old sequence shares no start with it, so this swap can be moved to the front of the
+old sequence, and the claim follows by induction on the number of swaps. The swaps involving $i^+$ belong to the edges $ij$ of $H$ with $j>i$,
+and they occur in the sequence of increasing $j$. The swaps involving $j^-$ belong to
+the edges $ij$ of $H$ with $i<j$, and they occur in the sequence of decreasing $i$. Call
+an edge of $H$ \emph{internal} if its ends lie in the same segment, and \emph{external}
+otherwise. As the vertices of a segment are consecutive, at every start all swaps of
+internal edges come before all swaps of external edges. We may therefore process all
+internal edges first, in a sequence of increasing spans, and then the external edges
+$ij$ with $i<j$ in the sequence of increasing $j$, those with the same $j$ in the
+sequence of decreasing $i$. This keeps the relative order of the swaps at every start.
+
+All vertices of a segment have the same colour, since the segment is a component of $C$. A
+swap of an internal edge therefore interchanges two equal colours. Hence after the
+internal edges have been processed, the starts $v^-$ and $v^+$ still have the colour
+$\gamma(v)$ for every $v$. From now on we consider the process that begins with this
+colouring and consists of the swaps of the external edges in the sequence described.
+\emph{Processing} a vertex $j$ means processing the external edges $ij$ with $i<j$; the
+vertices are processed in increasing order. The colour of $j^-$ changes only while $j$
+is processed. The colour of $i^+$ changes only while a neighbour of $i$ in a later segment
+is processed.
+
+\case{The pieces} We prove the following assertion for every piece $D$ of the reserved
+order, by induction on the number of vertices of $D$.
+\begin{quote}
+Let $U$ be the set of vertices placed before $D$ that have a neighbour in $D$. Suppose
+that, immediately before the vertices of $D$ are processed, all starts $u^+$ with
+$u\in U$ have the same colour $c$. Then $\gamma(w)=c$ for every vertex $w$ of $D$, and
+immediately after the vertices of $D$ have been processed all starts $u^+$ with $u\in U$
+have the colour $c$.
+\end{quote}
+Let $P=p_1\cdots p_k$ be the first segment of $D$, and let $d$ be the colour of its
+vertices. The vertices of $P$ are processed first. We begin with $p_1$. By admissibility
+$p_1$ has a neighbour placed before $D$, and all neighbours of $p_1$ that are smaller
+than $p_1$ lie in $U$. Let $u_1>u_2>\cdots>u_q$ be these neighbours, where $q\ge 1$. The
+start $p_1^-$ has the colour $d$ and is involved in the swaps with
+$u_1^+,u_2^+,\ldots,u_q^+$ in this sequence. These starts are distinct, so each of them
+has the colour $c$ immediately before its swap with $p_1^-$. Hence $p_1^-$ has the
+colour $c$ after the first swap and after every later one. As it is involved in no
+further swap,
+\begin{equation}\label{triangle:eq-minus}
+  \text{the final colour of $p_1^-$ is $c$.}
+\end{equation}
+
+While the vertices of $P$ are processed, only starts $p^-$ with $p\in V(P)$ and starts
+$u^+$ with $u\in U$ are involved. Afterwards every start $p^+$ with $p\in V(P)$
+therefore still has its initial colour $d$. Now the members $K_1,\ldots,K_a$ of the
+first group of $D$ are processed in this sequence. We claim that immediately before and
+immediately after each of them is processed, all starts $p^+$ with $p\in V(P)$ have the
+colour $d$. This holds before $K_1$ is processed. Suppose that it holds before $K_i$ is
+processed. By \cref{triangle:group} the vertices placed before $K_i$ that have a
+neighbour in $K_i$ lie on $P$. The induction hypothesis for $K_i$ with the colour $d$
+shows that their positive starts have the colour $d$ after $K_i$ has been processed. The
+positive starts of the other vertices of $P$ are not involved in the processing of
+$K_i$. This proves the claim.
+
+All neighbours of $p_1$ that are placed after $P$ belong to $D-V(P)$ and hence to
+members of the first group. After the first group has been processed, $p_1^+$ is
+therefore involved in no further swap, and its final colour is $d$. By
+\eqref{triangle:eq-agree} and \eqref{triangle:eq-minus} we obtain $d=c$.
+
+Consequently, when the vertices of $P$ are processed, every swap interchanges two starts
+of colour $c$: before this phase the starts $p^-$ with $p\in V(P)$ have the colour $d=c$
+and the starts $u^+$ with $u\in U$ have the colour $c$. After this phase all starts
+$u^+$ with $u\in U$ and all starts $p^+$ with $p\in V(P)$ have the colour $c$. The first
+group does not affect the starts $u^+$ with $u\in U$ by \cref{triangle:group}, and by
+the claim the starts $p^+$ keep the colour $d=c$. By the induction hypothesis all
+vertices of the members of the first group have the colour $c$. Finally the members of
+the second group are processed one after another. The vertices that are placed before
+such a member $K$ and have a neighbour in $K$ lie in $U\cup V(P)$. Hence the induction
+hypothesis applies to $K$ with the colour $c$. It shows that all vertices of $K$ have
+the colour $c$ and that all starts $u^+$ with $u\in U\cup V(P)$ have the colour $c$
+after $K$ has been processed. This completes the proof of the assertion.
+
+\case{Conclusion} The first vertex $r$ is the only vertex that is placed before a
+component $D$ of $G-r$ and has a neighbour in $D$. The start $r^+$ has the colour
+$\gamma(r)$ at the beginning. We apply the assertion to the components of $G-r$ in the
+sequence in which they are arranged, each time with $c=\gamma(r)$. It follows that all
+vertices of $G$ have the colour $\gamma(r)$.
+\end{proof}
+
+\subsection{The use of triangle-freeness}\label{triangle:omission}
+
+We want to extend the path with the end $t$ at a vertex $x$ by a reserved edge $xy$.
+This requires that the path does not contain $y$. The following lemma shows that this is
+always so in a triangle-free graph.
+
+\begin{lemma}\label{triangle:omit}
+Let $xy$ be a reserved edge whose ends have no common neighbour in $H$. Then neither of
+the paths $P^{x^-}$ and $P^{x^+}$ contains $y$.
+\end{lemma}
+
+\begin{proof}
+We use only parts (i) and (ii) of \cref{lem:spans} and the fact that the paths $W_s$ are
+zigzags. These properties are preserved if the order is reversed and the two signs are
+interchanged at every vertex. We may therefore assume that $x<y$. Since $xy$ is
+reserved, $y$ is the immediate successor of $x$ in the order, and $xy\notin E(H)$. Hence
+every vertex $z$ different from $x$ and $y$ satisfies either $z<x$ or $z>y$, and
+\begin{equation}\label{triangle:eq-side}
+  \text{a vertex $z\ne y$ with $z>x$ satisfies $z>y$.}
+\end{equation}
+
+Let $t\in\{x^-,x^+\}$ and let $s=\pi^{-1}(t)$. Write $W_s=v_0v_1\cdots v_k$, so that
+$v_k=x$, and let $\bar s$ be the other start with the origin $v_0$. By
+\eqref{triangle:eq-read} we have $P^t=W_s^{-1}W_{\bar s}$.
+
+\case{The word is not trivial} Let $k\ge 1$. We first show that $W_s$ does not contain
+$y$. As $v_k=x$ and $v_{k-1}x$ is an edge of $H$, neither $v_k$ nor $v_{k-1}$ is $y$.
+Let $k\ge 2$. Then $x=v_k$ lies strictly between $v_{k-2}$ and $v_{k-1}$. If
+$v_{k-2}=y$, then $v_{k-1}$ is a common neighbour of $x$ and $y$ in $H$, contrary to the
+hypothesis. So both $v_{k-2}$ and $v_{k-1}$ are different from $y$, one of them is
+smaller than $x$, and the other one is greater than $x$ and hence greater than $y$ by
+\eqref{triangle:eq-side}. Thus $y$ lies strictly between $v_{k-2}$ and $v_{k-1}$. For
+$1\le j\le k$ let $I_j$ be the set of vertices strictly between $v_{j-1}$ and $v_j$. As
+$W_s$ is a zigzag, $v_{j+1}\in I_j$ and therefore $I_{j+1}\subseteq I_j$ for $1\le j<k$.
+Now $y\in I_{k-1}$ implies $y\in I_j$ for $1\le j\le k-1$. Since $v_{j-1}$ and $v_j$ do
+not belong to $I_j$, none of the vertices $v_0,\ldots,v_{k-1}$ is $y$.
+
+It remains to consider $W_{\bar s}$. Its first vertex $v_0$ is different from $x$ and,
+as just shown, from $y$. If $v_0<x$, then $W_s$ is an arm at $v_0^+$, because it
+contains the greater vertex $x$. Hence $W_{\bar s}$ is an arm at $v_0^-$, and all its
+vertices are at most $v_0$ and so smaller than $y$. If $v_0>x$, then $v_0>y$ by
+\eqref{triangle:eq-side}. In this case $W_s$ is an arm at $v_0^-$ and $W_{\bar s}$ is an
+arm at $v_0^+$, all of whose vertices are at least $v_0$ and so greater than $y$. In
+both cases $W_{\bar s}$ does not contain $y$.
+
+\case{The word is trivial} Let $k=0$. Then $v_0=x$, and $P^t=W_{\bar s}$ is an arm at
+one of the starts of $x$. If $\bar s=x^-$, all its vertices are at most $x$ and hence
+smaller than $y$. Let $\bar s=x^+$ and write $W_{\bar s}=w_0w_1\cdots w_l$ with $w_0=x$.
+If $l=0$, there is nothing to prove. Let $l\ge 1$. Then $w_1>x$, and $w_1\ne y$ because
+$xy\notin E(H)$. If $l\ge 2$, then $w_2>x$, and $w_2\ne y$ because otherwise $w_1$ would
+be a common neighbour of $x$ and $y$ in $H$. By \eqref{triangle:eq-side} the vertices
+$w_1$ and, if $l\ge 2$, $w_2$ are greater than $y$. For $3\le j\le l$ the vertex $w_j$
+lies strictly between $w_{j-2}$ and $w_{j-1}$, so by induction it is greater than $y$ as
+well. Hence $W_{\bar s}$ does not contain $y$.
+\end{proof}
+
+\subsection{Reinserting the forest}\label{triangle:reinsert}
+
+We now add the reserved edges to the paths $P_v$. For every vertex $x$ we define a list
+$(t_1(x),t_2(x))$ of two \emph{targets}. If $x$ has two neighbours in $C$, they are the
+targets of $x$. If $x$ has exactly one neighbour $y$ in $C$, the targets are $y$ and
+$x$. If $x$ is an isolated vertex of $C$, both targets are $x$. The multigraph $J$ on
+$V(G)$ has one edge for every vertex $x$, the \emph{switch edge} of $x$, which joins
+$t_1(x)$ and $t_2(x)$ and is a loop if $x$ is isolated in $C$.
+
+An \emph{assignment} $\alpha$ assigns the two targets of $x$ to the two starts $x^-$ and
+$x^+$, one to each, for every vertex $x$; we write $\alpha(t)$ for the target assigned
+to the start $t$. Given an assignment $\alpha$, we extend every path $P_v$ at each of
+its two ends as follows. Let $t\in\{\pi(v^-),\pi(v^+)\}$ and let $x$ be the origin of
+$t$. If $\alpha(t)=y\ne x$, we append the reserved edge $xy$ at the end $t$ of $P_v$. If
+$\alpha(t)=x$, we leave this end unchanged. The result is a walk $P_v^\alpha$ of $G$
+with the ends $\alpha(\pi(v^-))$ and $\alpha(\pi(v^+))$. Let $F_\alpha$ be the
+multigraph on $V(G)$ with one edge for every vertex $v$, joining the two ends of
+$P_v^\alpha$.
+
+The next lemma describes the walks and the graphs $F_\alpha$.
+
+\begin{lemma}\label{triangle:assign}
+Suppose that the ends of every reserved edge have no common neighbour in $H$. Then the
+following hold for every assignment $\alpha$.
+\begin{enumerate}
+\item Every edge of $G$ is used exactly twice by the walks $P_v^\alpha$, and every
+vertex of $G$ is an end of exactly two of them, where a walk with equal ends is counted
+twice. In particular $F_\alpha$ is $2$-regular.
+\item If the two ends of $P_v^\alpha$ are different, then $P_v^\alpha$ is a path of
+positive length.
+\item The multigraph $F_\alpha\cup J$ is connected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The edges of $H$ are used twice by the paths $P_v$ and are not used by the
+extensions. A reserved edge $xy$ is appended once at an end at $x$, namely at the start
+of $x$ to which $y$ is assigned, and once at an end at $y$. These extensions are on
+different walks, since by \cref{triangle:omit} the original path ending at $x$ omits $y$.
+A vertex $z$ is an end of the walks $P_v^\alpha$ once for every start $t$ with
+$\alpha(t)=z$, that is, once for every
+occurrence of $z$ in the lists of targets. If $z$ has two neighbours in $C$, it occurs
+once in the list of each of them, and it does not occur in its own list. If $z$ has one
+neighbour in $C$, it occurs once in the list of this neighbour and once in its own list.
+If $z$ is isolated in $C$, it occurs twice in its own list. In all cases $z$ occurs
+twice.
+
+(ii) A walk with different ends has positive length. Every vertex $\alpha(t)$ that is
+appended to $P_v$ at an end $t$ with the origin $x$ is a neighbour of $x$ in $C$, and it
+is not a vertex of $P_v$ by \cref{triangle:omit}. Hence $P_v^\alpha$ is a path if at
+most one of the two ends is extended. If both ends are extended, the two appended
+vertices are the ends of $P_v^\alpha$; as these are different and not on $P_v$, the walk
+is a path.
+
+(iii) Let $Q=q_1q_2\cdots q_k$ be a segment. We show that the switch edges of the vertices
+of $Q$ connect $V(Q)$. This is trivial for $k=1$. Let $k\ge 2$. The switch edge of $q_1$
+joins $q_1$ and $q_2$, and for $1<i<k$ the switch edge of $q_i$ joins $q_{i-1}$ and
+$q_{i+1}$. The latter edges connect all $q_i$ with odd $i$ to each other and all $q_i$
+with even $i$ to each other, and the edge $q_1q_2$ connects the two sets. Hence
+$F_\alpha\cup J$ is connected if and only if the multigraph obtained from it by
+contracting each segment to one vertex is connected. In this contraction the switch edges
+become loops. Every target of a vertex $x$ lies in the segment of $x$. Therefore the end
+$\alpha(\pi(v^\pm))$ of $P_v^\alpha$ lies in the same segment as the end named $\pi(v^\pm)$ of
+$P_v$, and contracting the segments in $F_\alpha$ and in $F$ gives the same multigraph on
+the set of segments. It is connected, because $F\cup C$ is connected by
+\cref{triangle:connected}.
+\end{proof}
+
+It remains to choose the assignment.
+
+\begin{proof}[Proof of \cref{prop:triangle}]
+Let $G$ be connected and triangle-free with $n\ge 2$ vertices, and take a reserved order
+of $G$. If $z$ were a common neighbour in $H$ of the ends of a reserved edge $xy$, then
+$x$, $y$ and $z$ would form a triangle of $G$. So \cref{triangle:assign} applies. By
+part (i) every component of $F_\alpha$ is a cycle, where a loop is a cycle of length one
+and two parallel edges are a cycle of length two. Choose an assignment $\alpha$ for
+which $F_\alpha$ has as few components as possible.
+
+Suppose that $F_\alpha$ has at least two components. By \cref{triangle:assign}(iii)
+there is a vertex $x$ whose switch edge joins two different components $Y_1$ and $Y_2$
+of $F_\alpha$. Let $t$ and $t'$ be the two starts of $x$, named so that
+$\alpha(t)\in V(Y_1)$ and $\alpha(t')\in V(Y_2)$. The path ends named $t$ and $t'$
+give incidences of edges $f$ of $Y_1$ and $f'$ of $Y_2$ at $\alpha(t)$ and $\alpha(t')$,
+respectively. Write $a$ and $a'$ for the other ends of $f$ and $f'$. Let $\beta$ be the assignment that
+arises from $\alpha$ by interchanging the targets of $t$ and $t'$. Then $F_\beta$ arises
+from $F_\alpha$ by replacing $f$ and $f'$ by an edge joining $\alpha(t')$ and $a$ and an
+edge joining $\alpha(t)$ and $a'$. The graph $Y_1-f$ is a path with the ends $\alpha(t)$
+and $a$, which is trivial if $f$ is a loop, and $Y_2-f'$ is a path with the ends
+$\alpha(t')$ and $a'$. The two new edges join these paths to one cycle. Hence $F_\beta$
+has one component fewer than $F_\alpha$, contrary to the choice of $\alpha$.
+
+Thus $F_\alpha$ is a single cycle through all $n$ vertices. Since $n\ge 2$, it has no
+loop, so the two ends of every walk $P_v^\alpha$ are different, and all these walks are
+paths of positive length by \cref{triangle:assign}(ii). By \cref{triangle:assign}(i)
+they form a perfect path double cover of $G$. Its associated graph is $F_\alpha$, so the
+cover is Eulerian.
+\end{proof}
+
+\begin{figure}[t]
+\hypertarget{gp:fig:triangle}{}%
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+% the triangle
+\node[ov] (z) at (.9,1.35) {$z$};
+\node[ov] (x) at (0,0) {$x$};
+\node[ov] (y) at (1.8,0) {$y$};
+\draw[pe] (z) -- (x);
+\draw[pe] (z) -- (y);
+\draw[ne] (x) -- (y);
+% the closed walk
+\begin{scope}[shift={(3.5,.65)}]
+\node[ov,double] (y1) at (0,0) {$y$};
+\node[ov] (x1) at (.95,0) {$x$};
+\node[ov] (z1) at (1.9,0) {$z$};
+\node[ov,double] (y2) at (2.85,0) {$y$};
+\draw[ne] (y1) -- (x1);
+\draw[pe] (x1) -- (z1);
+\draw[pe] (z1) -- (y2);
+\end{scope}
+% the cover
+\begin{scope}[shift={(8.1,0)}]
+\foreach \r/\a/\b/\c/\s/\u in {1.3/z/x/y/pe/ne, .65/z/y/x/pe/ne, 0/x/z/y/pe/pe}{
+  \node[ov] (p) at (0,\r) {$\a$};
+  \node[ov] (q) at (.95,\r) {$\b$};
+  \node[ov] (r) at (1.9,\r) {$\c$};
+  \draw[\s] (p) -- (q);
+  \draw[\u] (q) -- (r);}
+\end{scope}
+\end{tikzpicture}
+\caption{The triangle with the reserved edge $xy$, which is dashed
+(left). Extending the path $P_y=xzy$ at its end $x$ by the reserved
+edge gives a closed walk (middle). Extending $P_x=zx$ and $P_z=zy$ gives
+the paths $zxy$, $zyx$ and $xzy$ (right).}
+\label{fig:triangle}
+\end{figure}
+\ifnum\value{figure}=3\relax\else
+  \PackageError{graph-puzzles}{Check references to fig:triangle}{}\fi
+
+The proof uses the absence of triangles only through \cref{triangle:omit}. It therefore
+gives an Eulerian perfect path double cover of every connected graph with at least two
+vertices that has a reserved order in which the ends of every reserved edge have no
+common neighbour in $H$. In general the paths of $H$ can obstruct the choice of an
+assignment, as the triangle in Figure~\hyperlink{gp:fig:triangle}{3} shows. Take the order $z<x<y$ with
+the segments $z$ and $xy$, so that $xy$ is the only reserved edge and $H$ has the edges
+$zx$ and $zy$. The cover of \cref{triangle:cover} consists of the paths $P_z=zy$,
+$P_x=zx$ and $P_y=xzy$. The end of $P_y$ at $x$ has the name $x^-$, and the end of $P_x$
+at $x$ has the name $x^+$. If $y$ is assigned to $x^-$ and $x$ to $y^-$, then $P_y$ is
+extended to $yxzy$, which is not a path. If $y$ is assigned to $x^+$ and $x$ to $y^-$,
+then $P_x$ and $P_z$ are extended, and the paths $zxy$, $zyx$ and $xzy$ form an Eulerian
+perfect path double cover of the triangle. For arbitrary graphs one has to provide
+sufficiently many exchanges that keep all members of the family simple, and this is the
+purpose of the following sections.
+

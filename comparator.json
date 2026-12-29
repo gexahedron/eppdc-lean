@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Eppdc.GP81.circle_cover",
+    "Eppdc.GP81.perfect_path_double_cover",
+    "Eppdc.GP81.compatible_iff",
+    "Eppdc.GP81.compatible_of_isEdgeConnected_two",
+    "Eppdc.GP81.rooted_order",
+    "Eppdc.GP81.eulerian_perfect_path_double_cover"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

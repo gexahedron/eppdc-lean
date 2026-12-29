@@ -1,0 +1,1909 @@
+\section{Clique constructions}\label{s:dense}
+
+This section and the two sections after it prove \cref{prop:dense}. They do not use
+\cref{th:root} or any part of the induction. In \cref{s:largeclique} we construct flexible
+orders for all large complete graphs that miss one edge, and we modify the arms so
+that the smallest vertex keeps a prescribed number of neighbours and a prescribed
+number of disjoint edges between these neighbours is missing. \Cref{s:shortclique}
+contains the constructions for the small values of $m$, and \cref{s:doubleclique} treats
+the double systems of part (iii). The following table shows where the cases of
+parts (i) and (ii) are proved; $d$ denotes the number of neighbours of the smallest
+vertex.
+\begin{center}\smalltable
+\begin{tabular}{@{}lll@{}}
+\toprule
+Part of \cref{prop:dense} & Proved in \cref{s:largeclique} & Proved in
+  \cref{s:shortclique}\\
+\midrule
+(i) & $m\ge10$ & $4\le m\le9$\\
+(ii) & $m\ge12$ with $1\le d\le m-1$ & $4\le m\le9$ with $1\le d\le m-1$\\
+ & $m=11$ with $5\le d\le10$ & $m=11$ with $1\le d\le4$\\
+ & $m=10$ with $4\le d\le9$ & $m=10$ with $1\le d\le3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We use the following conventions in these sections. The arms at the starts $i^-$ and
+$i^+$ are denoted by $L_i$ and $R_i$. A \emph{word} is a sequence of distinct vertices;
+it is written with or without commas and brackets, and it is a path of a graph if all
+pairs of consecutive letters are edges. If $\mathsf p$ and $\mathsf q$ are words without
+a common letter, then $\mathsf p,\mathsf q$ is the word in which $\mathsf q$ follows
+$\mathsf p$. The unordered pair of two vertices $i,j$ is denoted by
+$\langle i,j\rangle$, or by $ij$ if both names are single symbols. We calculate with
+formal integer combinations of such pairs. The \emph{inventory} $[\mathsf w]$ of a word
+$\mathsf w$ is the sum of the pairs of consecutive letters of $\mathsf w$, and the
+inventory of a family of words is the sum of the inventories of its members. A family of
+arms of a graph $D$ thus covers every edge exactly twice if and only if its inventory is
+$2\sum_{e\in E(D)}e$. In tables of words the letters $\mathtt A$ and $\mathtt B$ stand
+for the vertices $10$ and $11$, unless they are given another meaning.
+
+Most of our modifications change only the beginning of an arm. The next lemma records why
+the result is an arm again.
+
+\begin{lemma}\label{A1:prefix}
+Let $D$ be an ordered graph, and let $\mathsf p,z,\mathsf q$ be an arm of $D$ at a start
+$s$, where $z$ is a letter. Let $\mathsf p',z$ be a word that begins with the origin of
+$s$, whose consecutive letters are adjacent in $D$, and all of whose further letters lie
+on the side of the origin that the sign of $s$ prescribes. If no letter of $\mathsf p'$
+occurs in $\mathsf q$, then $\mathsf p',z,\mathsf q$ is an arm at $s$ with the same
+terminal vertex, and its inventory arises from that of $\mathsf p,z,\mathsf q$ by adding
+$[\mathsf p',z]-[\mathsf p,z]$.
+\end{lemma}
+
+\begin{proof}
+The letters of $\mathsf p',z$ are distinct, those of $z,\mathsf q$ are distinct, and
+$\mathsf p'$ and $\mathsf q$ have no common letter. Hence $\mathsf p',z,\mathsf q$ is a
+path of $D$, and it satisfies the sign condition of $s$ because its letters are letters
+of $\mathsf p',z$ or of the given arm. The assertions about the terminal vertex and the
+inventory follow since $z,\mathsf q$ is unchanged.
+\end{proof}
+
+In the situation of \cref{A1:prefix} we call $\mathsf p,z$ the \emph{old prefix},
+$\mathsf p',z$ the \emph{new prefix} and $z$ the \emph{junction}. The hypothesis on
+$\mathsf p'$ and $\mathsf q$ holds if every letter of the new prefix is a letter of the
+old prefix or does not occur on the old arm.
+
+\subsection{Two constructions for large cliques}\label{s:largeclique}
+
+This subsection proves the following two propositions. The first one is
+\cref{prop:dense}(i) for $m\ge10$.
+
+\begin{proposition}\label{A1:near}
+Let $m\ge10$. The natural order of the graph obtained from the complete graph on
+$\{0,1,\ldots,m\}$ by deleting the edge $0m$ is flexible.
+\end{proposition}
+
+The second one contains \cref{prop:dense}(ii) for $m\ge12$ and some cases of it for $m=10$
+and $m=11$.
+
+\begin{proposition}\label{A1:partial}
+Let $K$ be a complete graph with $m$ vertices, add a new vertex $u$ with a set
+$N\subsetneq V(K)$ of $d\ge1$ neighbours, and delete a set $E_0$ of pairwise disjoint
+edges of $K$ that have all their ends in $N$. If
+\[
+  m\ge12,\qquad\text{or}\qquad m=11\ \text{and}\ d\ge5,\qquad\text{or}\qquad
+  m=10\ \text{and}\ d\ge4,
+\]
+then the resulting graph has a flexible order whose smallest vertex is $u$.
+\end{proposition}
+
+We work on the vertex set $\{0,1,\ldots,m\}$ with its natural order. Two sets of systems
+are constructed. The systems of the first set belong to the complete graph without the
+edge $0m$. Those of the second set belong to the graph $\Lambda_m$ in which
+$1,\ldots,m$ form a complete graph and $0$ is a leaf at $1$. The remaining graphs arise
+from the first graph by deleting edges at $0$ or from the second one by adding edges at
+$0$, and in both cases disjoint edges between the neighbours of $0$ can be deleted. For
+each graph the names of the vertices are fixed before the exterior matching is given.
+
+The \emph{reflection} is the map $i\mapsto\bar i=m-i$. It is applied to the letters of a
+word, and it maps arms at $i^-$ to arms at $\bar i^+$ and arms at $i^+$ to arms at
+$\bar i^-$.
+
+\subhead{Boundaries, heads and tails}
+All systems of this subsection are composed of three parts: two boundaries, which provide
+the arms with the smallest negative and the greatest positive starts, and pairs of arms
+between them whose last two letters can be interchanged. We first define the boundaries.
+
+\begin{definition}\label{A1:boundary}
+Let $\ell\in\{5,6\}$. An \emph{$\ell$-boundary} is a nonempty finite set $\mathcal B$ of
+families $(L_0,\ldots,L_{2\ell-1})$ of words with the following properties.
+\begin{enumerate}
+\item The first letter of $L_i$ is $i$, and all other letters of $L_i$ belong to
+$\{0,\ldots,i-1\}$.
+\item All members of $\mathcal B$ have the same inventory, which is denoted by
+$[\mathcal B]$.
+\item In every member each of $0,1,\ldots,\ell-2$ is the last letter of exactly two
+words, and each of $\ell-1$ and $\ell$ is the last letter of exactly one word.
+\item For every member $\beta$ the graph on $\{0,\ldots,\ell\}$ is connected in which $u$
+and $w$ are adjacent if some member $\beta'$ of $\mathcal B$ arises from $\beta$ by an
+exchange between $u$ and $w$. As for systems, this means that one word ends at $u$ in
+$\beta$ and at $w$ in $\beta'$, another word ends at $w$ in $\beta$ and at $u$ in
+$\beta'$, and every other word has the same last letter in $\beta$ and in $\beta'$.
+\end{enumerate}
+\end{definition}
+
+Let $k$ be a vertex with $1\le k\le m-1$. A \emph{head} at a start $s$ with
+\emph{centre} $k$ is a word that begins with the origin of $s$, ends with $k$, does not
+contain $k-1$ and $k+1$, and is such that $k-1$, $k+1$ and all its letters after the first
+one lie on the side of the origin prescribed by the sign of $s$. A head can be completed by
+one of the two \emph{tails}
+\[
+  (k,k-1,k+1),\qquad(k,k+1,k-1),
+\]
+whose first letter $k$ is identified with the last letter of the head. The
+\emph{short tails} $(k,k-1)$ and $(k,k+1)$ arise from them by omitting the last letter.
+The following lemma describes the systems obtained from these parts.
+
+\begin{lemma}[Assembly]\label{A1:assemble}
+Let $\ell\in\{5,6\}$, let $m\ge\ell+5$, and let $D$ be a graph on $\{0,1,\ldots,m\}$ with
+the natural order. Let $\mathcal B$ be an $\ell$-boundary and $\mathcal B'$ a $5$-boundary.
+For every integer $k$ with $\ell\le k\le m-5$ let two starts and a head with centre $k$ at
+each of them be given, so that these $2(m-\ell-4)$ starts and
+\[
+  0^-,1^-,\ldots,(2\ell-1)^-,\qquad m^+,(m-1)^+,\ldots,(m-9)^+
+\]
+are all the starts of $D$, each occurring once. Let $Q$ be a subset of
+$\{\ell,\ldots,m-5\}$. Consider all families that arise by the following independent
+choices.
+\begin{itemize}
+\item A member of $\mathcal B$ provides $L_0,\ldots,L_{2\ell-1}$, and the reflection of a
+member of $\mathcal B'$ provides $R_m,\ldots,R_{m-9}$.
+\item For every $k$ the two heads with centre $k$ are completed by the two different
+tails, or by the two different short tails if $k\in Q$, in one of the two possible
+assignments.
+\end{itemize}
+All these families have the same inventory. If this inventory is $2\sum_{e\in E(D)}e$,
+then they form a flexible set of systems on $D$.
+\end{lemma}
+
+\begin{proof}
+The number of starts is correct, since $2\ell+10+2(m-\ell-4)=2(m+1)$. The inventories of
+the members of a boundary agree. The two tails with centre $k$ contribute together
+$\langle k-1,k\rangle+\langle k,k+1\rangle+2\langle k-1,k+1\rangle$, and the two short
+tails contribute $\langle k-1,k\rangle+\langle k,k+1\rangle$, in either assignment.
+Hence all the families have the same inventory. Assume that it is
+$2\sum_{e\in E(D)}e$.
+
+Every pair of consecutive letters of a word then is an edge of $D$, because all
+coefficients of the inventory are non-negative and those of the pairs outside $E(D)$
+vanish. The letters of every word are distinct: this is part of the definition of a
+word for the boundaries, and a head contains neither $k-1$ nor $k+1$. The sign
+condition holds for the boundaries by \cref{A1:boundary}(i) and reflection, and for the
+other words by the definition of a head. So all words are arms at their starts, and
+every edge lies on exactly two of them.
+
+We count the arms that end at a vertex $v$. By \cref{A1:boundary}(iii) and reflection,
+the boundary $\mathcal B$ contributes two arms for $v\le\ell-2$ and one arm for
+$v\in\{\ell-1,\ell\}$, and $\mathcal B'$ contributes two arms for $v\ge m-3$ and one arm
+for $v\in\{m-5,m-4\}$. For $\ell\le k\le m-5$ one of the arms with centre $k$ ends at
+$k-1$ and the other one at $k+1$, also if $k\in Q$. Thus the centres contribute one arm
+for every $v$ with $\ell-1\le v\le m-6$, from the centre $v+1$, and one arm for every $v$
+with $\ell+1\le v\le m-4$, from the centre $v-1$. Since $\ell\le m-5$, the two arms that
+end at $v$ are the following ones.
+\begin{itemize}
+\item If $v\le\ell-2$, both arms belong to $\mathcal B$, and if $v\ge m-3$, both belong to
+$\mathcal B'$.
+\item If $v=\ell-1$, one arm belongs to $\mathcal B$ and one to the centre $\ell$. If
+$v=m-4$, one belongs to $\mathcal B'$ and one to the centre $m-5$.
+\item If $v=\ell<m-5$, one arm belongs to $\mathcal B$ and one to the centre $\ell+1$. If
+$v=m-5>\ell$, one belongs to $\mathcal B'$ and one to the centre $m-6$. If $v=\ell=m-5$,
+one belongs to $\mathcal B$ and one to $\mathcal B'$.
+\item If $\ell<v<m-5$, the arms belong to the centres $v-1$ and $v+1$.
+\end{itemize}
+Hence every family is a system on $D$.
+
+It remains to verify the hypothesis of \cref{cor:exchange}. Fix one of the systems. By
+\cref{A1:boundary}(iv) the exchanges that change only the member of $\mathcal B$ connect
+the vertices $0,\ldots,\ell$ with each other, and those that change only the member of
+$\mathcal B'$ connect $m-5,\ldots,m$. If the assignment of the two tails with centre $k$ is
+changed, the result is an exchange between $k-1$ and $k+1$. For $\ell<v\le m-4$ the centre
+$v-1$ therefore makes $v$ adjacent to $v-2\ge\ell-1$. By induction on $v$ all vertices up
+to $m-4$ are connected with $\{0,\ldots,\ell\}$. Since $m-5$ and $m-4$ are among them, so
+are the vertices $m-5,\ldots,m$. By \cref{cor:exchange} the set of these systems is
+flexible.
+\end{proof}
+
+\subhead{The boundaries}
+We now describe the boundaries that occur in our constructions. In all of them we take
+\begin{equation}\label{A1:common}
+  L_0=0,\qquad (L_1,L_2)=(1,210)\ \text{or}\ (10,21).
+\end{equation}
+The other arms are divided into groups of two or three consecutive starts, and in every
+group one of the listed alternatives is chosen independently of the other groups. The words
+of an alternative are listed in increasing order of their starts. \Cref{lcl:base} gives the
+two basic boundaries $\mathcal B_{10}$ and $\mathcal B_{12}$.
+
+\tabletitle{lcl:base}{The boundaries $\mathcal B_{10}$ and $\mathcal B_{12}$, in addition
+to \eqref{A1:common}.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Boundary & Starts & Alternatives\\
+\midrule
+$\mathcal B_{10}$ & $3,4$ & \txt{3201 40312} or \txt{3102 40321}\\
+ & $5,6$ & \txt{503142 6024153} or \txt{514203 6053142}\\
+ & $7,8,9$ & \txt{71604325 807162543 9081536274}\\
+ &  & \txt{71526043 807162345 9081635274}\\
+ &  & \txt{71523604 807162543 9081627435}\\
+ &  & \txt{71604523 807152634 9081627435}\\
+\midrule
+$\mathcal B_{12}$ & $3,4$ & \txt{31 412} or \txt{312 41}\\
+ & $5,6$ & \txt{5132 61423} or \txt{51423 6132}\\
+ & $7,8$ & \txt{7162543 8153624} or \txt{7152634 8162453}\\
+ & $9,10,11$ & \txt{918273564 A1729345 B1A2583746}\\
+ &  & \txt{918273465 A17293854 B1A253746}\\
+ &  & \txt{917283564 A185293746 B1A27345}\\
+ &  & \txt{918253746 A172938564 B1A27345}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $0\le s\le5$ let $D_s$ be the set of the first $s$ entries of the list $2,3,4,6,8$. For
+the pairs $(s,J)$ in \cref{lcl:ten} we define the boundary $\mathcal B_{10}(s,J)$ by
+\eqref{A1:common} and the alternatives of the corresponding block of the table. It serves
+to delete the edges from $0$ to $D_s$ and the edges in $J$. For the pairs $(Z,J)$ in
+\cref{lcl:twelve}, where a set $Z$ of digits is written as a word, we define the boundary
+$\mathcal B_{12}(Z,J)$ by \eqref{A1:common}, the alternatives of $\mathcal B_{12}$ at the
+starts $3,4$, and the alternatives of the corresponding block. It serves to add the edges
+from $0$ to $Z$ and to delete the edges in $J$. A dash in the column $J$ means
+$J=\varnothing$. In every block an entry is chosen independently in each of the three
+columns of words; there are two entries in the first two columns and four entries in the
+last one. We also put $\mathcal B_{10}(0,\varnothing)=\mathcal B_{10}$ and
+$\mathcal B_{12}(\varnothing,\varnothing)=\mathcal B_{12}$.
+
+\tabletitle{lcl:ten}{The boundaries $\mathcal B_{10}(s,J)$, in addition to
+\eqref{A1:common}.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$s$ & $J$ & $L_3,L_4$ & $L_5,L_6$ & $L_7,L_8,L_9$\\
+\midrule
+0 & $13$ & \txt{3021 402}
+  & \txt{530142 6051423}
+  & \txt{71604523 807152634 9081627435}\\
+ &  & \txt{302 4021}
+  & \txt{501423 6035142}
+  & \txt{71523604 807162543 9081627435}\\
+ & &
+  &
+  & \txt{71526043 807162345 9081635274}\\
+ & &
+  &
+  & \txt{71604325 807162543 9081536274}\\
+\addlinespace
+0 & $24$ & \txt{3201 40312}
+  & \txt{531402 61503}
+  & \txt{70625143 806172354 9081743625}\\
+ &  & \txt{3012 40231}
+  & \txt{50413 615302}
+  & \txt{70623514 806172543 9081743625}\\
+ & &
+  &
+  & \txt{70625143 806174325 9081726354}\\
+ & &
+  &
+  & \txt{70614325 806251743 9081726354}\\
+\addlinespace
+0 & $35$ & \txt{3201 40312}
+  & \txt{514302 6052413}
+  & \txt{7160423 807152634 908162745}\\
+ &  & \txt{3012 40231}
+  & \txt{502413 6034152}
+  & \txt{71523604 80716243 908162745}\\
+ & &
+  &
+  & \txt{71524063 807162345 90816274}\\
+ & &
+  &
+  & \txt{71604325 807154263 90816274}\\
+\addlinespace
+0 & $13,24$ & \txt{301 402}
+  & \txt{514032 6052143}
+  & \txt{7152063 807162354 9081627435}\\
+ &  & \txt{302 401}
+  & \txt{504123 6034152}
+  & \txt{71602354 80715263 9081627435}\\
+ & &
+  &
+  & \txt{7160253 807162345 9081536274}\\
+ & &
+  &
+  & \txt{71602345 80716253 9081536274}\\
+\addlinespace
+0 & $13,25$ & \txt{301 402}
+  & \txt{503412 6024153}
+  & \txt{71540623 80716324 9081627435}\\
+ &  & \txt{302 401}
+  & \txt{502143 6035142}
+  & \txt{71532604 80716243 9081632745}\\
+ & &
+  &
+  & \txt{7160423 807162345 9081536274}\\
+ & &
+  &
+  & \txt{71604235 807451623 908172634}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$s$ & $J$ & $L_3,L_4$ & $L_5,L_6$ & $L_7,L_8,L_9$\\
+\midrule
+1 & --- & \txt{301 40312}
+  & \txt{51432 6042513}
+  & \txt{71605243 807162354 9081472635}\\
+ &  & \txt{3012 4031}
+  & \txt{51423 6043152}
+  & \txt{71605234 807162453 9081472635}\\
+ & &
+  &
+  & \txt{71426053 807162345 9081635274}\\
+ & &
+  &
+  & \txt{71432605 807162453 9081635274}\\
+\addlinespace
+1 & $13$ & \txt{301 412}
+  & \txt{514032 605243}
+  & \txt{71604523 807153624 9081627435}\\
+ &  & \txt{3012 41}
+  & \txt{50423 6034152}
+  & \txt{71523604 807162453 9081627435}\\
+ & &
+  &
+  & \txt{71604253 807162345 9081536274}\\
+ & &
+  &
+  & \txt{71604325 807162453 9081536274}\\
+\addlinespace
+2 & --- & \txt{31 4012}
+  & \txt{51432 6042513}
+  & \txt{71605243 807162354 9081472635}\\
+ &  & \txt{312 401}
+  & \txt{51423 6043152}
+  & \txt{71605234 807162453 9081472635}\\
+ & &
+  &
+  & \txt{71426053 807162345 9081635274}\\
+ & &
+  &
+  & \txt{71432605 807162453 9081635274}\\
+\addlinespace
+2 & $15$ & \txt{31 4012}
+  & \txt{5342 6140523}
+  & \txt{70614253 80623174 9081726345}\\
+ &  & \txt{312 401}
+  & \txt{50423 614352}
+  & \txt{70625314 80617423 9081726345}\\
+ & &
+  &
+  & \txt{70625413 806174235 908172634}\\
+ & &
+  &
+  & \txt{70623145 806174253 908172634}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$s$ & $J$ & $L_3,L_4$ & $L_5,L_6$ & $L_7,L_8,L_9$\\
+\midrule
+3 & --- & \txt{31 412}
+  & \txt{5132 6051423}
+  & \txt{71062543 807163524 9081627435}\\
+ &  & \txt{312 41}
+  & \txt{51423 605132}
+  & \txt{71063524 807162543 9081627435}\\
+ & &
+  &
+  & \txt{71062543 807162435 9081635274}\\
+ & &
+  &
+  & \txt{71062435 807162543 9081635274}\\
+\addlinespace
+3 & $15$ & \txt{31 412}
+  & \txt{54132 6105243}
+  & \txt{706253 80617234 9081742635}\\
+ &  & \txt{312 41}
+  & \txt{501423 613452}
+  & \txt{7062534 80617423 908172635}\\
+ & &
+  &
+  & \txt{706253 806174235 908172634}\\
+ & &
+  &
+  & \txt{706235 806174253 908172634}\\
+\addlinespace
+4 & --- & \txt{31 412}
+  & \txt{54132 6105243}
+  & \txt{715263 80715324 9081627435}\\
+ &  & \txt{312 41}
+  & \txt{501423 613452}
+  & \txt{7153624 8071523 9081627435}\\
+ & &
+  &
+  & \txt{715263 807162435 908153274}\\
+ & &
+  &
+  & \txt{7162435 80715263 908153274}\\
+\addlinespace
+4 & $15$ & \txt{31 412}
+  & \txt{50132 61423}
+  & \txt{745263 807162534 908172435}\\
+ &  & \txt{312 41}
+  & \txt{501423 6132}
+  & \txt{7162534 80745263 908172435}\\
+ & &
+  &
+  & \txt{745263 807162435 908172534}\\
+ & &
+  &
+  & \txt{743625 807162453 908172534}\\
+\addlinespace
+5 & --- & \txt{31 412}
+  & \txt{54132 6105243}
+  & \txt{715243 81536274 90716235}\\
+ &  & \txt{312 41}
+  & \txt{501423 613452}
+  & \txt{7153624 8152743 90716235}\\
+ & &
+  &
+  & \txt{7426153 8172635 90715234}\\
+ & &
+  &
+  & \txt{716235 8152743 907153624}\\
+\addlinespace
+5 & $15$ & \txt{31 412}
+  & \txt{50132 61423}
+  & \txt{745263 8172534 907162435}\\
+ &  & \txt{312 41}
+  & \txt{501423 6132}
+  & \txt{72534 81745263 907162435}\\
+ & &
+  &
+  & \txt{745263 8172435 907162534}\\
+ & &
+  &
+  & \txt{743625 8172453 907162534}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tabletitle{lcl:twelve}{The boundaries $\mathcal B_{12}(Z,J)$, in addition to
+\eqref{A1:common} and the alternatives \txt{31 412} and \txt{312 41} at the starts $3,4$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$Z$ & $J$ & $L_5,L_6$ & $L_7,L_8$ & $L_9,L_{10},L_{11}$\\
+\midrule
+67 & --- & \txt{5132 61423}
+  & \txt{7261543 817063524}
+  & \txt{918372654 A1706439285 B1A253746}\\
+ &  & \txt{51423 6132}
+  & \txt{7152634 816072453}
+  & \txt{918372645 A173928564 B1A2534706}\\
+ & &
+  &
+  & \txt{917283564 A185293746 B1A2607345}\\
+ & &
+  &
+  & \txt{918253746 A172938564 B1A2607345}\\
+\addlinespace
+678 & --- & \txt{5132 61423}
+  & \txt{7162543 806351724}
+  & \txt{918562734 A1829370645 B1A25380746}\\
+ &  & \txt{51423 6132}
+  & \txt{7152634 806172453}
+  & \txt{918372645 A1829356074 B1A25807346}\\
+ & &
+  &
+  & \txt{918273564 A1807392546 B1A26074385}\\
+ & &
+  &
+  & \txt{918273546 A1807392564 B1A26074385}\\
+\addlinespace
+678 & $17$ & \txt{5132 61423}
+  & \txt{70615243 8062534}
+  & \txt{918265374 A1807293645 B1A2738546}\\
+ &  & \txt{51423 6132}
+  & \txt{7062534 80615243}
+  & \txt{918273645 A185629374 B1A27083546}\\
+ & &
+  &
+  & \txt{918273654 A1807293546 B1A2647385}\\
+ & &
+  &
+  & \txt{918273546 A1807293654 B1A2647385}\\
+\addlinespace
+6789 & --- & \txt{5132 61423}
+  & \txt{7162543 806351724}
+  & \txt{9182706534 A1837092645 B1A258093746}\\
+ &  & \txt{51423 6132}
+  & \txt{7152634 806172453}
+  & \txt{9182706435 A1837092654 B1A258093746}\\
+ & &
+  &
+  & \txt{9182537064 A1809273456 B1A264709385}\\
+ & &
+  &
+  & \txt{9182543706 A1809273564 B1A264709385}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$Z$ & $J$ & $L_5,L_6$ & $L_7,L_8$ & $L_9,L_{10},L_{11}$\\
+\midrule
+56789 & --- & \txt{5132 6051423}
+  & \txt{7162543 805371624}
+  & \txt{9182706354 A1809273465 B1A258390746}\\
+ &  & \txt{51423 605132}
+  & \txt{7162534 805426173}
+  & \txt{9182706345 A1809273564 B1A258390746}\\
+ & &
+  &
+  & \txt{9180725364 A1829073456 B1A274609385}\\
+ & &
+  &
+  & \txt{9180725436 A1829073564 B1A274609385}\\
+\addlinespace
+56789 & $15$ & \txt{532 6052413}
+  & \txt{71605243 80716234}
+  & \txt{918273564 A1809263745 B1A270938546}\\
+ &  & \txt{523 6053142}
+  & \txt{71605234 80716243}
+  & \txt{918273645 A1809265374 B1A270938546}\\
+ & &
+  &
+  & \txt{918273654 A1809273546 B1A264709385}\\
+ & &
+  &
+  & \txt{918273546 A1809273654 B1A264709385}\\
+\addlinespace
+456789 & --- & \txt{51432 6042513}
+  & \txt{71605423 805261734}
+  & \txt{9182653704 A1809274635 B1A270938546}\\
+ &  & \txt{51423 6043152}
+  & \txt{71605234 805426173}
+  & \txt{9182704635 A1809265374 B1A270938546}\\
+ & &
+  &
+  & \txt{9183562704 A1829073546 B1A274639085}\\
+ & &
+  &
+  & \txt{9182704536 A1809273564 B1A264709385}\\
+\addlinespace
+456789 & $15$ & \txt{504132 60423}
+  & \txt{7162543 805371624}
+  & \txt{9182706354 A1809273465 B1A258390746}\\
+ &  & \txt{50423 604132}
+  & \txt{7162534 805426173}
+  & \txt{9182706345 A1809273564 B1A258390746}\\
+ & &
+  &
+  & \txt{9180725364 A1829073456 B1A274609385}\\
+ & &
+  &
+  & \txt{9180725436 A1829073564 B1A274609385}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The next lemma states that these sets are boundaries and compares their inventories.
+
+\begin{lemma}\label{A1:bound}
+\begin{enumerate}
+\item The set $\mathcal B_{10}$ and the sets $\mathcal B_{10}(s,J)$ of \cref{lcl:ten} are
+$5$-boundaries, and
+\[
+  [\mathcal B_{10}(s,J)]=[\mathcal B_{10}]-2\sum_{x\in D_s}\langle0,x\rangle
+    -2\sum_{e\in J}e .
+\]
+\item The set $\mathcal B_{12}$ and the sets $\mathcal B_{12}(Z,J)$ of \cref{lcl:twelve}
+are $6$-boundaries, and
+\[
+  [\mathcal B_{12}(Z,J)]=[\mathcal B_{12}]+2\sum_{z\in Z}\langle0,z\rangle
+    -2\sum_{e\in J}e .
+\]
+\item The inventories of $\mathcal B_{10}$ and $\mathcal B_{12}$ are those of
+\cref{A1:inventories}, in which the row $i$ lists the greater letters $j$ of the pairs
+$ij$ with $i<j$, each as often as the pair occurs.
+\end{enumerate}
+\end{lemma}
+
+\tabletitle{A1:inventories}{The inventories of $\mathcal B_{10}$ and $\mathcal B_{12}$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+$i$ & $[\mathcal B_{10}]$ & $[\mathcal B_{12}]$\\
+\midrule
+0 & \txt{112233445667889} & \txt{1}\\
+1 & \txt{2233445566778} & \txt{223344556677889AAB}\\
+2 & \txt{334455667} & \txt{334455667789A}\\
+3 & \txt{44556} & \txt{445567789}\\
+4 & \txt{57} & \txt{55667}\\
+5 &  & \txt{68}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+In every word of the three tables the first letter is the greatest one and no letter
+occurs twice, which is property (i) of \cref{A1:boundary}. For property (iii), the words
+of \eqref{A1:common} end at $0,1,0$ or at $0,0,1$. In every group of two starts
+$2j+1,2j+2$ the words of the two alternatives end at $j,j+1$ and at $j+1,j$. In the last
+group, with the starts $2j+1,2j+2,2j+3$, the last letters of the four alternatives are
+\begin{equation}\label{A1:lastgroup}
+  (j,j+1,j+2),\qquad(j+1,j,j+2),\qquad(j,j+2,j+1),\qquad(j+2,j,j+1),
+\end{equation}
+in some order. Here $j=3$ for the boundaries with ten words and $j=4$ for those with
+twelve words. Thus each of $0,\ldots,j$ is the last letter of two words, and each of
+$j+1$ and $j+2$ is the last letter of one word. With $\ell=j+2$ this is property (iii).
+
+For property (iv), the two choices in \eqref{A1:common} differ by an exchange between
+$0$ and $1$, and the two alternatives of a group of two starts differ by an exchange
+between $j$ and $j+1$. These exchanges connect $0,1,2,3$ for $\ell=5$ and $0,1,2,3,4$ for
+$\ell=6$. In \eqref{A1:lastgroup} the first and the third triple differ by an exchange
+between $j+1$ and $j+2$, and so do the second and the fourth triple. The first and the
+second triple differ by an exchange between $j$ and $j+1$, and the third and the fourth
+one by an exchange between $j$ and $j+2$. So the exchanges at every choice connect
+$j,j+1,j+2$ with each other, and $j=\ell-2$ is one of the vertices connected before.
+
+For property (ii) and the assertions about the inventories, we count the pairs of
+consecutive letters in every group. The two choices in \eqref{A1:common} have the
+inventory $01+12$. All alternatives of a group have the same inventory, which is given in
+\cref{A1:inv-ten,A1:inv-twelve}. In these tables the entry
+$\mathsf w_0/\mathsf w_1/\mathsf w_2/\cdots$ means that $\mathsf w_i$ lists the greater
+letters of the pairs with smaller letter $i$, with their multiplicities, and a dash stands
+for the empty list. The first row of each table belongs to $\mathcal B_{10}$ and
+$\mathcal B_{12}$. The two alternatives of $\mathcal B_{12}$ at the starts $3,4$ have the
+inventory $13+12+14$. Adding $01+12$ to the first row of \cref{A1:inv-ten}, and
+$01+2(12)+13+14$ to the first row of \cref{A1:inv-twelve}, gives
+\cref{A1:inventories}. The sum of every other row differs from the sum of the first row
+by exactly the multiples of pairs stated in (i) and (ii).
+\end{proof}
+
+\tabletitle{A1:inv-ten}{Inventories of the groups of $\mathcal B_{10}(s,J)$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$s$ & $J$ & $L_3,L_4$ & $L_5,L_6$ & $L_7,L_8,L_9$\\
+\midrule
+0 & --- & \txt{1234/23/3}
+  & \txt{2356/3445/44/5}
+  & \txt{467889/566778/355667/4456/57}\\
+0 & $13$ & \txt{2234/2}
+  & \txt{1356/445/344/5}
+  & \txt{467889/566778/355667/4456/57}\\
+0 & $24$ & \txt{1234/23/3}
+  & \txt{2345/3456/-/5}
+  & \txt{667889/456778/355667/4456/57}\\
+0 & $35$ & \txt{1234/23/3}
+  & \txt{2356/3445/45/4}
+  & \txt{467889/566778/345667/46/57}\\
+0 & $13,24$ & \txt{1234}
+  & \txt{3456/2445/35/4}
+  & \txt{267889/566778/35667/4556/57}\\
+0 & $13,25$ & \txt{1234}
+  & \txt{2356/2445/4/45}
+  & \txt{467889/566778/334667/456/57}\\
+1 & --- & \txt{1334/23}
+  & \txt{46/3455/345/4}
+  & \txt{567889/466778/345667/4556/57}\\
+1 & $13$ & \txt{13/24}
+  & \txt{3456/45/345/4}
+  & \txt{467889/566778/345667/4556/57}\\
+2 & --- & \txt{14/23}
+  & \txt{46/3455/345/4}
+  & \txt{567889/466778/345667/4556/57}\\
+2 & $15$ & \txt{14/23}
+  & \txt{45/46/345/45}
+  & \txt{667889/346778/345667/456/57}\\
+3 & --- & \txt{-/234}
+  & \txt{56/3455/334}
+  & \txt{167889/66778/455667/44556/57}\\
+3 & $15$ & \txt{-/234}
+  & \txt{15/346/345/4/5}
+  & \txt{667889/6778/345667/4556/7}\\
+4 & --- & \txt{-/234}
+  & \txt{15/346/345/4/5}
+  & \txt{7889/556778/345667/4556/7}\\
+4 & $15$ & \txt{-/234}
+  & \txt{15/346/334}
+  & \txt{7889/6778/455667/44556/57}\\
+5 & --- & \txt{-/234}
+  & \txt{15/346/345/4/5}
+  & \txt{79/556778/345667/4556/7}\\
+5 & $15$ & \txt{-/234}
+  & \txt{15/346/334}
+  & \txt{79/6778/455667/44556/57}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tabletitle{A1:inv-twelve}{Inventories of the groups of $\mathcal B_{12}(Z,J)$ after the
+starts $3,4$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$Z$ & $J$ & $L_5,L_6$ & $L_7,L_8$ & $L_9,L_{10},L_{11}$\\
+\midrule
+--- & --- & \txt{-/3456/334}
+  & \txt{-/5678/4566/456/5}
+  & \txt{-/789AAB/57789A/457789/5667/68}\\
+67 & --- & \txt{-/3456/334}
+  & \txt{67/5678/4567/456/5}
+  & \txt{67/789AAB/56789A/457789/5667/68}\\
+678 & --- & \txt{-/3456/334}
+  & \txt{68/5677/4567/456/5}
+  & \txt{6778/889AAB/56789A/457789/5667/68}\\
+678 & $17$ & \txt{-/3456/334}
+  & \txt{6678/56/4556/445}
+  & \txt{78/889AAB/67789A/567789/55667/68}\\
+6789 & --- & \txt{-/3456/334}
+  & \txt{68/5677/4567/456/5}
+  & \txt{677899/889AAB/56789A/457789/5667/68}\\
+56789 & --- & \txt{56/3455/334}
+  & \txt{58/6677/4566/457/5}
+  & \txt{677899/889AAB/57789A/456789/5667/68}\\
+56789 & $15$ & \txt{56/34/345/5}
+  & \txt{5678/6677/3456/44}
+  & \txt{7899/889AAB/67789A/567789/55667/68}\\
+456789 & --- & \txt{46/3455/345/4}
+  & \txt{5568/6677/3456/47/5}
+  & \txt{477899/889AAB/67789A/556789/5667/68}\\
+456789 & $15$ & \txt{4456/34/334}
+  & \txt{58/6677/4566/457/5}
+  & \txt{677899/889AAB/57789A/456789/5667/68}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the row $s=2$, $J=\{15\}$ of \cref{A1:inv-ten} and the pairs $01+12$ have the
+sum
+\[
+  \txt{11445667889/22334466778/334455667/44556/57},
+\]
+which is $[\mathcal B_{10}]-2(02)-2(03)-2(15)$.
+
+\subhead{Rays on the integers}
+We next construct the heads. They are obtained from a family of infinite words on the set
+of all integers. For $k\in\mathbb Z$ and $h\ge1$ let $\mathsf a_k^h$ be the finite word
+whose letters are $k$ increased by the successive entries of
+\begin{equation}\label{A1:ray}
+  0,-3,2,-2,\ \ldots,\ 2j,-2j-1,2j-1,-2j,\ \ldots,\ 2h,-2h-1,2h-1,-2h,
+\end{equation}
+where a block of four entries occurs for every $j$ with $2\le j\le h$; for $h=1$ the list
+is $0,-3,2,-2$. Let $\mathsf a_k$ be the infinite word that begins with $\mathsf a_k^h$ for
+every $h$. Let $\mathsf b_k^h$ and $\mathsf b_k$ be defined in the same way with all entries
+of \eqref{A1:ray} multiplied by $-1$. We call $\mathsf a_k$ and $\mathsf b_k$ the
+\emph{rays} with centre $k$, and we call the entries of the list the \emph{displacements}
+of the letters. The displacements in $\mathsf a_k^h$ are distinct and form the set
+\begin{equation}\label{A1:rayset}
+  \{0\}\cup\{2,3,\ldots,2h\}\cup\{-2,-3,\ldots,-2h-1\}.
+\end{equation}
+Consecutive displacements never have the same sign.
+
+The next lemma shows that the rays and the tails together contain every pair of integers
+exactly twice. For a formal sum $F$ of pairs of integers, in which every pair has a finite
+coefficient, let $F|_m$ be the sum of its terms $\langle i,j\rangle$ with
+$0\le i,j\le m$. Let $\mathsf t_k=\langle k-1,k\rangle+\langle k,k+1\rangle
++2\langle k-1,k+1\rangle$ be the inventory of the two tails with centre $k$.
+
+\begin{lemma}\label{A1:reference}
+For every $m\ge1$,
+\[
+  \sum_{k=0}^m\bigl([\mathsf a_k]+[\mathsf b_k]+\mathsf t_k\bigr)\big|_m
+  =2\sum_{0\le i<j\le m}\langle i,j\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+We call $|i-j|$ the length of a pair $\langle i,j\rangle$. By \eqref{A1:ray} the first
+three pairs of a ray have the lengths $3,5,4$. For $j\ge2$ the pair that enters the
+$j$th block has the length $2j+(2j-2)=4j-2$, and the pairs inside the block have the
+lengths $4j+1,4j,4j-1$. So every length $\lambda\ge3$ occurs on every ray exactly once, and
+no smaller length occurs. The pair of length $\lambda$ on $\mathsf a_k$ is
+$\langle k+c,k+c+\lambda\rangle$ with a number $c$ that depends only on $\lambda$. If $k$
+runs through $\mathbb Z$, every pair of length $\lambda$ is obtained exactly once. The
+same holds for the rays $\mathsf b_k$. The pairs of length one and two occur exactly twice
+in the sums $\mathsf t_k$: the pair $\langle i,i+1\rangle$ occurs once in $\mathsf t_i$ and
+once in $\mathsf t_{i+1}$, and $\langle i,i+2\rangle$ occurs twice in $\mathsf t_{i+1}$.
+Hence every pair of integers occurs exactly twice in the sum over all $k\in\mathbb Z$.
+
+In every pair on a ray with centre $k$ the displacements of the two letters do not have the
+same sign, and one of them may be $0$, so $k$ lies in the closed interval between the two
+letters. This is also true for the pairs in $\mathsf t_k$. A pair with both letters in
+$\{0,\ldots,m\}$ therefore occurs only for centres $k$ in $\{0,\ldots,m\}$.
+\end{proof}
+
+\subhead{The heads}
+For $i\ge10$ we define a word $\lambda_i$ that will be used as a head at $i^-$ with the
+centre $k=\lfloor i/2\rfloor$. It is the reverse of a finite part of a ray, extended by a
+few letters. We put
+\begin{equation}\label{A1:tenlast}
+  \lambda_{10}=(10,1,8,2,9,3,7,0,5),\qquad
+  \lambda_{11}=(11,1,9,0,10,2,7,3,8,5).
+\end{equation}
+For $i\ge12$ let $H$ be the greatest multiple of $4$ that is at most $i$. We use the
+letters
+\begin{equation}\label{A1:letters}
+  X=H-5,\qquad (P,Q,R,S,T,U,V,W)=(H-4,H-3,\ldots,H+3)
+\end{equation}
+as names of vertices, so that $i$ is one of $T,U,V,W$, and we put
+\begin{equation}\label{A1:heads}
+\begin{aligned}
+  \lambda_T&=T,0,S,1,Q,2,R,(\mathsf a_k^{h})^{-1}
+    &&\text{with }k=\tfrac H2,\ h=\tfrac{k-4}2,\\
+  \lambda_U&=U,0,T,1,R,3,S,2,(\mathsf b_k^{h})^{-1}
+    &&\text{with }k=\tfrac H2,\ h=\tfrac{k-4}2,\\
+  \lambda_V&=V,1,T,2,U,3,R,0,S,(\mathsf a_k^{h})^{-1}
+    &&\text{with }k=\tfrac H2+1,\ h=\tfrac{k-5}2,\\
+  \lambda_W&=W,1,U,0,V,2,(\mathsf b_k^{h})^{-1}
+    &&\text{with }k=\tfrac H2+1,\ h=\tfrac{k-3}2.
+\end{aligned}
+\end{equation}
+Since $H/2$ is even and at least $6$, the numbers $h$ are integers and at least $1$. The
+letters $X,P,\ldots,W$ depend on $H$; the group of four starts $T^-,U^-,V^-,W^-$ is called
+the \emph{group} of $H$. The following lemma shows that these words are heads.
+
+\begin{lemma}\label{A1:headlemma}
+Let $i\ge10$ and $k=\lfloor i/2\rfloor$. The word $\lambda_i$ begins with $i$, ends with
+$k$, and its letters are the elements of $\{0,1,\ldots,i\}\setminus\{k-1,k+1\}$, each
+once. For $i\ge12$ it begins with the word of \cref{lcl:prefixes}.
+\end{lemma}
+
+\tabletitle{lcl:prefixes}{Initial segments of the heads $\lambda_i$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+$i$ & $H=12$ & $H\ge16$\\
+\midrule
+$T$ & \txt{T0S1Q2R4P} & \txt{T0S1Q2R4X3P}\\
+$U$ & \txt{U0T1R3S2P4Q} & \txt{U0T1R3S2P5Q4}\\
+$V$ & \txt{V1T2U3R0S5Q4} & \txt{V1T2U3R0S5P4Q}\\
+$W$ & \txt{W1U0V2S4T3Q} & \txt{W1U0V2S4T3Q}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For $i\in\{10,11\}$ the assertion is read off from \eqref{A1:tenlast}, with $k=5$. Let
+$i\ge12$. By \eqref{A1:rayset} the letters of the ray part in \eqref{A1:heads} are $k$ and
+the elements of the following two intervals.
+\begin{center}\smalltable
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$i$ & $k$ & $2h$ & Below $k$ & Above $k$ & Remaining letters\\
+\midrule
+$T$ & $H/2$ & $k-4$ & $[3,k-2]$ & $[k+2,2k-4]$ & $0,1,2,2k-3,\ldots,2k$\\
+$U$ & $H/2$ & $k-4$ & $[4,k-2]$ & $[k+2,2k-3]$ & $0,1,2,3,2k-2,\ldots,2k+1$\\
+$V$ & $H/2+1$ & $k-5$ & $[4,k-2]$ & $[k+2,2k-5]$ & $0,1,2,3,2k-4,\ldots,2k$\\
+$W$ & $H/2+1$ & $k-3$ & $[3,k-2]$ & $[k+2,2k-2]$ & $0,1,2,2k-1,2k,2k+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first two rows $H=2k$, so that $Q,R,S,T,U$ are the numbers $2k-3,\ldots,2k+1$. In the
+last two rows $H=2k-2$, so that $R,S,T,U,V,W$ are the numbers $2k-4,\ldots,2k+1$. Hence the
+last column consists of exactly the letters that precede the ray part in \eqref{A1:heads},
+each of which occurs once there. Together with $k$ and the two intervals these are all
+elements of $\{0,\ldots,i\}$ except $k-1$ and $k+1$. The word ends with $k$, the first
+letter of the ray.
+
+The initial segments follow from \eqref{A1:ray}. For $h\ge2$ the word
+$(\mathsf a_k^h)^{-1}$ begins with the letters of displacement $-2h,2h-1,-2h-1,2h$, and
+$(\mathsf b_k^h)^{-1}$ begins with those of displacement $2h,-2h+1,2h+1,-2h,2h-2$. For
+$h=1$ the words are $k-2,k+2,k-3,k$ and $k+2,k-2,k+3,k$. The values of $k$ and $h$ in
+\eqref{A1:heads} give the table; $h=1$ occurs exactly for $H=12$ and $i\in\{T,U,V\}$.
+\end{proof}
+
+We now compare the inventory of $\lambda_i$ with the ray from which it is taken. Let
+$\mathsf r_i=\mathsf a_k$ if $i$ is even and $\mathsf r_i=\mathsf b_k$ if $i$ is odd, where
+$k=\lfloor i/2\rfloor$. For a formal sum $F$ as above, let $F|_\infty$ be the sum of its
+terms whose two letters are non-negative. The difference
+\[
+  \Delta_i=[\lambda_i]-[\mathsf r_i]|_\infty
+\]
+is given by the next lemma.
+
+\begin{lemma}\label{A1:delta}
+For $H\ge12$ and the letters \eqref{A1:letters} the differences are
+\begin{align*}
+  \Delta_T&=0T+1S+2R-1R-2T-0V,\\
+  \Delta_U&=0T+1R-0R-1U,\\
+  \Delta_V&=1V+2T+2U+0R+0S-2S-2R-0U-0T-1W,\\
+  \Delta_W&=1W+1U+0U+0V+2S-1S-1V-2U-0W-\langle0,H+4\rangle,
+\end{align*}
+and their sum is
+\begin{equation}\label{A1:telescope}
+  \Delta_T+\Delta_U+\Delta_V+\Delta_W
+  =\langle0,H-1\rangle+\langle0,H\rangle-\langle0,H+3\rangle-\langle0,H+4\rangle .
+\end{equation}
+Moreover, with
+\begin{equation}\label{A1:smalldelta}
+  \delta=05+07+19+28+\langle0,10\rangle-08-17-25 ,
+\end{equation}
+we have
+\begin{equation}\label{A1:deltaten}
+\begin{aligned}
+  \Delta_{10}&=\delta+\langle1,10\rangle+17+29-09-19-27-\langle0,10\rangle
+    -\langle1,11\rangle,\\
+  \Delta_{10}+\Delta_{11}&=\delta-\langle0,11\rangle-\langle0,12\rangle .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $i\ge12$. The ray part of $\lambda_i$ is the reverse of an initial
+segment of $\mathsf r_i$, and reversal preserves its inventory. We list the pairs
+with non-negative letters in the rest of $\mathsf r_i$, including the pair that
+leaves this segment. By \eqref{A1:ray}, in the forward direction of the ray the
+segment ends at the letter in the second column of the following table and the
+ray continues with the letters in the third column.
+\begin{center}\smalltable
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$i$ & Last & Next letters & Next displacements\\
+\midrule
+$T$ & $4$ & $R,1,Q,2,T,-1,S,0,V,-3$
+  & $k-2,1-k,k-3,2-k,k,-k-1,k-1,-k,k+2,-k-3$\\
+$U$ & $P$ & $2,S,3,R,0,U,1,T,-2$
+  & $2-k,k-1,3-k,k-2,-k,k+1,1-k,k,-k-2$\\
+$V$ & $5$ & $S,2,R,3,U,0,T,1,W,-2$
+  & $k-3,2-k,k-4,3-k,k-1,-k,k-2,1-k,k+1,-k-2$\\
+$W$ & $S$ & $1,V,2,U,-1,H+4,0,W,-3$
+  & $1-k,k,2-k,k-1,-k-1,k+2,-k,k+1,-k-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+After the last letter in the third column every pair of $\mathsf r_i$ contains a negative
+letter: every pair contains a letter of negative displacement, and every negative
+displacement after this point is smaller than $-k$. Hence $\Delta_i$ is the
+difference of the two sums in the next table, where the first one consists of the pairs of
+$\lambda_i$ before its ray part, including the pair that enters this part.
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+$i$ & Pairs of $\lambda_i$ & Pairs of $\mathsf r_i$\\
+\midrule
+$T$ & $0T+0S+1S+1Q+2Q+2R+4R$ & $4R+1R+1Q+2Q+2T+0S+0V$\\
+$U$ & $0U+0T+1T+1R+3R+3S+2S+2P$ & $2P+2S+3S+3R+0R+0U+1U+1T$\\
+$V$ & $1V+1T+2T+2U+3U+3R+0R+0S+5S$ & $5S+2S+2R+3R+3U+0U+0T+1T+1W$\\
+$W$ & $1W+1U+0U+0V+2V+2S$ & $1S+1V+2V+2U+\langle0,H+4\rangle+0W$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This gives the four formulas. In their sum all pairs that contain $1$ or $2$ cancel, and of
+the pairs that contain $0$ there remain $0S+0T-0W-\langle0,H+4\rangle$, which is
+\eqref{A1:telescope}.
+
+For $i=10,11$ the rays with centre $5$ begin with
+\[
+  \mathsf a_5=5,2,7,3,9,0,8,1,11,-2,\ldots,\qquad
+  \mathsf b_5=5,8,3,7,1,10,2,9,-1,12,0,11,-3,\ldots,
+\]
+and all later pairs contain a negative letter for the same reason. With \eqref{A1:tenlast}
+this gives
+\begin{align*}
+  \Delta_{10}&=\bigl(\langle1,10\rangle+18+28+29+39+37+07+05\bigr)\\
+  &\quad-\bigl(25+27+37+39+09+08+18+\langle1,11\rangle\bigr),\\
+  \Delta_{11}&=\bigl(\langle1,11\rangle+19+09+\langle0,10\rangle+\langle2,10\rangle
+    +27+37+38+58\bigr)\\
+  &\quad-\bigl(58+38+37+17+\langle1,10\rangle+\langle2,10\rangle+29
+    +\langle0,12\rangle+\langle0,11\rangle\bigr),
+\end{align*}
+and \eqref{A1:deltaten} follows.
+\end{proof}
+
+The heads replace the rays whose centres are at least $5$. The rays with the centres
+$0,\ldots,4$ are replaced by the boundary $\mathcal B_{10}$, whose inventory is compared
+with them in the next lemma.
+
+\begin{lemma}\label{A1:lowcentres}
+We have
+\[
+  [\mathcal B_{10}]=\sum_{k=0}^4\bigl([\mathsf a_k]+[\mathsf b_k]+\mathsf t_k\bigr)
+    \big|_\infty-\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+The following table lists all pairs with non-negative letters on the rays with centre
+$k\le4$. After these pairs, every further pair of the ray contains a letter whose
+displacement is smaller than $-k$.
+\begin{center}\smalltable
+\begin{tabular}{@{}cll@{}}
+\toprule
+$k$ & Pairs of $\mathsf a_k$ & Pairs of $\mathsf b_k$\\
+\midrule
+0 & --- & $03$\\
+1 & --- & $14$\\
+2 & $04,06$ & $25,05,04$\\
+3 & $03,05,15,17$ & $36,16,15,08,07$\\
+4 & $14,16,26,28,07,\langle0,10\rangle$ & $47,27,26,06,09,19,18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sum of the inventories $\mathsf t_k$ for $0\le k\le4$ contains the pairs
+$01,12,23,34,02,13,24,35$ twice each, the pair $45$ once, and otherwise only pairs with a
+negative letter. In the notation of \cref{A1:inv-ten} the sum of all these pairs is
+\[
+  \txt{1122334455667789A/2233445566789/334456678/44556/57}.
+\]
+Subtracting $\delta$ removes $05,07,19,28,\langle0,10\rangle$ and
+adds $08,17,25$, which gives the first column of \cref{A1:inventories}.
+\end{proof}
+
+\subhead{The complete graph without one edge}
+Let $m\ge10$. For $10\le i\le m$ we use $\lambda_i$ as a head at $i^-$, and its reflection
+as a head at $\bar i^+$. By \cref{A1:headlemma} the former has the centre
+$\lfloor i/2\rfloor$ and the latter has the centre $m-\lfloor i/2\rfloor$. Every integer $k$
+with $5\le k\le m-5$ is the centre of exactly two of these heads:
+\begin{equation}\label{A1:centres}
+\begin{array}{ll}
+  \lambda_{2k}\text{ and }\lambda_{2k+1}\text{ at }(2k)^-,(2k+1)^-&\text{if }2k<m,\\
+  \text{the reflections of }\lambda_{2\bar k}\text{ and }\lambda_{2\bar k+1}
+    &\text{if }2k>m,\\
+  \lambda_m\text{ and its reflection at }m^-,0^+&\text{if }2k=m.
+\end{array}
+\end{equation}
+Consider the families of \cref{A1:assemble} with $\ell=5$, these heads,
+$\mathcal B=\mathcal B'=\mathcal B_{10}$ and $Q=\varnothing$. Their inventory is almost the
+required one. To describe the difference we write
+\[
+  e_{ij}=\langle i,\bar j\rangle=\langle i,m-j\rangle ,
+\]
+and we let $F^{\mathsf T}$ be the sum obtained from a sum $F$ by replacing every term
+$e_{ij}$ by $e_{ji}$. Since the reflection of $e_{ij}$ is $\langle m-i,j\rangle=e_{ji}$,
+the reflection of a formal sum $F$ of pairs in $\{0,\ldots,m\}$ is $F^{\mathsf T}$. The
+next lemma computes the inventory of these families.
+
+\begin{lemma}\label{A1:gamma}
+Let $m\ge10$. The families of \cref{A1:assemble} with $\ell=5$, the boundaries
+$\mathcal B=\mathcal B'=\mathcal B_{10}$, the set $Q=\varnothing$ and the heads
+\eqref{A1:centres} have the inventory
+\[
+  2\sum_{0\le i<j\le m}\langle i,j\rangle+\Gamma+\Gamma^{\mathsf T},
+\]
+where $\Gamma$ depends on $m$ modulo $4$ as follows.
+\begin{center}\smalltable
+\begin{tabular}{@{}cl@{}}
+\toprule
+$m\bmod4$ & $\Gamma$\\
+\midrule
+0 & $e_{11}+e_{22}-e_{01}-e_{12}-e_{20}$\\
+1 & $e_{01}+e_{12}+e_{23}-e_{02}-e_{03}-e_{10}-e_{21}$\\
+2 & $e_{10}+e_{13}+e_{21}-e_{00}-e_{01}-e_{11}-e_{23}$\\
+3 & $-e_{00}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+Put $\Gamma=\sum_{i=10}^m\Delta_i|_m-\delta$. We first show that this sum has the required
+property and then compute it.
+
+Consider the reference sum of \cref{A1:reference}. By \cref{A1:lowcentres} the part of it
+that belongs to the centres $0,\ldots,4$ is $[\mathcal B_{10}]+\delta$, since all letters
+that occur there are at most $10\le m$. Reflection maps the displacement $x$ to $-x$,
+hence it
+maps $\mathsf a_k,\mathsf b_k,\mathsf t_k$ to
+$\mathsf b_{\bar k},\mathsf a_{\bar k},\mathsf t_{\bar k}$. So the centres
+$m-4,\ldots,m$ contribute the reflection of $[\mathcal B_{10}]+\delta$. The contribution of
+the tails with the centres $5,\ldots,m-5$ is the same in the reference sum and in our
+families. For $2k<m$ the rays $\mathsf a_k$ and $\mathsf b_k$ are $\mathsf r_{2k}$ and
+$\mathsf r_{2k+1}$, for $2k>m$ they are the reflections of $\mathsf r_{2\bar k+1}$ and
+$\mathsf r_{2\bar k}$, and for $2k=m$ they are $\mathsf r_m$ and its reflection. All
+letters of $\lambda_i$ lie in $\{0,\ldots,m\}$, so
+$[\lambda_i]=[\mathsf r_i]|_m+\Delta_i|_m$ for $10\le i\le m$. Therefore the inventory of
+our families exceeds the reference sum by $\Gamma$ and its reflection.
+
+It remains to compute $\Gamma$. Let first $m\ge12$ and let $H$ be the greatest multiple of
+$4$ with $H\le m$. By \eqref{A1:deltaten} and \eqref{A1:telescope}, applied to
+$12,16,\ldots,H-4$, we have
+\[
+  \sum_{i=10}^{H-1}\Delta_i-\delta=-\langle0,H-1\rangle-\langle0,H\rangle=-0S-0T .
+\]
+We add $\Delta_i$ for $H\le i\le m$ and omit the pairs that contain a letter greater than
+$m$. By \cref{A1:delta} the result is
+\[
+\begin{array}{ll}
+  1S+2R-0S-1R-2T&\text{if }m=T,\\
+  0T+1S+2R-0S-0R-1U-2T&\text{if }m=U,\\
+  1S+1V+2U-0U-0V-1U-2S&\text{if }m=V,\\
+  -0W&\text{if }m=W.
+\end{array}
+\]
+The letters $T,S,R$ are $\bar0,\bar1,\bar2$ in the first line, $U,T,S,R$ are
+$\bar0,\bar1,\bar2,\bar3$ in the second line, $V,U,T,S$ are
+$\bar0,\bar1,\bar2,\bar3$ in the third line, and $W=\bar0$ in the fourth line. For
+example, $1V=e_{10}$ and $2U=e_{21}$ in the third line. This gives the table.
+
+For $m=11$ the second line of \eqref{A1:deltaten} gives
+$\Gamma=-\langle0,11\rangle=-e_{00}$. For $m=10$ its first line gives
+\[
+  \Gamma=\langle1,10\rangle+17+29-09-19-27-\langle0,10\rangle
+  =e_{10}+e_{13}+e_{21}-e_{01}-e_{11}-e_{23}-e_{00},
+\]
+as stated for the residue $2$.
+\end{proof}
+
+We now remove the pairs of $\Gamma+\Gamma^{\mathsf T}$ by changing the prefixes of the arms
+at $m^-$ and $0^+$. For the prefixes in the following tables we use the names
+\begin{equation}\label{A1:central-letters}
+  (M,A,B,C,D,E,F)=(m,m-1,\ldots,m-6)=(\bar0,\bar1,\ldots,\bar6) .
+\end{equation}
+Let $\lambda_m^*$ be the word obtained from $\lambda_m$ by the replacement in
+\cref{A1:phi}, and let $\Phi=[\lambda_m^*]-[\lambda_m]$.
+
+\tabletitle{A1:phi}{The replacement at $m^-$ for the complete graph without the edge
+$0m$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}clll@{}}
+\toprule
+$m\bmod4$ & Old prefix & New prefix & $\Phi$\\
+\midrule
+0 & \txt{M0A1C2B} & \txt{M1C2A0B} & $e_{02}+e_{10}+e_{21}-e_{00}-e_{11}-e_{22}$\\
+1 & \txt{M0A1C3B} & \txt{M3C1A0B} & $e_{02}+e_{30}-e_{00}-e_{32}$\\
+2 & \txt{M1B2A3} & \txt{M1A2B3} & $e_{11}+e_{32}-e_{12}-e_{31}$\\
+3 & --- & --- & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The next lemma proves \cref{A1:near} and records two properties of the arms for later use.
+
+\begin{lemma}\label{A1:Nsystems}
+Let $m\ge10$. Consider the families of \cref{A1:assemble} with $\ell=5$, the boundaries
+$\mathcal B=\mathcal B'=\mathcal B_{10}$, the set $Q=\varnothing$ and the heads of
+\eqref{A1:centres}, where $\lambda_m$ and its reflection are replaced by $\lambda_m^*$ and
+the reflection of $\lambda_m^*$. They form a flexible set $\mathfrak N_m$ of systems on the
+natural order of the complete graph on $\{0,\ldots,m\}$ without the edge $0m$. In every
+member of $\mathfrak N_m$ the arm $R_0$ contains all vertices, and the terminal matching
+pairs $0^-$ with $1^-$ or $2^-$.
+\end{lemma}
+
+\begin{proof}
+The old prefix in \cref{A1:phi} is an initial segment of $\lambda_m$, by
+\cref{lcl:prefixes} with $m=T,U,V$ for the residues $0,1,2$ and by \eqref{A1:tenlast} for
+$m=10$. The new prefix has the same first and last letter and the same set of letters.
+Hence $\lambda_m^*$ is a head with the same centre and the same letters as $\lambda_m$.
+The same holds for the two reflected heads. The values of $\Phi$ are obtained by counting the pairs in the two
+prefixes. For example, for the residue $1$ the old prefix has the pairs
+$e_{00},e_{01},e_{11},e_{13},e_{33},e_{32}$ and the new one has the pairs
+$e_{30},e_{33},e_{13},e_{11},e_{01},e_{02}$.
+By \cref{A1:gamma} the inventory of the new families is
+$2\sum_{i<j}\langle i,j\rangle+(\Gamma+\Phi)+(\Gamma+\Phi)^{\mathsf T}$. The tables for
+$\Gamma$ and $\Phi$ give
+\[
+  \Gamma+\Phi+e_{00}=
+  \begin{cases}
+  (e_{10}-e_{01})+(e_{21}-e_{12})+(e_{02}-e_{20})&\text{if }m\equiv0,\\
+  (e_{01}-e_{10})+(e_{12}-e_{21})+(e_{23}-e_{32})+(e_{30}-e_{03})&\text{if }m\equiv1,\\
+  (e_{10}-e_{01})+(e_{21}-e_{12})+(e_{13}-e_{31})+(e_{32}-e_{23})&\text{if }m\equiv2,\\
+  0&\text{if }m\equiv3
+  \end{cases}
+\]
+modulo $4$. The right-hand side changes its sign under the map $F\mapsto F^{\mathsf T}$,
+and therefore
+\begin{equation}\label{lcl:central}
+  \Gamma+\Gamma^{\mathsf T}+\Phi+\Phi^{\mathsf T}=-2e_{00}=-2\langle0,m\rangle .
+\end{equation}
+The inventory thus contains every pair except $0m$ exactly twice, and it does not contain
+$0m$. By \cref{A1:assemble} the families form a flexible set of systems.
+
+The arm $R_0$ consists of the reflection of $\lambda_m^*$ and a tail. By
+\cref{A1:headlemma} the head contains all vertices except the two neighbours of its centre
+in the order, and these are the two further letters of the tail. By \eqref{A1:common} the
+arm at $0^-$ and one of the arms at $1^-$ and $2^-$ end at $0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{A1:near}]
+This is contained in \cref{A1:Nsystems}.
+\end{proof}
+
+\subhead{The complete graph with a leaf}
+Let $m\ge12$. We construct systems on the graph $\Lambda_m$, in which $1,\ldots,m$ form a
+complete graph and $0$ has the only neighbour $1$. We start from the families of
+\cref{A1:gamma}, that is, from the heads before the replacement of $\lambda_m$ by
+$\lambda_m^*$. The first twelve negative arms are replaced by $\mathcal B_{12}$, and the
+heads at the starts $i^-$ with $i\ge12$ are changed as follows. For
+$12\le i\le m$ let $\mu_i$ be the word obtained from $\lambda_i$ by replacing its prefix
+according to \cref{lcl:leaf}. Here the letters \eqref{A1:letters} belong to the group of
+$H=4\lfloor i/4\rfloor$, and the group of $4\lfloor m/4\rfloor$ may be incomplete.
+
+\tabletitle{lcl:leaf}{Prefixes of the heads $\mu_i$. The last column lists the letters of
+$\lambda_i$ that are omitted.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cllllc@{}}
+\toprule
+ & \multicolumn{2}{c}{$H=12$} & \multicolumn{2}{c}{$H\ge16$} & \\
+$i$ & Old & New & Old & New & Omitted\\
+\midrule
+$T$ & \txt{T0S1Q2R4P} & \txt{T1S2Q4P} & \txt{T0S1Q2R4X3P} & \txt{T1Q2S3X4P} & $0,R$\\
+$U$ & \txt{U0T1R3S2P4Q} & \txt{U2P4R3T1Q} & \txt{U0T1R3S2P} & \txt{U1T2R3P} & $0,S$\\
+$V$ & \txt{V1T2U3R0S} & \txt{V1U3R2S} & \txt{V1T2U3R0S5P4Q} & \txt{V1S5P2U3R4Q} & $0,T$\\
+$W$ & \txt{W1U0V2S4T3Q} & \txt{W1V2T4S3Q} & \txt{W1U0V2S4T3Q} & \txt{W1V2S4T3Q} & $0,U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the positive starts $j^+$ with $0\le j\le m-10$ we use the word $\rho_j$, which is the
+reflection of $\lambda_{m-j}$, except for the replacements in \cref{A1:positive}. In that
+table and in the next one $r$ denotes the residue of $m$ modulo $4$ if $m\ge15$, and
+$r=m$ if $12\le m\le14$. The letters are those of \eqref{A1:central-letters}.
+
+\tabletitle{A1:positive}{Replacements at the first positive starts for $\Lambda_m$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$r$ & Start & Old prefix & New prefix\\
+\midrule
+0 & $0^+$ & \txt{0M1A3B2D} & \txt{01M2B3D}\\
+ & $1^+$ & \txt{1A3M2B5D4} & \txt{1A3M2D5B4}\\
+1 & $0^+$ & \txt{0M1A3C2B5E4D7} & \txt{01B5E2M3C4D7}\\
+ & $1^+$ & \txt{1M2A4B3D6} & \txt{1M4A2B3D6}\\
+ & $2^+$ & \txt{2A4M3B6} & \txt{2M3A4B6}\\
+2 & $0^+$ & \txt{0A2B1C4M3} & \txt{01M2B4C3}\\
+ & $1^+$ & \txt{1M2A4C3B6} & \txt{1A2C4M3B6}\\
+ & $2^+$ & \txt{2M3A5B4} & \txt{2M3B5A4}\\
+3 & $0^+$ & \txt{0A2M1B4} & \txt{01M2B4}\\
+ & $1^+$ & \txt{1A3B2} & \txt{1B3A2}\\
+\midrule
+12 & $0^+$ & \txt{0M1A3B2D4C6} & \txt{01M2D4B3C6}\\
+ & $1^+$ & \txt{1A3M2B5C47} & \txt{1C5M2A3B47}\\
+ & $2^+$ & \txt{2A4B3C5M7} & \txt{2B5C4A3M7}\\
+13 & $0^+$ & \txt{0M1A3} & \txt{01M3}\\
+14 & $0^+$ & \txt{0A2B1C4M3} & \txt{01M2B4C3}\\
+ & $1^+$ & \txt{1M2A4C3B6} & \txt{1A4C3M2B6}\\
+ & $2^+$ & \txt{2M3A5B4} & \txt{2A5B3M4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The following lemma gives the second basic set of systems.
+
+\begin{lemma}\label{A1:Lsystems}
+Let $m\ge12$. Consider the families of \cref{A1:assemble} with $\ell=6$, the boundaries
+$\mathcal B=\mathcal B_{12}$ and $\mathcal B'=\mathcal B_{10}$, the set $Q=\varnothing$,
+the heads $\mu_i$ at $i^-$ for $12\le i\le m$ and the heads $\rho_j$ at $j^+$ for
+$0\le j\le m-10$. They form a flexible set $\mathfrak L_m$ of systems on the natural order
+of $\Lambda_m$. In every member of $\mathfrak L_m$ the arm $R_0$ begins with $0,1$, contains
+$m$ and does not contain $m-1$, the arm $R_1$ is non-trivial, and $L_m$ does not contain
+$0$.
+\end{lemma}
+
+\begin{proof}
+\case{Heads}
+The old prefixes in \cref{lcl:leaf} are initial segments of the words in
+\cref{lcl:prefixes}. Those in \cref{A1:positive} are the reflections of initial segments of
+$\lambda_m,\lambda_{m-1},\lambda_{m-2}$, by \cref{lcl:prefixes} and, for $m=12$ and the
+starts $1^+,2^+$, by \eqref{A1:tenlast}. For $m=12$ and $0^+$, and for $r=1$ and $0^+$, the
+prefix is longer than the segment in \cref{lcl:prefixes}. In the first case we use
+$\lambda_{12}=(12,0,11,1,9,2,10,4,8,3,6)$. In the second case $m=U$ and $H\ge16$, and the
+segment \txt{U0T1R3S2P5Q4} of $\lambda_U$ is followed by the letter of displacement
+$2h-2=k-6$, which is $2k-6=m-7$; its reflection is $7$.
+
+In every row of the two tables the new prefix has the same first and last letter as the old
+one, and its letters are letters of the old prefix. The letters omitted by $\mu_i$ are
+listed in \cref{lcl:leaf}. The new prefixes at $0^+$ omit exactly $A=m-1$, and the other
+prefixes in \cref{A1:positive} omit no letter. The words after the
+junctions are unchanged, so $\mu_i$ and $\rho_j$ are heads with the same centres as
+$\lambda_i$ and the
+reflection of $\lambda_{m-j}$. For every $k$ with $6\le k\le m-5$ the two heads with
+centre $k$ are at the starts given in \eqref{A1:centres}; the two heads at $10^-$ and
+$11^-$ with centre $5$ are no longer used. Thus the hypotheses of \cref{A1:assemble} on
+the starts are satisfied, and it remains to compute the inventory. By \cref{A1:gamma} the
+families from which we started have the inventory
+$2\sum_{i<j}\langle i,j\rangle+\Gamma+\Gamma^{\mathsf T}$. We determine the change at the
+negative starts and the change at the positive starts.
+
+\case{The first twelve negative starts}
+The boundary $\mathcal B_{12}$ replaces $\mathcal B_{10}$, the heads
+$\lambda_{10},\lambda_{11}$ and the two tails with centre $5$. In the notation of
+\cref{A1:inv-ten} we have
+\begin{align*}
+  &[\mathcal B_{10}]+[\lambda_{10}]+[\lambda_{11}]+\mathsf t_5\\
+  &\qquad=\txt{112233445566778899A/223344556677889AB/}\\
+  &\qquad\phantom{{}={}}\txt{334455667789A/445567789/55667/68},\\
+  &[\mathcal B_{12}]=\txt{1/223344556677889AAB/334455667789A/445567789/55667/68}.
+\end{align*}
+Hence the change is
+\begin{equation}\label{A1:changetwelve}
+  -01-2\sum_{j=2}^9\langle0,j\rangle-\langle0,10\rangle+\langle1,10\rangle .
+\end{equation}
+
+\case{A complete group}
+Let $H\ge12$ be a multiple of $4$ with $H+3\le m$. Every pair of consecutive letters in
+the prefixes of \cref{lcl:leaf} consists of one letter in $\{0,\ldots,5\}$ and one letter
+in $\{X,P,\ldots,W\}$. The following table lists, for each letter in $\{0,\ldots,5\}$, its
+neighbours in the four old prefixes and in the four new prefixes, with multiplicities.
+\begin{center}\smalltable
+\begin{tabular}{@{}cllll@{}}
+\toprule
+ & \multicolumn{2}{c}{$H=12$} & \multicolumn{2}{c}{$H\ge16$}\\
+Letter & Old & New & Old & New\\
+\midrule
+0 & \txt{RSSTTUUV} & --- & \txt{RSSTTUUV} & ---\\
+1 & \txt{QRSTTUVW} & \txt{QSTTUVVW} & \txt{QRSTTUVW} & \txt{QSTTUVVW}\\
+2 & \txt{PQRSSTUV} & \txt{PQRSSTUV} & \txt{PQRSSTUV} & \txt{PQRSSTUV}\\
+3 & \txt{QRRSTU} & \txt{QRRSTU} & \txt{XPQRRSTU} & \txt{XPQRRSTU}\\
+4 & \txt{PPQRST} & \txt{PPQRST} & \txt{XPQRST} & \txt{XPQRST}\\
+5 & --- & --- & \txt{PS} & \txt{PS}\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the group changes the inventory by
+\begin{equation}\label{A1:groupchange}
+  -0R-1R-2(0S+0T+0U)-0V+1V .
+\end{equation}
+Here $R=H-2$ and $V=H+2$, and $V$ is the letter $R$ of the next group. By
+\eqref{A1:changetwelve} and induction on $H$ the total change at the negative starts up to
+and including the group of $H$ is
+\begin{equation}\label{A1:leftchange}
+  -01-2\sum_{j=2}^{H+1}\langle0,j\rangle-\langle0,H+2\rangle+\langle1,H+2\rangle .
+\end{equation}
+
+\case{The last group}
+Let $H=4\lfloor m/4\rfloor$. Define $K_L$ by the condition that the total change at the
+negative starts is
+\[
+  -01-2\sum_{j=2}^{m-1}\langle0,j\rangle+K_L .
+\]
+By \eqref{A1:leftchange} for the preceding group, or by \eqref{A1:changetwelve} if $H=12$,
+\begin{equation}\label{A1:KLformula}
+  K_L=0R+1R+2\sum_{j=H-1}^{m-1}\langle0,j\rangle
+    +\sum_{i=H}^m\bigl([\mu_i]-[\lambda_i]\bigr),
+\end{equation}
+where $R=H-2$. Let $01+K_R$ be the total change at the positive starts, that is, the sum of
+the inventories of the new prefixes in \cref{A1:positive} minus that of the old ones. The
+values of $K_L$ and $K_R$ are given in \cref{A1:K}, where an entry $ij$ stands for $e_{ij}$.
+
+\tabletitle{A1:K}{The sums $K_L$ and $K_R$. Each of them is the sum of the added terms minus
+the sum of the removed terms.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cllll@{}}
+\toprule
+ & \multicolumn{2}{c}{$K_L$} & \multicolumn{2}{c}{$K_R$}\\
+$r$ & Added & Removed & Added & Removed\\
+\midrule
+0 & \txt{01 02 10 12 21 31 44} & \txt{00 11 22 34 42} & \txt{20 34 42}
+  & \txt{00 11 22 31 44}\\
+1 & \txt{02 03 10 11 21 45} & \txt{00 12 25 43} & \txt{12 20 25 30 43}
+  & \txt{00 10 11 21 23 32 45}\\
+2 & \txt{01 11} & --- & \txt{11 23 32} & \txt{01 12 13 21 31}\\
+3 & \txt{01 11} & --- & --- & \txt{01 11}\\
+\midrule
+12 & \txt{01 02 10 12 21 43} & \txt{00 13 22 42} & \txt{13 20 42}
+  & \txt{00 11 11 22 43}\\
+13 & \txt{02 03 11 20 31} & \txt{00 23 32} & \txt{30} & \txt{00 11 31}\\
+14 & \txt{01 11 23 32} & \txt{22 33} & \txt{11 22 33} & \txt{01 12 13 21 31}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These values are obtained by counting the pairs in the prefixes of the starts $i^-$ with
+$H\le i\le m$ and of the starts $0^+,1^+,2^+$. In $K_L$ the letters
+$T,U,V,W$ up to $m$ and the letters $S,R,Q,P,X$ are replaced by their names $\bar j$. For
+$r=3$ the last group is complete, and \eqref{A1:leftchange} gives $K_L$ directly. We carry
+out the case $r=0$ with $m\ge16$ as an example. Here $T,S,R,Q,P,X=\bar0,\ldots,\bar5$, and
+\begin{align*}
+  [\mu_m]-[\lambda_m]&=(1T+1Q+2Q+2S+3S+3X+4X+4P)\\
+  &\quad-(0T+0S+1S+1Q+2Q+2R+4R+4X+3X+3P)\\
+  &=1T+2S+3S+4P-0T-0S-1S-2R-4R-3P .
+\end{align*}
+With $0R+1R+2(0S)$ this gives
+\[
+  K_L=e_{01}+e_{02}+e_{10}+e_{12}+e_{21}+e_{31}+e_{44}
+    -e_{00}-e_{11}-e_{22}-e_{34}-e_{42} .
+\]
+The replacements for $r=0$ at $0^+$ and $1^+$ change the inventory by
+\[
+  01+e_{20}+e_{34}-e_{00}-e_{11}-e_{24}-e_{31}
+  \qquad\text{and}\qquad
+  e_{24}+e_{42}-e_{22}-e_{44},
+\]
+respectively, which gives the value of $K_R$.
+
+\case{Conclusion}
+Adding the two columns of \cref{A1:K} and comparing with \cref{A1:phi} we find in every row
+\begin{equation}\label{A1:Ksum}
+  K_L+K_R=\Phi+\Phi^{\mathsf T},
+\end{equation}
+where $\Phi$ belongs to the residue of $m$ modulo $4$. The sum of all changes is therefore
+$-2\sum_{j=2}^{m-1}\langle0,j\rangle+\Phi+\Phi^{\mathsf T}$. By \eqref{lcl:central} the
+inventory of the new families is
+\[
+  2\sum_{0\le i<j\le m}\langle i,j\rangle-2\langle0,m\rangle
+  -2\sum_{j=2}^{m-1}\langle0,j\rangle=2\sum_{e\in E(\Lambda_m)}e ,
+\]
+and \cref{A1:assemble} applies. The assertion about $R_0$ follows from \cref{A1:positive}:
+in every row the prefix at $0^+$ begins with $0,1$ and contains $M=m$, and $A=m-1$ is
+omitted. The head $\rho_1$ has more than one letter, so $R_1$ is non-trivial. The prefixes
+in \cref{lcl:leaf} omit $0$, and $0$ is not a letter of a tail, so $L_m$ does not
+contain $0$.
+\end{proof}
+
+\subhead{Two neighbours and three neighbours}
+Let $m\ge12$. For $d=2$ and $E_0=\varnothing$ we add the edge between $0$ and $m-1$ to
+$\Lambda_m$, as the next lemma describes.
+
+\begin{lemma}\label{A1:extra}
+For $m\ge12$ the natural order of the graph obtained from $\Lambda_m$ by adding the edge
+$\langle0,m-1\rangle$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Put $A=m-1$. We first modify the systems of $\mathfrak L_m$ so that $1$ and $A$ are
+consecutive on $L_m$. By \cref{lcl:leaf} this is already the case for $12\le m\le15$, where
+$L_m$ has a prefix that contains \txt{1S}, \txt{T1}, \txt{1U} or \txt{1V} with $m=T,U,V,W$,
+respectively, and for odd $m\ge17$, where the prefixes of $U$ and $W$ contain \txt{1T} and
+\txt{1V}. For even $m\ge16$ we make the replacements in the following table, with the
+letters \eqref{A1:central-letters}.
+\tabletitle{A1:one}{Replacements that make $1$ and $A$ consecutive on $L_m$ for even
+$m\ge16$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$m\bmod4$ & Start & Old prefix & New prefix\\
+\midrule
+0 & $m^-$ & \txt{M1C2A3E4D} & \txt{M2C1A3E4D}\\
+ & $1^+$ & \txt{1A3M2D5B4C} & \txt{1M3A2D5B4C}\\
+2 & $m^-$ & \txt{M1C5F2A3D4E} & \txt{M2F5C1A3D4E}\\
+ & $0^+$ & \txt{01M2B4C3} & \txt{01M2C4B3}\\
+ & $1^+$ & \txt{1A2C4M3B6} & \txt{1M3C4A2B6}\\
+ & $2^+$ & \txt{2M3B5A4} & \txt{2A5B3M4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The old prefixes are initial segments of $\mu_m$ and $\rho_0,\rho_1,\rho_2$ by
+\cref{lcl:leaf,A1:positive}. For $m\equiv0$ modulo $4$ the word $\lambda_{m-1}$ begins with
+\txt{W1U0V2S4T3}, where $W=m-1$, so $\rho_1$ has the letter $C=\bar3$ after the prefix
+\txt{1A3M2D5B4}.
+Every new prefix has the same letters and the same first and last letter as the old one.
+The replacement at $m^-$ changes the inventory by $1A+2M-1M-2A$ in both cases. The
+replacement at $1^+$ for $m\equiv0$ changes it by $1M+2A-1A-2M$. For $m\equiv2$ the
+replacements at $0^+,1^+,2^+$ change it by
+\begin{gather*}
+  2C+3B-2B-3C,\qquad 1M+2B+3C+4A-1A-2C-3B-4M,\\
+  2A+4M-2M-4A,
+\end{gather*}
+and the sum of these three terms is $1M+2A-1A-2M$. Hence the total inventory is unchanged,
+and by \cref{A1:assemble} the modified families again form a flexible set of systems on
+$\Lambda_m$.
+
+In every such system $L_m$ contains $1$ and $A$ as consecutive letters of its prefix and
+does not contain $0$, and $R_0$ begins with $0,1$ and does not contain $A$. We insert $0$
+between $1$ and $A$ on $L_m$, and we insert $A$ between $0$ and $1$ on $R_0$. The new words
+have distinct letters and satisfy the sign conditions, and their last letters are the old
+ones. The inventory changes by $(01+0A-1A)+(0A+1A-01)=2(0A)$. So the result is a set of
+systems on the graph in question, with the same terminal matchings, and it is flexible.
+\end{proof}
+
+For $d\in\{2,3\}$ and one deleted edge it suffices to change the arms $L_1,\ldots,L_6$. The
+next lemma is stated in a form that also applies to smaller values of $m$.
+
+\begin{lemma}\label{lcl:small}
+Let $m\ge6$, and let $\mathcal R$ be a nonempty set of families of arms at the starts
+$i^-$ with $7\le i\le m$ and $i^+$ with $0\le i\le m$. Suppose that every member of
+$\mathcal R$ together with $L_0=0$ and any independent choice of
+\begin{gather*}
+  (L_1,L_2)=(1,210)\text{ or }(10,21),\qquad (L_3,L_4)=(31,412)\text{ or }(312,41),\\
+  (L_5,L_6)=(5132,61423)\text{ or }(51423,6132)
+\end{gather*}
+is a system on $\Lambda_m$. Suppose also that for every member $\beta$ of $\mathcal R$ the
+exchanges that lead from $\beta$ to other members of $\mathcal R$ connect the vertices
+$3,4,\ldots,m$ with each other. Then the natural order is flexible for the following two
+graphs:
+\begin{enumerate}
+\item the graph obtained from $\Lambda_m$ by adding $03$ and deleting $13$;
+\item the graph obtained from $\Lambda_m$ by adding $02$ and $03$ and deleting $13$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The given arms $L_1,\ldots,L_6$ have the inventory
+\[
+  01+2(12+13+14+23)+15+16+24,
+\]
+and their last letters are $0,1,1,2,2,3$ in some order. We replace them by the following
+arms and keep $L_0=0$ and the members of $\mathcal R$. Let $L_1=1$ in both cases, and let
+\[
+  (L_2,L_3)=(2,321)\text{ or }(21,32)\text{ in (i)},\qquad
+  (L_2,L_3)=(2,3201)\text{ or }(201,32)\text{ in (ii)} .
+\]
+For every bijection from the starts $4^-,5^-,6^-$ to the letters $0,2,3$ we define arms that
+end at the assigned letters. The arm $L_i$ that is assigned to $3$ is $i103$ in (i) and
+$i1203$ in (ii). The two arms assigned to $2$ and $0$ are
+\[
+  i12\ \text{and}\ j14230,\qquad\text{or}\qquad i142\ \text{and}\ j1230,
+\]
+where the letter $4$ is inserted into an arm whose start is not $4^-$; this is possible
+because the two starts are different. The bijection and the choice for $(L_2,L_3)$ are
+independent.
+
+All these words have distinct letters, and all letters after the first one are smaller than
+it. Their pairs are edges of the graphs in question. In (i) the inventory of the three arms
+$L_4,L_5,L_6$ is
+\[
+  (14+15+16)+(01+03)+(12+14+24+23+03),
+\]
+and that of $L_2,L_3$ is $12+23$. The sum is the old inventory plus $2(03)-2(13)$. In (ii)
+the pair $01$ in the arm that ends at $3$ is replaced by $12+02$, and in $L_2,L_3$ the pair
+$12$ is replaced by $02+01$. This adds $2(02)$. So every edge of the respective graph is
+covered twice. The last letters of $L_1,\ldots,L_6$ are $1$, then $2$ and $1$ in some
+order, and then $0,2,3$ in some order. Every vertex is therefore the last letter of as many
+arms as before, namely two.
+
+Consider one of the new systems. The two choices for $(L_2,L_3)$ give an exchange between
+$1$ and $2$. The bijections give an exchange between any two of $0,2,3$. The vertices
+$3,\ldots,m$ are connected by exchanges within $\mathcal R$. Hence all vertices are
+connected, and the assertion follows from \cref{cor:exchange}.
+\end{proof}
+
+\subhead{Changes in complete groups}
+Let $m\ge12$. A \emph{complete group} is a group of four starts $T^-,U^-,V^-,W^-$ with
+$H\in\{12,16,\ldots\}$ and $W=H+3\le m$. There are
+\[
+  g=\Bigl\lfloor\frac{m-11}4\Bigr\rfloor
+\]
+complete groups, and they belong to $H=12,16,\ldots,4g+8$. We describe changes of the heads
+in one complete group that delete or add edges at $0$. In \cref{A1:Ngroup,A1:Lgroup} the
+prefixes in the first row are those of $\lambda_i$ and $\mu_i$, respectively.
+
+\tabletitle{A1:Ngroup}{Prefixes in a complete group that omit edges at $0$. The first
+column lists the vertices $x$ for which $0x$ is omitted.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Omitted & $T^-$ & $U^-$ & $V^-$ & $W^-$\\
+\midrule
+--- & \txt{T0S1Q2R} & \txt{U0T1R3S2P} & \txt{V1T2U3R0S} & \txt{W1U0V2S}\\
+$S$ & \txt{T1Q2R} & \txt{U3R0T1S2P} & \txt{V2T0U1R3S} & \txt{W1V0U2S}\\
+$S,U$ & \txt{T1Q2R} & \txt{U1T0R3S2P} & \txt{V0T2U3R1S} & \txt{W1V2S}\\
+$S,T,U$ & \txt{T1Q2R} & \txt{U1R3S2P} & \txt{V0R3U2T1S} & \txt{W1V2S}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tabletitle{A1:Lgroup}{Prefixes in a complete group that add the edges $0S$ and $0U$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclllll@{}}
+\toprule
+$H$ & Added & $T^-$ & $U^-$ & $V^-$ & $W^-$\\
+\midrule
+$12$ & --- & \txt{T1S2Q4P} & \txt{U2P4R3T1Q} & \txt{V1U3R2S} & \txt{W1V2T4S3Q}\\
+ & $S,U$ & \txt{T1S2Q4P} & \txt{U0S2P4R3T1Q} & \txt{V1U2R3S} & \txt{W1V2T4S0U3Q}\\
+$\ge16$ & --- & \txt{T1Q2S3X4P} & \txt{U1T2R3P} & \txt{V1S5P2U3R4Q} & \txt{W1V2S4T3Q}\\
+ & $S,U$ & \txt{T1Q2S3X4P} & \txt{U0S1T3R2P} & \txt{V1U2S5P3R4Q} & \txt{W1V2T4S0U3Q}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The effect of these replacements is stated in the following lemma.
+
+\begin{lemma}\label{A1:groups}
+\begin{enumerate}
+\item If the prefixes of $\lambda_T,\lambda_U,\lambda_V,\lambda_W$ in a complete group are
+replaced by those in a row of \cref{A1:Ngroup}, then the resulting words are heads with the
+same centres, and the inventory decreases by $2\sum\langle0,x\rangle$, where $x$ runs
+through the letters in the first column.
+\item If the prefixes of $\mu_T,\mu_U,\mu_V,\mu_W$ in a complete group are replaced by those
+in a row with $S,U$ of \cref{A1:Lgroup}, then the resulting words are heads with the same
+centres, and the inventory increases by $2(0S+0U)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In \cref{A1:Ngroup} the prefixes in the first row are initial segments of the words
+\eqref{A1:heads}, by \cref{lcl:prefixes}. In every column all prefixes have the same first
+and last letter, and the letters of each prefix occur in the first row. So the new words
+are heads by \cref{A1:prefix}, applied in the complete graph on $\{0,\ldots,m\}$. All
+pairs of consecutive letters contain exactly one of
+$0,1,2,3$. In every row the neighbours of $1$, $2$ and $3$ in the four prefixes are
+\[
+  \txt{QRSTTUVW},\qquad\txt{PQRSSTUV},\qquad\txt{RRSU},
+\]
+respectively, with multiplicities. The neighbours of $0$ are \txt{RSSTTUUV}, \txt{RTTUUV},
+\txt{RTTV} and \txt{RV} in the four rows. This proves (i).
+
+In \cref{A1:Lgroup} the first and last letters in every column are the same for equal $H$.
+The new prefix at $U^-$ contains the additional letters $0,S$, and the one at $W^-$ contains
+the additional letters $0,U$. By \cref{lcl:leaf} these are exactly the letters omitted
+from $\lambda_U$ and $\lambda_W$, respectively, so they do not occur in the unchanged suffixes.
+They are smaller than $U$ and $W$, respectively, and they differ from the two neighbours
+$k\pm1$ of the centre, since $\lambda_U$ and $\lambda_W$ contain them. The prefix at $V^-$
+has the same letters as before. So the new words are heads. The neighbours of
+$1,2,3,4,5$ in the four new prefixes are those in the table of the proof of
+\cref{A1:Lsystems}, namely
+\[
+\begin{array}{ll}
+  \txt{QSTTUVVW},\ \txt{PQRSSTUV},\ \txt{QRRSTU},\ \txt{PPQRST},\ \text{none}
+    &\text{for }H=12,\\
+  \txt{QSTTUVVW},\ \txt{PQRSSTUV},\ \txt{XPQRRSTU},\ \txt{XPQRST},\ \txt{PS}
+    &\text{for }H\ge16,
+\end{array}
+\]
+and the neighbours of $0$ are $S,S,U,U$. This proves (ii).
+\end{proof}
+
+\subhead{The available graphs}
+We combine the changes of the boundaries, of the complete groups and of the tails. The
+following lemma lists the graphs for which this gives a flexible order.
+
+\begin{lemma}\label{A1:available}
+Let $J'$ be the empty set or a set $J$ from a row with $s=0$ of \cref{lcl:ten}, and let
+$\overline{J'}$ be its reflection.
+\begin{enumerate}
+\item Let $m\ge10$, let $(s,J)$ be $(0,\varnothing)$ or a pair of \cref{lcl:ten}, and let
+$Q\subseteq\{5,\ldots,m-5\}$. For every complete group let one of the sets
+$\varnothing,\{S\},\{S,U\},\{S,T,U\}$ be chosen, and let $C$ be the union of the chosen
+sets. Let $G$ be the graph obtained from the complete graph on $\{0,\ldots,m\}$ by deleting
+$0m$, the edges $0x$ with $x\in D_s\cup C$, and the edges in $J$, in $\overline{J'}$ and in
+$\{\langle k-1,k+1\rangle:k\in Q\}$. If the last three sets are pairwise disjoint, then
+the natural order of $G$ is flexible.
+\item Let $m\ge12$, let $(Z,J)$ be $(\varnothing,\varnothing)$ or a pair of
+\cref{lcl:twelve}, and let $Q\subseteq\{6,\ldots,m-5\}$. Let some of the complete groups be
+selected, and let $C$ be the set of the letters $S$ and $U$ of the selected groups. Let $G$
+be the graph obtained from $\Lambda_m$ by adding the edges $0x$ with $x\in Z\cup C$ and
+deleting the edges in $J$, in $\overline{J'}$ and in
+$\{\langle k-1,k+1\rangle:k\in Q\}$. If the last three sets are pairwise disjoint, then
+the natural order of $G$ is flexible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We apply \cref{A1:assemble}. For (i) we take $\mathcal B=\mathcal B_{10}(s,J)$,
+$\mathcal B'=\mathcal B_{10}(0,J')$, the heads of $\mathfrak N_m$ with the replacements of
+\cref{A1:groups}(i) in the complete groups, and the set $Q$. The replacement of $\lambda_m$
+by $\lambda_m^*$ does not interfere with these changes: $m$ belongs to a complete group only
+if $m\equiv3$ modulo $4$, and then $\lambda_m^*=\lambda_m$. For (ii) we take
+$\mathcal B=\mathcal B_{12}(Z,J)$, $\mathcal B'=\mathcal B_{10}(0,J')$, the heads of
+$\mathfrak L_m$ with the replacements of \cref{A1:groups}(ii) in the selected groups, and
+the set $Q$.
+
+The use of short tails with the centre $k$ decreases the inventory by
+$2\langle k-1,k+1\rangle$. The effect of the other changes is given by
+\cref{A1:bound,A1:groups}, and the sets $D_s$ and $C$, respectively $Z$ and $C$, are
+disjoint, because $C$ consists of vertices greater than $10$. Starting from the
+inventories of $\mathfrak N_m$ and $\mathfrak L_m$ in \cref{A1:Nsystems,A1:Lsystems}, we
+obtain the inventory $2\sum_{e\in E(G)}e$ in both cases. By \cref{A1:assemble} the order is
+flexible.
+\end{proof}
+
+\subhead{Choice of the neighbours and of the deleted edges}
+We can now prove \cref{A1:partial}. The graph in this proposition is determined up to an
+isomorphism that fixes $u$ by the numbers $m$, $d$ and $|E_0|\le\lfloor d/2\rfloor$. It
+therefore suffices to find, for each triple of numbers, one graph of this kind on
+$\{0,\ldots,m\}$ with $u=0$ whose natural order is flexible.
+
+\begin{proof}[Proof of \cref{A1:partial}]
+\case{At most three neighbours}
+Let $d\le3$. Then $m\ge12$. For $d=1$ the graph is $\Lambda_m$, and we use
+\cref{A1:Lsystems}. For $d=2$ and $E_0=\varnothing$ we use \cref{A1:extra}. For $d=3$ and
+$E_0=\varnothing$ we use \cref{A1:available}(ii) with $Z=67$ and all other sets empty; the
+neighbours of $0$ are $1,6,7$. For $d\in\{2,3\}$ and $|E_0|=1$ we apply \cref{lcl:small},
+where $\mathcal R$ consists of the arms of the members of $\mathfrak L_m$ at the starts
+$7^-,\ldots,m^-$ and $0^+,\ldots,m^+$. By the definition of $\mathcal B_{12}$ and
+\cref{A1:Lsystems} the first hypothesis holds. The second one holds because the group at
+$7^-,8^-$ gives an exchange between $3$ and $4$, the exchanges in the group at
+$9^-,10^-,11^-$ connect $4,5,6$, the tails with the centres $6,\ldots,m-5$ connect every $v$
+with $7\le v\le m-4$ with $v-2$, and the reflection of $\mathcal B_{10}$ connects
+$m-5,\ldots,m$. The two graphs of \cref{lcl:small} have the neighbours $1,3$ and $1,2,3$
+of $0$ and the deleted edge $13$.
+
+\case{Independent deletions}
+Let $d\ge4$. For given $m$ and $d$ we shall describe a graph $G_0$ with $d$ neighbours of
+$0$ by \cref{A1:available} with $J=J'=Q=\varnothing$, together with a collection of sets
+$E_1,\ldots,E_c$ of one or two edges between neighbours of $0$ such that
+\begin{itemize}
+\item the edges in $E_1\cup\cdots\cup E_c$ are pairwise disjoint and their number is
+$\lfloor d/2\rfloor$,
+\item at least one of the sets $E_i$ has only one element, and
+\item for every subset $I$ of $\{1,\ldots,c\}$ the graph obtained from $G_0$ by deleting
+$\bigcup_{i\in I}E_i$ has a flexible natural order by \cref{A1:available}.
+\end{itemize}
+This suffices. Let $a\ge1$ be the number of the sets with one element and $b$ the number of
+those with two elements, and let $0\le e\le\lfloor d/2\rfloor=a+2b$. We choose
+$\min(b,\lfloor e/2\rfloor)$ sets with two elements. The number of edges that remain to be
+chosen is at most $1$ if $\lfloor e/2\rfloor\le b$, and it is $e-2b\le a$ otherwise. In both
+cases it is at most $a$, and we choose as many sets with one element. So $e$ disjoint edges
+are deleted.
+
+The sets $E_i$ will be of three kinds. The first one is a set $J$ from \cref{lcl:ten} or
+\cref{lcl:twelve} at the left boundary, called a \emph{left set}; the tables also contain
+the same $s$ or $Z$ with $J=\varnothing$. The second one is the reflection
+$\overline{J'}$ of a set $J'$ from the rows with $s=0$ of \cref{lcl:ten}, called a
+\emph{right set}. The third one is $\{\langle k-1,k+1\rangle\}$ with an admissible centre
+$k$, called a \emph{tail pair}. At most one left set and at most one right set are used.
+\Cref{A1:available} permits any combination of them, since the edges are pairwise disjoint
+and hence different. A tail pair $\langle k-1,k+1\rangle$ is admissible for
+$5\le k\le m-5$ in (i) and for $6\le k\le m-5$ in (ii). We write $A=10$ in the names of
+pairs.
+
+\case{$4\le d\le7+2g$ and $m\ge12$}
+We use \cref{A1:available}(ii). \Cref{A1:lowdegree} gives a set of $4,5,6$ or $7$ neighbours
+of $0$, which is $\{1\}\cup Z$ with the set $Z$ of a row of \cref{lcl:twelve}, and the
+deleted sets.
+\tabletitle{A1:lowdegree}{The first neighbours for $4\le d\le7+2g$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Number & Neighbours & Left set & Other pairs\\
+\midrule
+4 & $1678$ & $17$ & $68$\\
+5 & $16789$ & --- & $68,79$\\
+6 & $156789$ & $15$ & $68,79$\\
+7 & $1456789$ & $15$ & $68,79$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pair $68$ is a tail pair with centre $7\le m-5$. The pair $79$ is a tail pair with
+centre $8$ if $m\ge13$. For $m=12$ it is the right set $\overline{J'}$ with $J'=\{35\}$. In
+every row the pairs are disjoint, and their number is half the number of neighbours, rounded
+down.
+
+We select any number $t$ of complete groups with $0\le t\le g$, add the edges $0S,0U$ in
+each of them, and add the set $\{SU\}$ to the collection. The new neighbours are at least
+$11$ and pairwise different. The number of neighbours increases by $2t$ and the number of
+pairs by $t$. We have $\langle S,U\rangle=\langle H-1,H+1\rangle$, which is a tail pair with
+centre $H$ if $H\le m-5$. Since $H+3\le m$, the only other cases are $m-H=3$, where $SU$ is
+the reflection of $24$, and $m-H=4$, where it is the reflection of $35$. Then we use the
+right set with $J'=\{24\}$ or $J'=\{35\}$. This concerns at most the last complete group,
+and it does not occur for $m=12$, where $g=0$. The set $\{68\}$ has one element. As
+the first number is $4$, $5$, $6$ or $7$ and $t$ runs from $0$ to $g$, all values $d$ with
+$4\le d\le7+2g$ are obtained.
+
+\case{$2g+8\le d\le m-1$ and $m\ge15$}
+Here $g\ge1$. We use \cref{A1:available}(i). \Cref{A1:firstten} describes the neighbours of
+$0$ among $1,\ldots,10$, which are the elements of $\{1,\ldots,10\}\setminus D_s$, and the
+sets of pairs between them.
+\tabletitle{A1:firstten}{The neighbours among $1,\ldots,10$ for $d\ge2g+8$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+Number & $s$ & Neighbours & Left set & Tail pairs\\
+\midrule
+6 & 4 & \txt{15789A} & $15$ & $79,8A$\\
+7 & 3 & \txt{156789A} & $15$ & $79,8A$\\
+8 & 2 & \txt{1456789A} & $15$ & $46,79,8A$\\
+9 & 1 & \txt{13456789A} & $13$ & $46,79,8A$\\
+10 & 0 & \txt{123456789A} & $13,25$ & $46,79,8A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The centres $5,8,9$ of the tail pairs are at most $m-5$. The letters $S,T,U,V$ of the $g$
+complete groups are the numbers $11,12,\ldots,4g+10$, each once. In every complete group
+except the last one we either keep all four edges from $0$ to these letters and take the
+tail pairs $SU$ and $TV$, or we omit $0S$ and $0U$ and take the tail pair $TV$. The centres
+$H$ and $H+1$ are at most $4g+5<m-5$ in these groups.
+
+For the last complete group, with $H=4g+8$, we have $S=4g+7$. Put $q=m-4g-7$. By the
+definition of $g$ we have $4\le q\le7$, and the vertices from $S$ to $m-1$ are
+$\bar q,\ldots,\bar2,\bar1$, where
+\[
+  S=\bar q,\qquad T=\overline{q-1},\qquad U=\overline{q-2},\qquad V=\overline{q-3} .
+\]
+\Cref{A1:lastten} shows the possible choices, in which all entries of the last three columns
+denote reflected vertices; for example, $13$ means $\langle\bar1,\bar3\rangle$.
+\tabletitle{A1:lastten}{The neighbours $\bar1,\ldots,\bar q$ for $d\ge2g+8$, up to
+reflection.}
+\begin{center}\smalltable
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$q$ & Omitted & Neighbours & Right set & Tail pairs\\
+\midrule
+4 & --- & $1234$ & $13,24$ & ---\\
+5 & $S$ & $1234$ & $13,24$ & ---\\
+5 & --- & $12345$ & $13,24$ & ---\\
+6 & $S,U$ & $1235$ & $13,25$ & ---\\
+6 & --- & $123456$ & $13,25$ & $46$\\
+7 & $S,T,U$ & $1234$ & $13,24$ & ---\\
+7 & $S$ & $123456$ & $13,25$ & $46$\\
+7 & --- & $1234567$ & $13,25$ & $46$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pair $\langle\bar4,\bar6\rangle$ is a tail pair with centre $m-5$. In every row the
+pairs are disjoint and they cover all listed neighbours, except for one neighbour if the
+number of neighbours is odd.
+
+First let the number of neighbours in \cref{A1:lastten} be even. It is $4$ for
+$q\in\{4,5\}$, and $4$ or $6$ for $q\in\{6,7\}$. In the complete groups before the last one
+all neighbours are covered by pairs. So at most one neighbour of $0$, among $1,\ldots,10$,
+is not covered, and the number of pairs is $\lfloor d/2\rfloor$. The tail pair $79$ is a
+set with one element. The number of neighbours among $1,\ldots,10$ takes all values from
+$6$ to $10$, and each of the other $g$ contributions can be increased from its minimum to
+its maximum in steps of two. Hence $d$ takes all values from
+\[
+  6+2(g-1)+4=2g+8\qquad\text{to}\qquad
+  10+4(g-1)+2\Bigl\lfloor\frac q2\Bigr\rfloor .
+\]
+Since $m-1=4g+6+q$, the last number is $m-1$ if $q$ is even and $m-2$ if $q$ is odd. In the
+latter case $d=m-1$ is obtained with $s=0$, all edges kept in all complete groups, and the
+row of \cref{A1:lastten} for $q$ with an odd number of neighbours. Then exactly one
+neighbour of $0$ is not covered by the pairs.
+
+\case{The remaining values of $d$ for $10\le m\le14$}
+For $12\le m\le14$ we have $g=0$, so that the values $d\ge8$ remain. For $m=10$ and $m=11$
+the values $d\ge4$ and $d\ge5$ are to be considered. We use \cref{A1:available}(i) without
+omissions in complete groups. Let $s=m-1-d$, so that $0$ has the $d$ neighbours
+$\{1,\ldots,m-1\}\setminus D_s$. The left set is $\{13,25\}$ for $s=0$, $\{13\}$ for $s=1$
+and $\{15\}$ for $2\le s\le5$. \Cref{A1:middle} gives the tail pairs and the right set,
+which is denoted by the symbols
+\[
+  \st p=\{13\},\qquad\st q=\{24\},\qquad\st b=\{13,24\},\qquad\st c=\{13,25\}
+\]
+for the set $J'$ before reflection.
+\tabletitle{A1:middle}{Tail pairs and right sets for $10\le m\le14$ and $s=m-1-d$.}
+\begin{center}\smalltable
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$m$ & $s=0$ & $s=1$ & $s=2$ & $s=3$ & $s=4$ & $s=5$\\
+\midrule
+10 & $46;\st p$ & $46;\st c$ & $\st b$ & $\st b$ & $\st p$ & $\st p$\\
+11 & $46;\st b$ & $46;\st b$ & $46;\st b$ & $\st b$ & $\st b$ & $\st q$\\
+12 & $46;\st b$ & $46,57;\st b$ & $46;\st b$ & $68;\st c$ & --- & ---\\
+13 & $46,79;\st c$ & $46,79;\st c$ & $46,79;\st c$ & $79;\st c$ & $79;\st c$ & ---\\
+14 & $46,79,8A;\st p$ & $46,57,8A;\st c$ & $46,79;\st b$ & $68,79;\st b$ & $79;\st b$
+  & $79;\st b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The following table lists all pairs for each entry, with the right sets reflected, and the
+neighbour of $0$ that is not covered if $d$ is odd.
+\begin{center}\smalltable
+\begin{tabular}{@{}cclllc@{}}
+\toprule
+$m$ & $s$ & Left set & Tail pairs & Right set & Not covered\\
+\midrule
+10 & 0 & $13,25$ & $46$ & $79$ & $8$\\
+ & 1 & $13$ & $46$ & $79,58$ & ---\\
+ & 2 & $15$ & --- & $79,68$ & $4$\\
+ & 3 & $15$ & --- & $79,68$ & ---\\
+ & 4 & $15$ & --- & $79$ & $8$\\
+ & 5 & $15$ & --- & $79$ & ---\\
+\addlinespace
+11 & 0 & $13,25$ & $46$ & $\langle8,10\rangle,79$ & ---\\
+ & 1 & $13$ & $46$ & $\langle8,10\rangle,79$ & $5$\\
+ & 2 & $15$ & $46$ & $\langle8,10\rangle,79$ & ---\\
+ & 3 & $15$ & --- & $\langle8,10\rangle,79$ & $6$\\
+ & 4 & $15$ & --- & $\langle8,10\rangle,79$ & ---\\
+ & 5 & $15$ & --- & $79$ & $10$\\
+\addlinespace
+12 & 0 & $13,25$ & $46$ & $\langle9,11\rangle,\langle8,10\rangle$ & $7$\\
+ & 1 & $13$ & $46,57$ & $\langle9,11\rangle,\langle8,10\rangle$ & ---\\
+ & 2 & $15$ & $46$ & $\langle9,11\rangle,\langle8,10\rangle$ & $7$\\
+ & 3 & $15$ & $68$ & $\langle9,11\rangle,\langle7,10\rangle$ & ---\\
+\addlinespace
+13 & 0 & $13,25$ & $46,79$ & $\langle10,12\rangle,\langle8,11\rangle$ & ---\\
+ & 1 & $13$ & $46,79$ & $\langle10,12\rangle,\langle8,11\rangle$ & $5$\\
+ & 2 & $15$ & $46,79$ & $\langle10,12\rangle,\langle8,11\rangle$ & ---\\
+ & 3 & $15$ & $79$ & $\langle10,12\rangle,\langle8,11\rangle$ & $6$\\
+ & 4 & $15$ & $79$ & $\langle10,12\rangle,\langle8,11\rangle$ & ---\\
+\addlinespace
+14 & 0 & $13,25$ & $46,79,\langle8,10\rangle$ & $\langle11,13\rangle$ & $12$\\
+ & 1 & $13$ & $46,57,\langle8,10\rangle$ & $\langle11,13\rangle,\langle9,12\rangle$ & ---\\
+ & 2 & $15$ & $46,79$ & $\langle11,13\rangle,\langle10,12\rangle$ & $8$\\
+ & 3 & $15$ & $68,79$ & $\langle11,13\rangle,\langle10,12\rangle$ & ---\\
+ & 4 & $15$ & $79$ & $\langle11,13\rangle,\langle10,12\rangle$ & $8$\\
+ & 5 & $15$ & $79$ & $\langle11,13\rangle,\langle10,12\rangle$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the pairs are disjoint, their ends are elements of
+$\{1,\ldots,m-1\}\setminus D_s$, and at most one of these elements is not covered. The
+centres of the tail pairs lie between $5$ and $m-5$. A set with one element occurs in every
+row: the left set for $s\ge1$, and the tail pair $46$ for $s=0$. So the three conditions
+on the sets $E_i$ are satisfied.
+
+The cases treated here cover all $d$ with $4\le d\le m-1$ for $m\ge12$, all $d$ with
+$5\le d\le10$ for $m=11$ and all $d$ with $4\le d\le9$ for $m=10$. Together with
+the first case this proves \cref{A1:partial}.
+\end{proof}

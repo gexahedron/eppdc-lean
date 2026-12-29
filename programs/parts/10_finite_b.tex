@@ -1,0 +1,916 @@
+\subsection{Order six when deleting the root leaves a cut vertex}\label{fin:cut}
+
+In this subsection $G$ is a $2$-connected graph with six vertices and $x$ is an eligible
+vertex of $G$ such that $H=G-x$ has a cut vertex. As before we put $X=N(x)$. We recall
+that $2\le|X|\le4$, that $X$ contains a vertex of $B-c$ for every end block $B$ of $H$
+with cut vertex $c$, and that in particular every leaf of $H$ belongs to $X$. A vertex
+of $H$ is called \emph{missed} if it does not belong to $X$. At least one vertex is
+missed.
+
+The aim of the subsection is \cref{fincut:main}, which gives a flexible order of $G$
+with smallest vertex $x$. We first prove three lemmas that reduce the problem to smaller
+graphs or to the lemma on pairs. They leave six pairs $(G,x)$, for which we then
+describe systems explicitly.
+
+\subhead{Removal of a neighbour of the root}
+The first reduction places $x$ and one of its neighbours after a tree and applies
+\cref{lem:pair}.
+
+\begin{lemma}[Pair test]\label{fincut:pairtest}
+Let $y\in X$ be a vertex such that $H-y$ is a tree and $y$ has a missed neighbour in
+$H-y$. Let $z$ be a leaf of $H-y$ that is adjacent to exactly one of $x$ and $y$. Then
+$G$ has a flexible order with smallest vertex $x$.
+\end{lemma}
+
+\begin{proof}
+The tree $H-y$ has four vertices and hence a leaf $l\ne z$. By \cref{lem:trees}(ii) it
+has a flexible order with smallest vertex $l$ and greatest vertex $z$. We place $y$ and
+then $x$ after all vertices of $H-y$. The vertices $y<x$ are adjacent. In the terms of
+\cref{pair:contacts}, with $y$ and $x$ in the roles of $a$ and $b$, the missed neighbour
+of $y$ is a contact that is exclusive to $y$, and the last contact is $z$, which is
+exclusive to $y$ or to $x$. By \cref{lem:pair}(i) this order of $G$ is flexible. In the
+reverse order, which is flexible as well, $x$ is the smallest vertex.
+\end{proof}
+
+\subhead{Concatenation with a relaxed arm}
+The second reduction uses \cref{lem:greatest} in a situation where the order of the
+second piece is flexible only if one of its arms may violate the sign condition. Let $K$
+be an ordered graph and let $r$ be a vertex of $K$. A \emph{system relaxed at} $r^-$ is
+a family $\Theta=(\Theta_s)_{s\in\signset(K)}$ of paths of $K$ that satisfies conditions
+(i) and (ii) of \cref{def:system}, in which $\Theta_s$ is an arm at $s$ for every
+$s\ne r^-$, and $\Theta_{r^-}$ is an arbitrary path of $K$ with first vertex $r$.
+Systems relaxed at $r^+$ are defined in the same way. Every system on $K$ is relaxed at
+$r^-$ and at $r^+$. The terminal matching of a relaxed system and the flexibility of a
+set of relaxed systems are defined as for systems. The next lemma shows that such a set
+can be used in a concatenation if the path that arrives at $r$ from the first piece
+accepts all continuations.
+
+\begin{lemma}[Concatenation with a relaxed arm]\label{fincut:concat}
+Let $V(G)$ be the disjoint union of two nonempty sets, and let $D$ and $R$ be the
+subgraphs induced by them. Let $D$ have a flexible order whose greatest vertex $h$ has a
+neighbour in $R$, and let an order of $h+R$ with smallest vertex $h$ be given. Order $G$
+by placing the vertices of $R$, in their order in $h+R$, after all vertices of $D$. Let
+$F$ be the set of edges between $V(D)\setminus\{h\}$ and $V(R)$, with the $F$-words
+$W_s$ and the $F$-permutation $\pi$. Let $r\in V(R)$, let $\mathfrak T$ be a flexible
+set of systems on $h+R$ relaxed at $r^-$, and let $s_0$ be the start of $G$ with
+$\pi(s_0)=r^-$. If $W_{s_0}\Theta_{r^-}$ is a path and an arm at $s_0$ for every
+$\Theta\in\mathfrak T$, then the order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be a system on $D$ and let $\Theta\in\mathfrak T$. As in
+\cref{lem:greatest} we regard $\signset(D)$ and $\signset(h+R)$ as disjoint, and we
+write $p_D$ for the start $h^+$ in $\signset(D)$ and $p_R$ for the start $h^-$ in
+$\signset(h+R)$. The arm $\Sigma_{p_D}$ is trivial, because $h$ is the greatest vertex
+of $D$, and $\Theta_{p_R}$ is trivial, because $h$ is the smallest vertex of $h+R$ and
+$h\ne r$. We define a family $\Lambda$ indexed by $\signset(G)$ by
+\[
+  \Lambda_s=\Sigma_s\ \text{ for } s\in\signset(D)\setminus\{p_D\},\qquad
+  \Lambda_s=\Theta_s\ \text{ for } s\in\signset(h+R)\setminus\{p_R\}.
+\]
+Let $q$ be the start that is paired with $p_R$ in $A(\Theta)$. Since $\Sigma_{p_D}$ is
+trivial, $\Lambda_q=\Theta_q\Sigma_{p_D}$, and $\Lambda$ is the family of
+\cref{joining:continue} for $P=\Theta$, $Q=\Sigma$, $p_1=p_R$, $p_2=p_D$ and $q_1=q$.
+The vertex $h$ is the only common vertex of $D$ and $h+R$, so the hypotheses of that
+lemma hold. Hence every edge of $E(G)\setminus F$ lies on exactly two of the paths
+$\Lambda_s$, every vertex of $G$ is the terminal vertex of exactly two of them, and a
+perfect matching $M'$ of $\signset(G)$ is closed by $A(\Lambda)$ if and only if
+$M'\cup\{\{p_D,p_R\}\}$ is closed by $A(\Sigma)\cup A(\Theta)$.
+
+We claim that $\Pi_s=W_s\Lambda_{\pi(s)}$ is a path and an arm at $s$ for every
+$s\in\signset(G)$. For $s=s_0$ this is the hypothesis. Let $s\ne s_0$, so that
+$\pi(s)\ne r^-$. If $W_s$ is trivial, then $\pi(s)=s$, and $\Pi_s=\Lambda_s$ is an arm
+at $s$. Let $W_s=v_0\cdots v_k$ with $k\ge1$. By \cref{lem:zigzag} it suffices to show
+that all vertices of $\Lambda_{\pi(s)}$ other than $v_k$ lie strictly between $v_{k-1}$
+and $v_k$. One of $v_{k-1},v_k$ lies in $V(D)\setminus\{h\}$ and the other in $V(R)$. If
+$v_k\in V(D)\setminus\{h\}$, then $\pi(s)=v_k^+$ by \cref{lem:spans}(ii), and the
+vertices of $\Sigma_{v_k^+}$ other than $v_k$ are vertices of $D$ greater than $v_k$, so
+they are smaller than $v_{k-1}\in V(R)$. If $v_k\in V(R)$, then $\pi(s)=v_k^-$, and
+$\Theta_{v_k^-}$ is an arm because $v_k^-\ne r^-$. Its vertices other than $v_k$ are
+vertices of $h+R$ smaller than $v_k$, and they are greater than
+$v_{k-1}\in V(D)\setminus\{h\}$. This proves the claim.
+
+By \cref{joining:transport} the family $\Pi=(\Pi_s)$ is a system on $G$, and $A(\Pi)$
+closes a perfect matching $M$ of $\signset(G)$ if and only if $A(\Lambda)$ closes
+$\pi(M)$, that is, if and only if $A(\Sigma)\cup A(\Theta)$ closes
+$\pi(M)\cup\{\{p_D,p_R\}\}$. The last matching has a pair that joins $\signset(D)$ to
+$\signset(h+R)$. For given $M$, \cref{lem:choices} therefore provides a system $\Sigma$
+on $D$ and some $\Theta\in\mathfrak T$ with this property.
+\end{proof}
+
+\subhead{Two orders of the paw}
+We shall apply \cref{fincut:concat} to a paw, in which a leaf $w$ is adjacent to the
+vertex $t$ of a triangle $tpq$. The following lemma provides the flexible sets.
+
+\begin{lemma}[Relaxed paws]\label{fincut:paw}
+Let $K$ be the paw with the edges $wt,tp,tq,pq$.
+\begin{enumerate}
+\item In the order $w<t<p<q$, the set of the systems on $K$ relaxed at $t^-$ in which
+the path at $t^-$ is an arm or one of the paths $tq$ and $tqp$ is flexible.
+\item In the order $q<p<t<w$, the set of the systems on $K$ relaxed at $p^-$ in which
+the path at $p^-$ is an arm or the path $pt$ is flexible.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We work in the order $w<t<p<q$. By reversal, (ii) is equivalent to the statement that in
+this order the systems relaxed at $p^+$ in which the path at $p^+$ is an arm or the path
+$pt$ form a flexible set.
+
+Consider first the words
+\begin{equation}\label{fincut:paw-words}
+\begin{aligned}
+  w^-&:\ w,&\quad t^-&:\ t,&\quad p^-&:\ pt,&\quad q^-&:\ qpt,\\
+  w^+&:\ wtq,&\quad t^+&:\ tq,&\quad p^+&:\ p,&\quad q^+&:\ q.
+\end{aligned}
+\end{equation}
+We append $tw$ to one of the three words at $t^-,p^-,q^-$, all of which end at $t$, and
+we append $qp$ to one of the two words at $w^+,t^+$, both of which end at $q$. All
+resulting words are arms. The edge $wt$ lies on the word at $w^+$ and on the word
+continued by $tw$, the edge $tp$ on the words at $p^-$ and $q^-$, the edge $tq$ on those
+at $w^+$ and $t^+$, and the edge $pq$ on the word at $q^-$ and on the word continued by
+$qp$. Of the words at negative starts two end at $w$ and two at $t$, and of those at
+positive starts two end at $p$ and two at $q$. So we have six systems. Their terminal
+matchings are the unions of one of three perfect matchings of the negative starts, in
+which $w^-$ is paired with the start whose word is continued by $tw$, and one of two
+perfect matchings of the positive starts, in which $p^+$ is paired with the start whose
+word is continued by $qp$. Both sets of matchings of four ports are flexible, and the
+choices are independent. If an exterior matching $M$ has a pair that joins a negative to
+a positive start, then \cref{lem:choices} gives one of these systems that closes $M$.
+
+Suppose that $M$ has no such pair.
+
+For (i) we interchange the words at $t^-$ and $t^+$ in \eqref{fincut:paw-words}, so that
+the path at $t^-$ is $tq$ and the arm at $t^+$ is $t$. We append $tw$ to one of the
+words at $p^-,q^-$ and $qp$ to one of the words at $w^+,t^-$. The words at the starts
+other than $t^-$ are arms, and the path at $t^-$ is $tq$ or $tqp$. The words are the
+same as before, up to the interchange of the two starts at $t$, so the counts of edges
+and of terminal vertices are unchanged. The terminal matchings are the unions of one of
+two perfect matchings of $\{w^-,t^+,p^-,q^-\}$ and one of two perfect matchings of
+$\{w^+,t^-,p^+,q^+\}$. These groups arise from the sets of negative and of positive
+starts by an interchange of $t^-$ and $t^+$. By \cref{finite:cross}(i) some pair of $M$
+joins them, and \cref{lem:choices} gives a relaxed system that closes $M$.
+
+For (ii) we interchange the words at $p^-$ and $p^+$ in \eqref{fincut:paw-words}, so
+that the arm at $p^-$ is $p$ and the path at $p^+$ is $pt$. We append $tw$ to one of the
+words at $t^-,q^-$ and $qp$ to one of the words at $w^+,t^+$. The words at the starts
+other than $p^+$ are arms, and the counts of edges and terminal vertices are again
+unchanged. There are two choices on each of the groups $\{w^-,t^-,p^+,q^-\}$ and
+$\{w^+,t^+,p^-,q^+\}$, which arise by an interchange of $p^-$ and $p^+$, and we conclude
+as in (i).
+\end{proof}
+
+A third order of the paw is given by \cref{lem:four}. It is used below together with
+\cref{pair:relaxed}.
+
+\subhead{Reduction to six pairs}
+\cref{fincut:tab-reserved} defines six pairs $(G,x)$. In each of them exactly one vertex
+of $H$ is missed. The fourth column gives the order in which the vertices are named
+$0,1,\ldots,5$ in the direct constructions below.
+
+\tabletitle{fincut:tab-reserved}{The six pairs $(G,x)$ that are treated directly.}
+\begin{center}\smalltable
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Name&$H$&$X$&Order&Treated in\\
+\midrule
+$\st{B}$&Triangles $abc$ and $ade$&$b,c,d,e$&$x,b,c,a,d,e$&\cref{fincut:B}\\
+$\st{T}$&Path $abcde$&$a,b,d,e$&$x,b,a,e,d,c$&\cref{fincut:TS}\\
+$\st{S}$&Triangle $abc$, edges $ad$, $be$&$a,b,d,e$&$x,a,d,e,b,c$&\cref{fincut:TS}\\
+$\st{P}$&Triangle $abc$, edges $ad$, $de$&$a,b,c,e$&$x,b,c,a,d,e$&\cref{fincut:P}\\
+$\st{K}$&Clique $abcd$, edge $ae$&$b,c,d,e$&$x,b,c,d,a,e$&\cref{fincut:K}\\
+$\st{D}$&Clique $abcd$ without $cd$, edge $ae$&$a,c,d,e$&$x,c,b,d,a,e$&\cref{fincut:D}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The next lemma states that the three reductions cover all other pairs.
+
+\begin{lemma}[Reduction]\label{fincut:reduction}
+Let $G$ be a $2$-connected graph with six vertices and let $x$ be an eligible vertex of
+$G$ such that $H=G-x$ has a cut vertex. If $(G,x)$ is not isomorphic to one of the six
+pairs of \cref{fincut:tab-reserved}, then $G$ has a flexible order with smallest vertex
+$x$.
+\end{lemma}
+
+\begin{proof}
+The graph $H$ is connected and has five vertices, and the numbers $|V(B)|-1$, taken over
+all blocks $B$ of $H$, have the sum four. Since $H$ has a cut vertex, it has at least
+two blocks. A block with two vertices is a bridge, one with three vertices is a
+triangle, and one with four vertices is a cycle of length four, a diamond or $K_4$.
+Hence the orders of the blocks are $2,2,2,2$ or $3,2,2$ or $4,2$ or $3,3$. We treat
+these possibilities in turn, with the names of the vertices used in
+\cref{fincut:tab-reserved}. When we apply the pair test, that is,
+\cref{fincut:pairtest}, we name $y$ and $z$. In each of these applications $z$ is a leaf
+of $H$ that is different from $y$ and not adjacent to $y$. Then $z$ belongs to $X$, it
+is also a leaf of $H-y$, and it is adjacent to $x$ and not to $y$, as
+\cref{fincut:pairtest} requires.
+
+\case{$H$ is a tree} Suppose first that some leaf $y$ of $H$ has a missed neighbour. Let
+$z$ be another leaf of $H$. Both leaves belong to $X$ and they are not adjacent. The
+graph $H-y$ is a tree with the leaf $z$, and the pair test with $y,z$ applies.
+
+Suppose now that no leaf has a missed neighbour, and let $m$ be a missed vertex. Then
+$m$ is neither a leaf nor adjacent to a leaf. A component of $H-m$ with only one vertex
+would be a leaf adjacent to $m$, so each of the at least two components of $H-m$ has at
+least two vertices. As $H-m$ has four vertices, there are exactly two components, each
+of them is an edge, and $H$ is a path with the middle vertex $m$. This holds for every
+missed vertex, so $m$ is the only one, and $(G,x)$ is the pair $\st{T}$.
+
+\case{$H$ has a triangle and two bridges} Let $abc$ be the triangle. The two bridges are
+attached at one vertex of the triangle, at two vertices of the triangle, or they form a
+path that is attached at one vertex.
+
+First let the leaves $d,e$ be adjacent to $a$. Then $d,e\in X$. The triangle is an end
+block with cut vertex $a$, so by symmetry we may assume that $b\in X$. Since $|X|\le4$,
+one of the neighbours $a,c$ of $b$ is missed. The graph $H-b$ is a star with the centre
+$a$, and the pair test with $b,e$ applies.
+
+Next let the leaf $d$ be adjacent to $a$ and the leaf $e$ to $b$. Then $d,e\in X$. If
+$c\in X$, then one of the neighbours $a,b$ of $c$ is missed, the graph $H-c$ is the path
+$dabe$, and the pair test with $c,d$ applies. Let $c\notin X$. If $a,b\in X$, then
+$(G,x)$ is the pair $\st{S}$. Otherwise we may assume by symmetry that $b\notin X$. Then
+$xebc$ is an induced path, and the order $x<e<b<c$ is flexible by \cref{lem:trees}(i).
+We append the adjacent vertices $a$ and $d$ in this order. The contacts $b$ and $c$ are
+exclusive to $a$, and $c$ is the last contact. By \cref{lem:pair}(i) the order
+$x<e<b<c<a<d$ is flexible.
+
+Finally let $a,d,e$ be a path that is attached at $a$. The leaf $e$ belongs to $X$, and
+by symmetry we may assume that $b\in X$, because the triangle is an end block with cut
+vertex $a$. If one of $a,c$ is missed, then the pair test with $b,e$ applies, since
+$H-b$ is the path $cade$. If $a,c\in X$, then $d$ is missed because $|X|\le4$, and
+$(G,x)$ is the pair $\st{P}$.
+
+\case{$H$ has a cycle of length four and a bridge} Let $abcd$ be the cycle, without
+chords, and let the leaf $e$ be adjacent to $a$. Then $e\in X$, and one of $b,c,d$
+belongs to $X$, because the cycle is an end block with cut vertex $a$. We claim that one
+of $b,c,d$ belongs to $X$ and has a missed neighbour on the cycle. Suppose that $a$ is
+missed. If $b\in X$ or $d\in X$, then this vertex has the missed neighbour $a$.
+Otherwise $c\in X$ has the missed neighbour $b$. Suppose that $a\in X$. Then not all of
+$b,c,d$ belong to $X$, since $|X|\le4$, and the path $bcd$ has an edge between a vertex
+of $X$ and a missed vertex. This proves the claim. Let $y$ be such a vertex. The graph
+$H-y$ is a tree in which $e$ is a leaf, and the pair test with $y,e$ applies.
+
+\case{$H$ has two triangles} Let $abc$ and $ade$ be the triangles. Both are end blocks
+with cut vertex $a$. If $b,c,d,e\in X$, then $a$ is missed, and $(G,x)$ is the pair
+$\st{B}$. Otherwise we may assume by symmetry that $c\notin X$, and then $b\in X$. Thus
+$xbc$ is an induced path. We apply \cref{fincut:concat} to the order
+\[
+  x<b<c<a<d<e
+\]
+with $D=G[\{x,b,c\}]$, $h=c$ and $R=G[\{a,d,e\}]$. The order of $D$ is flexible by
+\cref{lem:trees}(i), and $c$ is adjacent to $a$. The graph $c+R$ is a paw with
+$w,t,p,q=c,a,d,e$ in the order of \cref{fincut:paw}(i), which gives a flexible set
+$\mathfrak T$ of systems relaxed at $a^-$. The only edge of $F$ at $b$ is $ba$. The only
+other edge of $F$ that can be incident with $a$ is $xa$, and its span is greater. So in
+the procedure of \cref{lem:spans} the edge $ba$ is the last one that uses the slot
+$a^-$, and the slot $b^+$ contains the trivial word when $ba$ is processed. Hence
+$W_{b^+}=ba$ and $\pi(b^+)=a^-$. Every path of $c+R$ with first vertex $a$ continues
+$ba$ to an arm at $b^+$, because $b$ is smaller than all vertices of $c+R$. So the
+hypothesis of \cref{fincut:concat} holds, and the order is flexible.
+
+\case{$H$ has a diamond and a bridge at a low vertex} Let $a,b$ be the high and $c,d$
+the low vertices of the diamond, and let the leaf $e$ be adjacent to $c$. Then $e\in X$.
+If a high vertex belongs to $X$, let $a$ be this vertex, by symmetry. One of its
+neighbours $b,c,d$ is missed, since $|X|\le4$, the graph $H-a$ is the path $ecbd$, and
+the pair test with $a,e$ applies.
+
+Suppose that $a,b\notin X$. The diamond is an end block with cut vertex $c$, so
+$d\in X$, and $xda$ is an induced path. We apply \cref{fincut:concat} to the order
+\[
+  x<d<a<b<c<e
+\]
+with $D=G[\{x,d,a\}]$, $h=a$ and $R=G[\{b,c,e\}]$. The vertex $a$ is adjacent to $b$.
+The graph $a+R$ is a paw with the triangle $abc$ and the leaf $e$ at $c$, and with
+$q,p,t,w=a,b,c,e$ its order is that of \cref{fincut:paw}(ii). This gives a flexible set
+of systems relaxed at $b^-$. The edge $db$ is the only edge of $F$ that is incident with
+$d$, since $d$ is adjacent only to $x,a,b$, and it is the only edge of $F$ that is
+incident with $b$, since $b\notin X$. Hence $W_{d^+}=db$ and $\pi(d^+)=b^-$. Every path
+of $a+R$ with first vertex $b$ continues $db$ to an arm at $d^+$, because $d$ is smaller
+than all vertices of $a+R$. So the order is flexible.
+
+\case{$H$ has a diamond and a bridge at a high vertex} Let the leaf $e$ be adjacent to
+the high vertex $a$. Then $e\in X$. If $b\in X$, then one of its neighbours $a,c,d$ is
+missed, the graph $H-b$ is a star with the centre $a$, and the pair test with $b,e$
+applies. Let $b\notin X$. The diamond is an end block with cut vertex $a$, so we may
+assume by symmetry that $c\in X$. If $a,d\in X$, then $(G,x)$ is the pair $\st{D}$. In
+the remaining cases we use the order
+\[
+  x<c<b<d<a<e .
+\]
+
+Let $d\notin X$. Then $xcbd$ and $dae$ are induced paths, because $c$ and $d$ are not
+adjacent. Their orders are flexible by \cref{lem:trees}(i), the vertex $d$ is adjacent
+to $a$, and \cref{lem:greatest} with the vertex sets $\{x,c,b,d\}$ and $\{a,e\}$ shows
+that the order of $G$ is flexible.
+
+Let $d\in X$ and $a\notin X$. We apply \cref{fincut:concat} with $D=G[\{x,c,b\}]$, $h=b$
+and $R=G[\{d,a,e\}]$. The path $xcb$ is induced, and $b$ is adjacent to $d$. The graph
+$b+R$ is a paw with the triangle $bda$ and the leaf $e$ at $a$, and with
+$q,p,t,w=b,d,a,e$ its order is that of \cref{fincut:paw}(ii). This gives a flexible set
+of systems relaxed at $d^-$ in which the path at $d^-$ is $d$, $db$ or $da$. The edges
+of $F$ are $xe$, $xd$ and $ca$, with the spans $5,3,3$. When $xe$ is processed, the
+slots $x^+$ and $e^-$ contain the trivial words of their starts. Afterwards the slot
+$x^+$ contains the word $ex$ of the start $e^-$, which $xd$ then moves to the slot
+$d^-$. The edge $ca$ does not use these slots. Hence $W_{e^-}=exd$ and $\pi(e^-)=d^-$.
+The continuations $exd$, $exdb$ and $exda$ are paths and arms at $e^-$, because $e$ is
+the greatest vertex. So the order is flexible.
+
+\case{$H$ has a clique of order four and a bridge} Let $abcd$ be the clique and let the
+leaf $e$ be adjacent to $a$. Then $e\in X$, and one of $b,c,d$ belongs to $X$, because
+the clique is an end block with cut vertex $a$. If $b,c,d\in X$, then $a$ is missed, and
+$(G,x)$ is the pair $\st{K}$. Otherwise we may assume by symmetry that $b\in X$ and
+$d\notin X$. We show that the order
+\[
+  e<c<a<d<b<x
+\]
+is flexible; in its reverse $x$ is the smallest vertex. Let $D=G[\{e,c,a,d\}]$. This is
+a paw with the edges $ea,ca,cd,ad$, and with $0,1,2,3=e,c,a,d$ it has the order of the
+paw in \cref{lem:four}. By that lemma the systems on $D$ relaxed at $c^+$ form a
+flexible set $\mathfrak S$.
+
+The two greatest vertices $b<x$ are adjacent. The contact $e$ is exclusive to $x$, the
+contact $d$ is exclusive to $b$ and is the last contact, and each of $c$ and $a$ is
+adjacent to $b$ and possibly to $x$. So the hypotheses of \cref{lem:pair}(i) hold, with
+$b,x$ in the roles of $a,b$, except that the order of $D$ need not be flexible. By
+\cref{pair:relaxed} it suffices that all schemes used in the proof of \cref{lem:pair}
+accept the members of $\mathfrak S$. For the contacts other than $c$ this holds because
+the paths at their positive starts are arms, by the argument in the proof of
+\cref{pair:combine}(i). For $c$ we determine the word that feeds $c^+$. Since the last
+contact $d$ is exclusive to $b$, it is the only final contact, and by
+\cref{pair:relaxed}(ii) the word is produced by the sweep. The sweep first processes the
+contact $e$ by an exclusive step at $x$, which leaves the trivial word at $b^-$ waiting
+at $b$. The next contact is $c$. If $c$ is exclusive to $b$, it is processed by an
+exclusive step at $b$. If $c$ is common, it is processed by a common step toward $b$,
+since no contact smaller than $c$ is exclusive to $b$. In both cases the word waiting at
+$b$ is continued by $bc$. Hence $c^+$ is fed by $b^-$ with the word $bc$. Every path of
+$D$ with first vertex $c$ continues it to an arm at $b^-$, because all vertices of $D$
+are smaller than $b$. So the members of $\mathfrak S$ are accepted, and the order of $G$
+is flexible.
+\end{proof}
+
+\subhead{The initial choice in the direct constructions}
+It remains to treat the six pairs of \cref{fincut:tab-reserved}. From now on the
+vertices are $0,1,\ldots,5$ in their natural order, $0$ is the vertex $x$, and $L_i,R_i$
+denote the starts $i^-,i^+$ and their arms. We write $M$ for a given exterior matching.
+In the constructions for $\st{B}$, $\st{T}$, $\st{S}$, $\st{P}$ and $\st{K}$, where $01$
+and $02$ are edges, we always take
+\[
+  L_0=\txt{0},\qquad L_1=\txt{1},
+\]
+and we distinguish two situations.
+\begin{enumerate}
+\item[(I)] If $\{L_0,L_2\}\notin M$, we take $L_2=\txt{20}$. Then $\{L_0,L_2\}$ is the
+pair at $0$, and we suppress it. The remaining trivial arm $L_1$ has the target $1$.
+\item[(II)] If $\{L_0,L_2\}\in M$, we take $L_2=\txt{201}$. Then $\{L_1,L_2\}$ is the
+pair at $1$. It does not belong to $M$, because $M$ pairs $L_2$ with $L_0$, and we
+suppress it. The remaining trivial arm $L_0$ has the target $0$.
+\end{enumerate}
+In both situations we denote by $N$ the current matching of the ten remaining starts. By
+\cref{finite:suppress}(i), a system with these arms closes $M$ if its pairs of the ten
+remaining starts close $N$. In all constructions of this subsection $R_5=\txt{5}$ has
+the target $5$.
+
+In the following proofs some words are given in two steps. A word is first listed as a
+prefix, and then a further path that begins at its last vertex is appended to it. The
+appended path is written with this vertex, so that appending \txt{43} to \txt{154} gives
+\txt{1543}.
+
+\subhead{Two triangles}
+The first lemma treats the pair $\st{B}$.
+
+\begin{lemma}\label{fincut:B}
+Let $G$ be the graph on $0,1,\ldots,5$ with the edges
+\[
+  01,\ 02,\ 04,\ 05,\ 12,\ 13,\ 23,\ 34,\ 35,\ 45 .
+\]
+The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We make the initial choice and set $R_4=\txt{4}$ and $R_5=\txt{5}$. The words
+$R_1,R_2,R_3$ have the prefixes $\txt{123},\txt{23},\txt{3}$, which end at $3$. One of
+them is left unchanged, \txt{345} is appended to another one, and \txt{354} is appended
+to the third one, where all six assignments are allowed. The resulting words are arms,
+since $1,2,3$ are smaller than $4$ and $5$ and the prefixes avoid $4$ and $5$. They use
+$12+2(23)+34+35+2(45)$. Their targets are $3,5,4$ in any prescribed order, and
+interchanging two of the three continuations is an exchange between the corresponding
+targets.
+
+\case{Situation \textup{(I)}} Set $L_3=\txt{3102}$. The words $R_0,L_5,L_4$ have the
+prefixes $\txt{053},\txt{5043},\txt{401}$. We append \txt{31} to one of the two prefixes
+that end at $3$. Then two of the three words end at $1$, and we append \txt{12} to one
+of them. This gives the following four choices.
+\begin{center}\smalltable
+% DATA B-I
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$R_0$&$L_5$&$L_4$&Targets\\
+\midrule
+\txt{053}&\txt{50431}&\txt{4012}&\txt{312}\\
+\txt{053}&\txt{504312}&\txt{401}&\txt{321}\\
+\txt{0531}&\txt{5043}&\txt{4012}&\txt{132}\\
+\txt{05312}&\txt{5043}&\txt{401}&\txt{231}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All words are paths and satisfy the sign conditions. The words $L_2,L_3$ and those of
+each row use together $2(01+02+04+05+13)+12+34+35$. With $R_1,R_2,R_3$ every edge is
+used twice. The targets of $L_0,L_2$ are $0$, those of $L_1,L_3,R_4,R_5$ are $1,2,4,5$,
+those of $R_0,L_5,L_4$ are $1,2,3$ in some order, and those of $R_1,R_2,R_3$ are $3,4,5$
+in some order. So every choice gives a system. At every row, interchanging the two ways
+to continue the words at $1$ is an exchange between $1$ and $2$, which passes between
+rows $1$ and $2$ or between rows $3$ and $4$. Rows $1$ and $3$ differ by an exchange
+between $1$ and $3$, and rows $2$ and $4$ by an exchange between $2$ and $3$. So the
+exchanges connect $1,2,3$ at every row, and they connect $3,4,5$ by the choice of
+$R_1,R_2,R_3$. The only pair outside $U=\{1,2,3,4,5\}$ is $\{L_0,L_2\}\notin M$, and
+\cref{finite:exchange} gives a system that closes $M$.
+
+\case{Situation \textup{(II)}} We make the following two choices independently.
+\begin{center}\smalltable
+% DATA B-II
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Starts&First choice&Second choice&Targets\\
+\midrule
+$(L_3,L_4)$&$(\txt{310},\txt{402})$&$(\txt{3102},\txt{40})$&$0,2$\\
+$(R_0,L_5)$&$(\txt{053},\txt{504312})$&$(\txt{05312},\txt{5043})$&$2,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All words are paths and satisfy the sign conditions. Both choices in the first row use
+$01+02+04+13$, and both choices in the second row use $04+2(05)+12+13+34+35$. Together
+with $L_2=\txt{201}$ this is $2(01+02+04+05+13)+12+34+35$, so with $R_1,R_2,R_3$ every
+edge is used twice. The targets of $L_1,L_2$ are $1$, those of $L_0,R_4,R_5$ are
+$0,4,5$, and the other targets are $0,2$ and $2,3$ and $3,4,5$ in some order. So every
+choice gives a system. The two choices in each row differ by an exchange between the two
+targets in the last column. Together with the choice of $R_1,R_2,R_3$ the exchanges
+connect $0,2,3,4,5$. The only pair outside this set is $\{L_1,L_2\}\notin M$, and
+\cref{finite:exchange} applies.
+\end{proof}
+
+\subhead{A path, and a triangle with two leaves}
+The next lemma treats the pairs $\st{T}$ and $\st{S}$. In both graphs $H$ contains the
+path \txt{21543}, and in $\st{S}$ it has the additional edge $14$.
+
+\begin{lemma}\label{fincut:TS}
+Let $G$ be the graph on $0,1,\ldots,5$ with the edges
+\[
+  01,\ 02,\ 03,\ 04,\ 12,\ 15,\ 34,\ 45
+\]
+and possibly the further edge $14$. The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We make the initial choice and set $R_2=\txt{2}$ and $R_5=\txt{5}$. The words
+$L_3,L_4,L_5,R_0,R_1$ are taken from a row of \cref{fincut:tab-TS}, in the part $\st{T}$
+if $14$ is absent and in the part $\st{S}$ if $14$ is present. The rows $a,a',b,b'$ are
+used in situation (I) and the rows $c,c',d,e$ in situation (II). After a row has been
+chosen, we make two further independent choices.
+\begin{enumerate}
+\item[($\alpha$)] Each row has two words marked by a star. We append \txt{43} to one of
+them.
+\item[($\beta$)] If $R_0$ is not marked by a dagger, we append \txt{45} to one of
+$R_3=\txt{34}$ and $R_4=\txt{4}$. If $R_0$ is marked by a dagger, we set $R_3=\txt{3}$
+and append \txt{45} to one of $R_0=\txt{034}$ and $R_4=\txt{4}$.
+\end{enumerate}
+
+\tabletitle{fincut:tab-TS}{Words for \cref{fincut:TS}. The last column gives the lower starts, that is, the four of
+the ten remaining starts whose targets are $1,2$ in situation (I) and $0,2$ in situation
+(II).}
+\begin{center}\smalltable
+% DATA TS
+\begin{tabular}{@{}cclllllll@{}}
+\toprule
+&Row&$L_3$&$L_4$&$L_5$&$R_0$&$R_1$&Lower starts\\
+\midrule
+$\st{T}$&$a$&\txt{3012}&\txt{4021}&\txt{5104}$^*$&\txt{034}$^\dagger$&\txt{154}$^*$&$L_1,R_2,L_3,L_4$\\
+&$a'$&\txt{3021}&\txt{4012}&\txt{5104}$^*$&\txt{034}$^\dagger$&\txt{154}$^*$&$L_1,R_2,L_3,L_4$\\
+&$b$&\txt{301}&\txt{403}&\txt{51204}$^*$&\txt{0154}$^*$&\txt{12}&$L_1,R_2,L_3,R_1$\\
+&$b'$&\txt{3012}&\txt{403}&\txt{51204}$^*$&\txt{0154}$^*$&\txt{1}&$L_1,R_2,L_3,R_1$\\
+\addlinespace[2pt]
+&$c$&\txt{30}&\txt{4012}&\txt{51204}$^*$&\txt{034}$^\dagger$&\txt{154}$^*$&$L_0,R_2,L_3,L_4$\\
+&$c'$&\txt{3012}&\txt{40}&\txt{51204}$^*$&\txt{034}$^\dagger$&\txt{154}$^*$&$L_0,R_2,L_3,L_4$\\
+&$d$&\txt{30}&\txt{403}&\txt{51204}$^*$&\txt{0154}$^*$&\txt{12}&$L_0,R_2,L_3,R_1$\\
+&$e$&\txt{3012}&\txt{403}&\txt{51204}$^*$&\txt{0}&\txt{154}$^*$&$L_0,R_2,L_3,R_0$\\
+\midrule
+$\st{S}$&$a$&\txt{301}&\txt{4012}&\txt{51403}&\txt{02154}$^*$&\txt{14}$^*$&$L_1,R_2,L_3,L_4$\\
+&$a'$&\txt{3012}&\txt{4021}&\txt{51403}&\txt{0154}$^*$&\txt{14}$^*$&$L_1,R_2,L_3,L_4$\\
+&$b$&\txt{301}&\txt{4103}&\txt{51204}$^*$&\txt{04512}&\txt{14}$^*$&$L_1,R_2,L_3,R_0$\\
+&$b'$&\txt{3012}&\txt{41203}&\txt{5104}$^*$&\txt{0451}&\txt{14}$^*$&$L_1,R_2,L_3,R_0$\\
+\addlinespace[2pt]
+&$c$&\txt{30}&\txt{4012}&\txt{51403}&\txt{02154}$^*$&\txt{14}$^*$&$L_0,R_2,L_3,L_4$\\
+&$c'$&\txt{3012}&\txt{40}&\txt{51403}&\txt{02154}$^*$&\txt{14}$^*$&$L_0,R_2,L_3,L_4$\\
+&$d$&\txt{30}&\txt{4103}&\txt{51204}$^*$&\txt{04512}&\txt{14}$^*$&$L_0,R_2,L_3,R_0$\\
+&$e$&\txt{3012}&\txt{403}&\txt{5140}&\txt{02154}$^*$&\txt{14}$^*$&$L_0,R_2,L_3,L_5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{The systems}
+Every word of the table is a path of the respective graph and satisfies the sign
+condition of its start. The starred words end at $4$, avoid $3$, and belong to the
+starts $L_5,R_0,R_1$, for which $3$ is on the correct side. The words in $(\beta)$ to
+which \txt{45} may be appended end at $4$, avoid $5$ and belong to the starts
+$R_0,R_3,R_4$. So all words are arms. Before the choices $(\alpha)$ and $(\beta)$, the
+arms $L_0,L_1,L_2$ of the respective situation, the five words of a row and
+$R_2,R_3,R_4,R_5$ use
+\[
+  2(01+02+03+04+12+15)+34+45
+  \quad\text{and}\quad
+  2(01+02+03+04+12+14+15)+34+45
+\]
+in the parts $\st{T}$ and $\st{S}$, respectively. The choices $(\alpha)$ and $(\beta)$
+add $34+45$. So every edge is used twice.
+
+Consider the ten starts that remain after the initial choice. The \emph{upper starts}
+are the six of them that are not lower. In every row the lower starts have the targets
+listed in the caption, each twice. Of the upper starts, $R_5$ has the target $5$, and
+exactly one further start $u$ has the fixed target $3$: it is $R_3$ if $R_0$ is marked
+by a dagger, and otherwise it is the start of the unstarred word of the row that ends at
+$3$. The two starred words have the targets $4,3$ in either order, and the two words in
+$(\beta)$ have the targets $4,5$ in either order. These are the six upper starts, and
+their targets are $3,3,4,4,5,5$. Hence every vertex is the target of exactly two starts,
+and all choices give systems.
+
+For every row the two choices $(\alpha)$ and $(\beta)$ give four perfect matchings of
+the upper starts. Changing $(\alpha)$ is an exchange between $3$ and $4$, and changing
+$(\beta)$ is an exchange between $4$ and $5$. By \cref{lem:exchange} these four
+matchings form a flexible set.
+
+\subhead{The choice of the row in situation \textup{(I)}}
+The rows $a$ and $a'$ have the same lower starts, and their matchings of these four
+starts are different, because the targets of $L_3$ and $L_4$ are interchanged. The same
+holds for $b$ and $b'$ with $L_3$ and $R_1$ in the part $\st{T}$ and with $L_3$ and
+$R_0$ in the part $\st{S}$. Hence each of the pairs of rows $a,a'$ and $b,b'$ gives a
+flexible set of matchings of its lower starts. The set of matchings of the upper starts
+is the same for both rows of such a pair, since the roles of the upper starts agree. So
+the choices on the lower and on the upper starts are independent.
+
+The partitions into lower and upper starts for $a,a'$ and for $b,b'$ differ by an
+interchange of $L_4$ with $R_1$ in the part $\st{T}$ and of $L_4$ with $R_0$ in the part
+$\st{S}$. By \cref{finite:cross}(i) some pair of $N$ joins the lower to the upper starts
+for at least one of the two partitions. For this partition \cref{lem:choices} gives a
+system whose pairs of the ten starts close $N$.
+
+\subhead{The choice of the row in situation \textup{(II)}}
+The rows $c$ and $c'$ have the same lower starts $Z=\{L_0,R_2,L_3,L_4\}$ and interchange
+the targets of $L_3$ and $L_4$, and the roles of the upper starts agree. If some pair of
+$N$ joins $Z$ to its complement, then \cref{lem:choices} applies as before.
+
+Suppose that no pair of $N$ joins $Z$ to its complement. If $\{L_3,R_2\}\in N$, we take
+row $d$. Then $\{L_0,L_4\}\in N$. The pair at $0$ is $\{L_0,L_3\}$, and the pair at $2$
+is $\{R_2,v\}$, where $v=R_1$ in the part $\st{T}$ and $v=R_0$ in the part $\st{S}$. The
+union of $N$ and these two pairs contains the path
+\[
+  L_4\,L_0\,L_3\,R_2\,v ,
+\]
+which contains both pairs, and its end $L_4$ belongs to neither of them. So this union
+has no cycle.
+
+If $\{L_3,R_2\}\notin N$, we take row $e$. The pair at $2$ is $\{L_3,R_2\}$, and the
+pair at $0$ is $\{L_0,v\}$, where $v=R_0$ in the part $\st{T}$ and $v=L_5$ in the part
+$\st{S}$. The matching $N$ contains either $\{L_0,L_3\}$ and $\{R_2,L_4\}$, or
+$\{L_0,R_2\}$ and $\{L_3,L_4\}$. The union of $N$ and the two pairs contains the path
+\[
+  L_4\,R_2\,L_3\,L_0\,v\qquad\text{or}\qquad L_4\,L_3\,R_2\,L_0\,v ,
+\]
+respectively, and again it has no cycle, because the path contains both pairs and its
+end $L_4$ belongs to neither of them.
+
+In both cases we suppress the two pairs by \cref{finite:suppress}(i). The six upper
+starts of the row remain, and one of the four matchings of these starts closes the
+current matching. The corresponding system closes $M$.
+\end{proof}
+
+\subhead{A triangle with a path attached}
+The next lemma treats the pair $\st{P}$. The graph consists of a clique on $0,1,2,3$ and
+the path \txt{3450}.
+
+\begin{lemma}\label{fincut:P}
+Let $G$ be the graph on $0,1,\ldots,5$ with the edges
+\[
+  01,\ 02,\ 03,\ 12,\ 13,\ 23,\ 34,\ 45,\ 05 .
+\]
+The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We make the initial choice and set $R_0=\txt{054}$, $R_4=\txt{4}$ and $R_5=\txt{5}$. The
+words $R_2$ and $R_3$ have the prefixes \txt{23} and \txt{3}. The words
+$L_3,L_4,L_5,R_1$ are taken from a row of \cref{fincut:tab-P}, where the rows
+$a,a',b,b'$ are used in situation (I) and the rows $c,c',d,d'$ in situation (II).
+
+\tabletitle{fincut:tab-P}{Words for \cref{fincut:P}. The lower starts have the targets $1,2$ in situation (I) and $0,2$ in
+situation (II).}
+\begin{center}\smalltable
+% DATA P
+\begin{tabular}{@{}clllll@{}}
+\toprule
+Row&$L_3$&$L_4$&$L_5$&$R_1$&Lower starts\\
+\midrule
+$a$&\txt{3012}&\txt{43102}&\txt{5031}&\txt{123}&$L_1,L_3,L_4,L_5$\\
+$a'$&\txt{301}&\txt{43102}&\txt{50312}&\txt{123}&$L_1,L_3,L_4,L_5$\\
+$b$&\txt{3012}&\txt{43021}&\txt{5013}&\txt{132}&$L_1,L_3,L_4,R_1$\\
+$b'$&\txt{3021}&\txt{43012}&\txt{5013}&\txt{132}&$L_1,L_3,L_4,R_1$\\
+\addlinespace[2pt]
+$c$&\txt{30}&\txt{43102}&\txt{50312}&\txt{123}&$L_0,L_3,L_4,L_5$\\
+$c'$&\txt{302}&\txt{4310}&\txt{50312}&\txt{123}&$L_0,L_3,L_4,L_5$\\
+$d$&\txt{30}&\txt{43012}&\txt{50213}&\txt{132}&$L_0,L_3,L_4,R_1$\\
+$d'$&\txt{3012}&\txt{430}&\txt{50213}&\txt{132}&$L_0,L_3,L_4,R_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+After a row has been chosen, we append \txt{34} to one of $R_2,R_3$, and then we append
+\txt{45} either to this word or to $R_4$. All words of the table are paths and satisfy
+the sign conditions, and so do the possible words $\txt{23},\txt{234},\txt{2345}$ of
+$R_2$, the words $\txt{3},\txt{34},\txt{345}$ of $R_3$ and the words $\txt{4},\txt{45}$
+of $R_4$. Before the continuations the arms use $2(01+02+03+12+13+23+05)+34+45$ in every
+row, where the arms $L_0,L_1,L_2$ of the respective situation are included. The
+continuations add $34+45$, so every edge is used twice.
+
+The lower starts have the targets listed in the caption, each twice. The six other remaining starts are again called the upper starts. They are
+$R_0,R_2,R_3,R_4,R_5$ and one start $u$, which is $R_1$ in the rows $a,a',c,c'$ and
+$L_5$ in the rows $b,b',d,d'$. The targets of $u,R_0,R_5$ are $3,4,5$, and those of
+$R_2,R_3,R_4$ are $3,4,5$ in some order. So every choice gives a system. Changing the
+word to which \txt{34} is appended, while the other choice is kept, is an exchange
+between $3$ and the target $4$ or $5$ of the longer one of the words $R_2,R_3$. Changing
+the word to which \txt{45} is appended is an exchange between $4$ and $5$. Hence at
+every choice the exchanges connect $3,4,5$, and by \cref{lem:exchange} the four
+matchings of the upper starts form a flexible set. It does not depend on which of the
+two rows $a,a'$ is taken, and the same holds for $b,b'$, for $c,c'$ and for $d,d'$.
+
+The rows $a$ and $a'$ interchange the targets of $L_3$ and $L_5$, and in each of the
+other three pairs of rows the targets of $L_3$ and $L_4$ are interchanged. So each of
+these pairs of rows gives a flexible set of matchings of the four lower starts. In
+situation (I) the partitions into lower and upper starts for $a,a'$ and for $b,b'$
+differ by an interchange of $L_5$ and $R_1$, and in situation (II) the same holds for
+$c,c'$ and $d,d'$. By \cref{finite:cross}(i) some pair of $N$ joins the lower to the
+upper starts for at least one of the two partitions. \cref{lem:choices} then gives a
+system that closes $M$.
+\end{proof}
+
+\subhead{A clique with a leaf}
+The next lemma treats the pair $\st{K}$.
+
+\begin{lemma}\label{fincut:K}
+Let $G$ be the graph on $0,1,\ldots,5$ with the edges
+\[
+  01,\ 02,\ 03,\ 05,\ 12,\ 13,\ 14,\ 23,\ 24,\ 34,\ 45 .
+\]
+The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We make the initial choice and set $R_3=\txt{3}$ and $R_5=\txt{5}$. We append \txt{45}
+to one of $R_2=\txt{234}$ and $R_4=\txt{4}$. The two possibilities use $23+34+45$ and
+differ by an exchange between $4$ and $5$. The other words are taken from
+\cref{fincut:tab-K} and the text below.
+
+\tabletitle{fincut:tab-K}{Words for \cref{fincut:K}. The targets are those of $R_1,L_4,L_5$ in the left part and of
+$R_0,R_1,L_5$ in the right part.}
+\begin{center}\smalltable
+% DATA K
+\begin{tabular}{@{}cccc@{\hspace{1.7em}}ccccc@{}}
+\toprule
+$R_1$&$L_4$&$L_5$&Targets&$R_0$&$R_1$&$L_4$&$L_5$&Targets\\
+\midrule
+\txt{1234}&\txt{42013}&\txt{503142}&\txt{432}&\txt{054123}&\txt{134}&\txt{420}&\txt{503142}&\txt{342}\\
+\txt{1324}&\txt{41302}&\txt{501243}&\txt{423}&\txt{05412}&\txt{1324}&\txt{4130}&\txt{50243}&\txt{243}\\
+\txt{1243}&\txt{41302}&\txt{501324}&\txt{324}&\txt{054}&\txt{1342}&\txt{41230}&\txt{502413}&\txt{423}\\
+\txt{1342}&\txt{41023}&\txt{503124}&\txt{234}&\txt{054}&\txt{1243}&\txt{41320}&\txt{503142}&\txt{432}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All words of the table are paths and satisfy the sign conditions. The words of each row
+in the left part use
+\[
+  01+02+03+05+12+14+23+34+2(13+24),
+\]
+and those of each row in the right part use
+\[
+  2(05+13+14+24)+02+03+12+23+34+45 .
+\]
+In both parts the three targets are $2,3,4$ in some order. On the left the passages from
+row $1$ to row $2$, from row $2$ to row $3$, from row $3$ to row $4$ and from row $4$ to
+row $1$ are exchanges between the targets $23$, $34$, $23$ and $24$, respectively. On
+the right they are exchanges between $23$, $24$, $23$ and $34$. At every row the
+passages to the preceding and to the following row exchange two different pairs of
+targets, so in both parts the exchanges connect $2,3,4$ at every row.
+
+\case{Situation \textup{(I)}} Take
+\[
+  (L_3,R_0)=(\txt{301},\txt{05412})\quad\text{or}\quad(\txt{3012},\txt{0541})
+\]
+and, independently, a row of the left part. The arms $L_2,L_3,R_0$ use
+$01+02+03+05+12+14+45$ in both cases. With the row and with $R_2,R_4$ every edge is used
+twice. The targets of $L_0,L_2$ are $0$, those of $L_1,R_3,R_5$ are $1,3,5$, those of
+$L_3,R_0$ are $1,2$, those of $R_2,R_4$ are $4,5$, and those of $R_1,L_4,L_5$ are
+$2,3,4$, in some order in each of the last three cases. So every choice gives a system.
+The two choices of $(L_3,R_0)$ differ by an exchange between $1$ and $2$. Hence the
+exchanges connect $1,2,3,4,5$. The only pair outside this set is $\{L_0,L_2\}\notin M$,
+and \cref{finite:exchange} gives a system that closes $M$.
+
+\case{Situation \textup{(II)} with $\{L_0,L_3\}\notin N$} Take $L_3=\txt{30}$ and
+$R_0=\txt{05412}$ and a row of the left part. The arms $L_2,L_3,R_0$ use
+$01+02+03+05+12+14+45$ as before, so every edge is used twice. The targets of $L_0,L_3$
+are $0$, those of $L_1,L_2$ are $1$, those of $R_0,R_3,R_5$ are $2,3,5$, those of
+$R_2,R_4$ are $4,5$ and those of $R_1,L_4,L_5$ are $2,3,4$, in some order in each of the
+last two cases. So every choice gives a system. The pairs outside $U=\{2,3,4,5\}$ are
+$\{L_1,L_2\}\notin M$ and $\{L_0,L_3\}\notin N$. By the definition of $N$, the union of
+$M$ and these two pairs has no cycle. The exchanges connect $2,3,4,5$, and
+\cref{finite:exchange} applies.
+
+\case{Situation \textup{(II)} with $\{L_0,L_3\}\in N$} Take $L_3=\txt{3012}$ and a row
+of the right part. The arms $L_2,L_3$ use $2(01)+02+03+12$. With the row and with
+$R_2,R_4$ every edge is used twice. The targets of $L_0,L_4$ are $0$, those of $L_1,L_2$
+are $1$, those of $L_3,R_3,R_5$ are $2,3,5$, those of $R_2,R_4$ are $4,5$ and those of
+$R_0,R_1,L_5$ are $2,3,4$, in some order in each of the last two cases. So every choice
+gives a system. The pairs outside $U=\{2,3,4,5\}$ are $\{L_1,L_2\}\notin M$ and
+$\{L_0,L_4\}$, which does not belong to $N$, because $N$ pairs $L_0$ with $L_3$. As
+before, the union of $M$ and these pairs has no cycle, the exchanges connect $2,3,4,5$,
+and \cref{finite:exchange} applies.
+\end{proof}
+
+\subhead{A diamond with a leaf at a high vertex}
+The last of the direct constructions treats the pair $\st{D}$. Here $02$ is not an edge,
+and the initial choice is different.
+
+\begin{lemma}\label{fincut:D}
+Let $G$ be the graph on $0,1,\ldots,5$ with the edges
+\[
+  01,\ 03,\ 04,\ 05,\ 12,\ 14,\ 23,\ 24,\ 34,\ 45 .
+\]
+The natural order of $G$ is flexible.
+\end{lemma}
+
+\begin{proof}
+We set $L_0=\txt{0}$, $R_3=\txt{34}$, $R_4=\txt{4}$ and $R_5=\txt{5}$. In each of the
+systems below one of the starts $R_1,R_2$, which we call $u$, has a prefix that ends at
+$4$ and avoids $5$, and we append \txt{45} to this prefix or to $R_4$. The \emph{upper
+starts} are $u,R_3,R_4,R_5$. The targets of $R_3,R_5$ are $4,5$, and those of $u,R_4$
+are $4,5$ in some order, so the two possibilities give two different perfect matchings
+of the upper starts, which form a flexible set.
+
+\case{$\{L_0,L_2\}\notin M$} Set $L_1=\txt{1}$ and $L_2=\txt{210}$. The pair at $0$ is
+$\{L_0,L_2\}$, and we suppress it. We make one of the choices
+\[
+\begin{aligned}
+  \text{(A)}&\quad R_1=\txt{142},\ L_4=\txt{403},\ u=R_2\text{ with the prefix }\txt{234},\\
+  \text{(B)}&\quad R_2=\txt{243},\ L_4=\txt{4032},\ u=R_1\text{ with the prefix }\txt{14},
+\end{aligned}
+\]
+and, independently, we take a row of the following table.
+\begin{center}\smalltable
+% DATA D-1
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$R_0$&$L_3$&$L_5$&Targets\\
+\midrule
+\txt{05412}&\txt{301}&\txt{50423}&\txt{213}\\
+\txt{054123}&\txt{301}&\txt{5042}&\txt{312}\\
+\txt{05423}&\txt{3012}&\txt{5041}&\txt{321}\\
+\txt{0541}&\txt{3012}&\txt{50423}&\txt{123}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All words are paths and satisfy the sign conditions. The words $R_1,R_2,L_4$ use
+$03+04+14+23+24+34$ in (A) and in (B), the words of each row of the table use
+$2(05)+01+03+04+12+14+23+24+45$, and $L_2$, $R_3$ and the appended edge use $01+12$,
+$34$ and $45$. So every edge is used twice. The \emph{lower starts} are the six starts
+$L_1,L_3,L_4,L_5,R_0$ and $R_1$ in (A), and $L_1,L_3,L_4,L_5,R_0$ and $R_2$ in (B). The
+targets of $L_1,R_1,L_4$ are $1,2,3$ in (A), and those of $L_1,L_4,R_2$ are $1,2,3$ in
+(B). The targets of $R_0,L_3,L_5$ are $1,2,3$ in some order. So every choice gives a
+system.
+
+The passages between consecutive rows of the table, in cyclic order from row $1$, are
+exchanges between $23$, $12$, $13$ and $12$. At every row the two adjacent passages
+exchange different pairs of targets, so the exchanges connect $1,2,3$, and by
+\cref{lem:exchange} the matchings of the lower starts form a flexible set both in (A)
+and in (B). The partitions into lower and upper starts in (A) and in (B) differ by an
+interchange of $R_1$ and $R_2$. By \cref{finite:cross}(i) some pair of the current
+matching joins the lower to the upper starts in (A) or in (B). \cref{lem:choices} gives
+a system that closes the current matching, and this system closes $M$ by
+\cref{finite:suppress}(i).
+
+\case{$\{L_0,L_2\}\in M$} Set $L_1=\txt{10}$, $L_2=\txt{2}$ and $L_3=\txt{301}$. The
+pair at $0$ is $\{L_0,L_1\}$. It does not belong to $M$, because $M$ pairs $L_0$ with
+$L_2$, and we suppress it. We make one of the choices
+\[
+\begin{aligned}  \text{(A)}&\quad L_4=\txt{403},\ u=R_2\text{ with the prefix }\txt{234},\\
+  \text{(B)}&\quad R_2=\txt{243},\ u=R_1\text{ with the prefix in the last column}
+\end{aligned}
+\]
+and take a row of the left part of the following table in (A) and a row of the right part
+in (B).
+\begin{center}\smalltable
+% DATA D-2
+\begin{tabular}{@{}cccc@{\hspace{1.7em}}ccccc@{}}
+\toprule
+$R_0$&$R_1$&$L_5$&Targets&$R_0$&$L_4$&$L_5$&Targets&Prefix of $R_1$\\
+\midrule
+\txt{054123}&\txt{142}&\txt{50421}&\txt{321}&\txt{0541}&\txt{4032}&\txt{504123}&\txt{123}&\txt{124}\\
+\txt{05421}&\txt{142}&\txt{504123}&\txt{123}&\txt{054123}&\txt{4032}&\txt{5041}&\txt{321}&\txt{124}\\
+\txt{05421}&\txt{1423}&\txt{50412}&\txt{132}&\txt{054123}&\txt{40321}&\txt{5042}&\txt{312}&\txt{14}\\
+\txt{05412}&\txt{1423}&\txt{50421}&\txt{231}&\txt{05412}&\txt{40321}&\txt{50423}&\txt{213}&\txt{14}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All words are paths and satisfy the sign conditions. In (A) and in (B) the five words
+$R_0,R_1,R_2,L_4,L_5$, before the continuation, use
+\[
+  2(04+05+12+14+23+24)+03+34+45 .
+\]
+The arms $L_1,L_3$ use $2(01)+03$, and $R_3$ and the appended edge use $34+45$. So every
+edge is used twice. The lower starts are $L_2,L_3,L_4,L_5,R_0$ and $R_1$ in (A), and
+$L_2,L_3,L_4,L_5,R_0$ and $R_2$ in (B). The targets of $L_2,L_3$ are $2,1$, the target
+of $L_4$ in (A) and of $R_2$ in (B) is $3$, and the three targets listed in the table
+are $1,2,3$ in some order. So every choice gives a system. The prefix of $R_1$ in the
+right part always ends at $4$, so the choice of the row in (B) is independent of the
+matching of the upper starts.
+
+The passages between consecutive rows, in cyclic order from row $1$, are exchanges
+between $13$, $23$, $12$ and $23$ in the left part and between $13$, $12$, $23$ and $12$
+in the right part. At every row the two adjacent passages exchange different pairs of
+targets, so the exchanges connect $1,2,3$, and by \cref{lem:exchange} the matchings of
+the lower starts form a flexible set in (A) and in (B). The partitions into lower and
+upper starts again differ by an interchange of $R_1$ and $R_2$, and we conclude as in
+the first case by \cref{finite:cross}(i), \cref{lem:choices} and
+\cref{finite:suppress}(i).
+\end{proof}
+
+\subhead{Conclusion}
+The reduction and the direct constructions together give the result of this subsection.
+
+\begin{proposition}[Order six, first part]\label{fincut:main}
+Let $G$ be a $2$-connected graph with six vertices and let $x$ be an eligible vertex of
+$G$ such that $G-x$ has a cut vertex. Then $G$ has a flexible order with smallest vertex
+$x$.
+\end{proposition}
+
+\begin{proof}
+If $(G,x)$ is not one of the six pairs of \cref{fincut:tab-reserved}, the assertion is
+\cref{fincut:reduction}. For each of the six pairs the order in the table names the
+vertices $0,1,\ldots,5$, beginning with $x$, and turns $G$ into the ordered graph of the
+lemma cited in the last column. In detail, the edges of $H$ become
+\begin{center}\smalltable
+\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}
+\toprule
+Pair&Edges of $H$&Pair&Edges of $H$\\
+\midrule
+$\st{B}$&$12,13,23,34,35,45$&$\st{P}$&$12,13,23,34,45$\\
+$\st{T}$&$12,15,45,34$&$\st{K}$&$12,13,14,23,24,34,45$\\
+$\st{S}$&$14,15,45,12,34$&$\st{D}$&$24,14,34,12,23,45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the vertex $0$ is adjacent to all other vertices except the missed one, which is
+$3,5,5,4,4,2$ for $\st{B},\st{T},\st{S},\st{P},\st{K},\st{D}$, respectively. By
+\cref{fincut:B,fincut:TS,fincut:P,fincut:K,fincut:D} these orders are flexible.
+\end{proof}
+
+\cref{fincut:tab-pairs} lists all pairs $(G,x)$ of \cref{fincut:main} up to isomorphism,
+with the construction that treats them. As for order five, the pairs correspond to the
+pairs $(H,X)$, where $H$ is a connected graph with five vertices and a cut vertex and
+$X$ is a set of at most four vertices that contains a vertex of $B-c$ for every end
+block $B$ of $H$ with cut vertex $c$, up to isomorphism. A set $X$ is written as the
+word of its elements. The path is $abcde$. In the star and in the graphs with a triangle, a
+cycle of length four, a diamond or a clique the names are those in the proof of
+\cref{fincut:reduction}, and $a$ is the centre of the star. There are $61$ pairs. The pair test
+treats $40$ of them, \cref{fincut:concat,lem:greatest,lem:pair,pair:relaxed} treat $15$,
+and the direct constructions treat the remaining six.
+
+\tabletitle{fincut:tab-pairs}{The pairs $(G,x)$ of \cref{fincut:main}.}
+\begin{center}\smalltable
+% DATA PAIRS
+\begin{tabular}{@{}lll@{}}
+\toprule
+$H$&Sets $X$&Construction\\
+\midrule
+Path&$ae,\ abe,\ ace,\ abce$&\cref{fincut:pairtest}\\
+&$abde$&\cref{fincut:TS}\\
+Tree with edges $ab,bc,cd,ce$&$ade,\ abde,\ acde$&\cref{fincut:pairtest}\\
+Star&$bcde$&\cref{fincut:pairtest}\\
+Triangle, two leaves at $a$&$bde,\ abde,\ bcde$&\cref{fincut:pairtest}\\
+Triangle, leaves at $a$ and $b$&$cde,\ acde$&\cref{fincut:pairtest}\\
+&$de,\ ade$&\cref{lem:pair}\\
+&$abde$&\cref{fincut:TS}\\
+Triangle, path at $a$&$be,\ abe,\ bce,\ bde,\ abde,\ bcde$&\cref{fincut:pairtest}\\
+&$abce$&\cref{fincut:P}\\
+Cycle of length four, leaf at $a$&$be,\ ce,\ abe,\ ace,\ bce,\ bde$&\cref{fincut:pairtest}\\
+&$abce,\ abde,\ bcde$&\cref{fincut:pairtest}\\
+Two triangles&$bd,\ abd,\ bcd,\ abcd$&\cref{fincut:concat}\\
+&$bcde$&\cref{fincut:B}\\
+Diamond, leaf at $c$&$ae,\ abe,\ ace,\ ade,\ abce,\ abde,\ acde$&\cref{fincut:pairtest}\\
+&$de,\ cde$&\cref{fincut:concat}\\
+Diamond, leaf at $a$&$be,\ abe,\ bce,\ abce,\ bcde$&\cref{fincut:pairtest}\\
+&$ce,\ ace$&\cref{lem:greatest}\\
+&$cde$&\cref{fincut:concat}\\
+&$acde$&\cref{fincut:D}\\
+Clique, leaf at $a$&$be,\ abe,\ bce,\ abce$&\cref{pair:relaxed}\\
+&$bcde$&\cref{fincut:K}\\
+\bottomrule
+\end{tabular}
+\end{center}
