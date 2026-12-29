@@ -1,0 +1,25 @@
+programs/checks/06_pair/flexpair.cpp
+  s_f6562450adbfb0::t_cb55feed7573c5 29
+programs/checks/09_cuts_b/flexd.cpp
+  s_f6562450adbfb0::t_3387c6285ae90e 21
+programs/checks/10_finite_c/flex.cpp
+  s_f6562450adbfb0::t_3216d081846d01 31
+programs/checks/flex.cpp
+  s_f6562450adbfb0::t_242e9bc44e4493 29,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "35f491b4e9bf8dc2c12d6d506adb3a3e9baf39a9",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
